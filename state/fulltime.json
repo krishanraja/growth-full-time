@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "9d4d3a39d0a5fbeb",
-    "NOW.md": "2c1c81ba858f7151",
+    "NOW.md": "7f5804eab5d098ea",
     "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
     "docs/07-marketing.md": "e5e183e7188600fe",
@@ -21,9 +21,9 @@
   ],
   "commits": [
     {
-      "date": "2026-11-28T02:48:06Z",
-      "sha": "624b355f9f",
-      "subject": "docs(steward): 2026-11-28 re-stamp NOW.md, date the open ask"
+      "date": "2026-11-29T01:24:36Z",
+      "sha": "30fa28bfc0",
+      "subject": "docs(steward): 2026-11-29 re-stamp NOW.md, reformat the malformed closeout note, date open asks"
     }
   ],
   "decisions": [
@@ -55,8 +55,15 @@
     }
   ],
   "notes": [],
-  "open_pulls": [],
-  "previous_sha": "50457f331e6235ca6b953595f985eefc11fd44d9",
+  "open_pulls": [
+    {
+      "branch": "auditor/canonical-branch-sweep",
+      "number": 125,
+      "title": "Branch sweep: the canonical copy from ai-harness",
+      "updated": "2026-11-29T04:33:29Z"
+    }
+  ],
+  "previous_sha": "624b355f9ff5d9e61d1233908537e8fad84c323f",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -181,6 +188,6 @@
       "status": "pending"
     }
   },
-  "sha": "624b355f9ff5d9e61d1233908537e8fad84c323f",
-  "synced_at": "2026-11-28T11:57:12+00:00"
+  "sha": "30fa28bfc05788c80bdba1efc42f2e1a8725e5be",
+  "synced_at": "2026-11-29T08:53:22+00:00"
 }
