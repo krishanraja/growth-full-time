@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "9d4d3a39d0a5fbeb",
-    "NOW.md": "6d71c3d8d86fe3b7",
+    "NOW.md": "a67a04a71fc417ba",
     "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
     "docs/07-marketing.md": "e5e183e7188600fe",
@@ -21,9 +21,9 @@
   ],
   "commits": [
     {
-      "date": "2026-12-01T09:26:34Z",
-      "sha": "5bed80aa43",
-      "subject": "docs(steward): 2026-12-01 re-stamp NOW.md, strip the heading that blocks the closeout fold, date the Codex lane line"
+      "date": "2026-12-02T16:16:03Z",
+      "sha": "55b0b51d86",
+      "subject": "docs(steward): 2026-12-02 re-stamp NOW.md, fold the keys closeout note, drop its duplicate bullet, restore the open Next line"
     }
   ],
   "decisions": [
@@ -63,7 +63,7 @@
       "updated": "2026-11-29T04:33:29Z"
     }
   ],
-  "previous_sha": "878c82ac49ab9a726d947dd9dfdd32cf17d7dede",
+  "previous_sha": "5bed80aa43888d08eaf78953905061bb5da636a6",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -188,6 +188,6 @@
       "status": "pending"
     }
   },
-  "sha": "5bed80aa43888d08eaf78953905061bb5da636a6",
-  "synced_at": "2026-12-01T16:13:54+00:00"
+  "sha": "55b0b51d86038308fdeee253ddf66581da6196e0",
+  "synced_at": "2026-12-03T16:40:02+00:00"
 }
