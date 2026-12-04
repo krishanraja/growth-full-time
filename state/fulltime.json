@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "9d4d3a39d0a5fbeb",
-    "NOW.md": "a67a04a71fc417ba",
+    "NOW.md": "9238169273613c65",
     "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
     "docs/07-marketing.md": "e5e183e7188600fe",
@@ -21,9 +21,9 @@
   ],
   "commits": [
     {
-      "date": "2026-12-02T16:16:03Z",
-      "sha": "55b0b51d86",
-      "subject": "docs(steward): 2026-12-02 re-stamp NOW.md, fold the keys closeout note, drop its duplicate bullet, restore the open Next line"
+      "date": "2026-12-03T20:36:06Z",
+      "sha": "9563ce86ce",
+      "subject": "docs(steward): 2026-12-03 re-stamp NOW.md, date the open Next line"
     }
   ],
   "decisions": [
@@ -63,7 +63,7 @@
       "updated": "2026-11-29T04:33:29Z"
     }
   ],
-  "previous_sha": "5bed80aa43888d08eaf78953905061bb5da636a6",
+  "previous_sha": "55b0b51d86038308fdeee253ddf66581da6196e0",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -188,6 +188,6 @@
       "status": "pending"
     }
   },
-  "sha": "55b0b51d86038308fdeee253ddf66581da6196e0",
-  "synced_at": "2026-12-03T16:40:02+00:00"
+  "sha": "9563ce86ceb82be444ce853e06c3c3c7e8a9681f",
+  "synced_at": "2026-12-04T09:11:50+00:00"
 }
