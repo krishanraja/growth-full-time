@@ -1,12 +1,12 @@
 {
   "canon": {
-    "AGENTS.md": "9d4d3a39d0a5fbeb",
-    "NOW.md": "9238169273613c65",
+    "AGENTS.md": "fc99c8a3a0f5bd9d",
+    "NOW.md": "e599a863d2803f51",
     "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
     "docs/07-marketing.md": "e5e183e7188600fe",
     "docs/09-growth.md": "69fbad02fd6d2f24",
-    "docs/11-legal.md": "77d172de3a4cc0e0",
+    "docs/11-legal.md": "3d91c8e4d5991731",
     "docs/12-roadmap.md": "b576b3485a36de55",
     "docs/19-release-state.md": "34041a668b216d8b",
     "docs/21-go-to-market-agent.md": "6f0328fbfd58bf1a",
@@ -17,13 +17,30 @@
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
-    "NOW.md"
+    "AGENTS.md",
+    "NOW.md",
+    "docs/11-legal.md"
   ],
   "commits": [
     {
-      "date": "2026-12-03T20:36:06Z",
-      "sha": "9563ce86ce",
-      "subject": "docs(steward): 2026-12-03 re-stamp NOW.md, date the open Next line"
+      "date": "2026-12-04T20:24:42Z",
+      "sha": "bff3b118a8",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-04T20:24:33Z",
+      "sha": "b539a23fa0",
+      "subject": "docs(agents): point sessions to the voice tools doc (#128)"
+    },
+    {
+      "date": "2026-12-04T19:41:27Z",
+      "sha": "cf6c27d471",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-04T19:41:17Z",
+      "sha": "5f242f308c",
+      "subject": "Voice: disclose synthetic voices in the morning push; local soundbites and club opener (#127)"
     }
   ],
   "decisions": [
@@ -63,7 +80,7 @@
       "updated": "2026-11-29T04:33:29Z"
     }
   ],
-  "previous_sha": "55b0b51d86038308fdeee253ddf66581da6196e0",
+  "previous_sha": "9563ce86ceb82be444ce853e06c3c3c7e8a9681f",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -188,6 +205,6 @@
       "status": "pending"
     }
   },
-  "sha": "9563ce86ceb82be444ce853e06c3c3c7e8a9681f",
-  "synced_at": "2026-12-04T09:11:50+00:00"
+  "sha": "bff3b118a87522c1821be23a8135835605ec01d7",
+  "synced_at": "2026-12-05T01:02:52+00:00"
 }

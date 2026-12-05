@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `9563ce86ce` and from fulltime.fm on 2026-12-04T09:11:50+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `bff3b118a8` and from fulltime.fm on 2026-12-05T01:02:52+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
@@ -20,7 +20,9 @@ No match has 4 of 6 AI Pundits (newest: 1 of 6). A push sends fans to a match on
 
 Read these again before drafting anything:
 
+- changed: `AGENTS.md`
 - changed: `NOW.md`
+- changed: `docs/11-legal.md`
 
 ## Krish's actions
 
@@ -82,7 +84,10 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `9563ce86ce` 2026-12-03 docs(steward): 2026-12-03 re-stamp NOW.md, date the open Next line
+- `bff3b118a8` 2026-12-04 docs(closeout): fold closeout notes into NOW.md
+- `b539a23fa0` 2026-12-04 docs(agents): point sessions to the voice tools doc (#128)
+- `cf6c27d471` 2026-12-04 docs(closeout): fold closeout notes into NOW.md
+- `5f242f308c` 2026-12-04 Voice: disclose synthetic voices in the morning push; local soundbites and club opener (#127)
 
 ## Work in flight (open pull requests)
 
