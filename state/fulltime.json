@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "fc99c8a3a0f5bd9d",
-    "NOW.md": "e599a863d2803f51",
+    "NOW.md": "20e51a992a129a3b",
     "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
     "docs/07-marketing.md": "e5e183e7188600fe",
@@ -17,30 +17,13 @@
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
-    "AGENTS.md",
-    "NOW.md",
-    "docs/11-legal.md"
+    "NOW.md"
   ],
   "commits": [
     {
-      "date": "2026-12-04T20:24:42Z",
-      "sha": "bff3b118a8",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-04T20:24:33Z",
-      "sha": "b539a23fa0",
-      "subject": "docs(agents): point sessions to the voice tools doc (#128)"
-    },
-    {
-      "date": "2026-12-04T19:41:27Z",
-      "sha": "cf6c27d471",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-04T19:41:17Z",
-      "sha": "5f242f308c",
-      "subject": "Voice: disclose synthetic voices in the morning push; local soundbites and club opener (#127)"
+      "date": "2026-12-05T02:31:56Z",
+      "sha": "55d67da9dd",
+      "subject": "docs(steward): 2026-12-05 re-stamp NOW.md at bff3b11"
     }
   ],
   "decisions": [
@@ -80,7 +63,7 @@
       "updated": "2026-11-29T04:33:29Z"
     }
   ],
-  "previous_sha": "9563ce86ceb82be444ce853e06c3c3c7e8a9681f",
+  "previous_sha": "bff3b118a87522c1821be23a8135835605ec01d7",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -205,6 +188,6 @@
       "status": "pending"
     }
   },
-  "sha": "bff3b118a87522c1821be23a8135835605ec01d7",
-  "synced_at": "2026-12-05T01:02:52+00:00"
+  "sha": "55d67da9ddb27da860256949dd0b0097c4330184",
+  "synced_at": "2026-12-05T09:11:28+00:00"
 }
