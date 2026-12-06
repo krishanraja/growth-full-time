@@ -5,6 +5,21 @@ by the docs steward (`krishanraja/ai-harness`, `docs/steward/RUNBOOK.md`) and by
 hand. Nothing in this file describes current behaviour; `NOW.md` and `README.md` do. Text moved here from
 `NOW.md` keeps its wording verbatim; only its relative links are re-pointed to work from here.
 
+## 2026-12-06
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "What changed recently":
+
+- 2026-10-30 The seven channel tasks joined the plan as Step 7 of docs/GET-GOING.md (PR 18), dormant while the engine is held and until D1 clears. Krish asked for each saved Instagram growth prompt to be its own task, defined once in ai-harness `contract/channel-tasks.md`.
+- 2026-10-29 The credits step was built (PR 16). Krish chose "Scheduled sessions" to spend the share: the runner only reads it and refuses any spend past `remaining_for_you` or while held, and a report carries `credits_spent` at 1.16.0 only when a run spent.
+- 2026-10-29 Protocol 1.16.0, prepaid credits (PR 15). Ruling (Krish, 2026-10-29): a growth engine may spend up to its share of credits already paid for, with no per-batch approval. Full Time's shares are about 600 Higgsfield, 450 Runway and 50 21st Dev credits a month (docs/CONTROL-CENTER-BRIEF.md).
+- 2026-10-29 Held until Krish releases it (PR 14). Full Time is a few weeks from being in motion, so each report carries no proposals and one NOT_READY hold naming the readiness gates. It stopped five daily asks reaching his list for an engine that is not ready.
+
+From "Where it is right now":
+
+- A weekly branch sweep (`.github/workflows/branch-sweep.yml`, Sunday 03:17 UTC, and by hand) deletes every remote branch whose work is already on main and lists each branch it keeps with why: unmerged work, an open pull request, protected (Ruling, Krish, 2026-11-15). The script is `.github/scripts/branch_sweep.py`, copied unchanged from ai-harness, which holds the canonical copy. (2026-11-15)
+
 ## 2026-11-24
 
 Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
