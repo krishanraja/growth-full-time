@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "fc99c8a3a0f5bd9d",
-    "NOW.md": "902b2a4c50197e99",
+    "NOW.md": "443a48d882303438",
     "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
     "docs/07-marketing.md": "e5e183e7188600fe",
@@ -21,34 +21,9 @@
   ],
   "commits": [
     {
-      "date": "2026-12-05T11:12:01Z",
-      "sha": "be44a38d93",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-05T11:11:51Z",
-      "sha": "ef2b1624a5",
-      "subject": "docs(voice): record the first V15 Gaffer text test result (#131)"
-    },
-    {
-      "date": "2026-12-05T11:08:21Z",
-      "sha": "2d177b57f1",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-05T11:08:12Z",
-      "sha": "34bac97cbd",
-      "subject": "feat(voice): run the V15 Gaffer text test on the deployed site (#130)"
-    },
-    {
-      "date": "2026-12-05T10:46:26Z",
-      "sha": "21bd31a6be",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-05T10:46:14Z",
-      "sha": "47a4e0682f",
-      "subject": "Voice: V15 Gaffer text loop, built and estimated; record the morning push ruling (#129)"
+      "date": "2026-12-06T01:46:46Z",
+      "sha": "04e45c5d93",
+      "subject": "docs(steward): 2026-12-06 re-stamp head, fix NOW.md length audit"
     }
   ],
   "decisions": [
@@ -88,7 +63,7 @@
       "updated": "2026-11-29T04:33:29Z"
     }
   ],
-  "previous_sha": "55d67da9ddb27da860256949dd0b0097c4330184",
+  "previous_sha": "be44a38d930fc1b73deda70edb406e6251a1aced",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -213,6 +188,6 @@
       "status": "pending"
     }
   },
-  "sha": "be44a38d930fc1b73deda70edb406e6251a1aced",
-  "synced_at": "2026-12-05T18:07:41+00:00"
+  "sha": "04e45c5d93347aebfee1a7b5bbefa5bf3d6c64bc",
+  "synced_at": "2026-12-06T07:44:58+00:00"
 }

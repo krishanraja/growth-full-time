@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `be44a38d93` and from fulltime.fm on 2026-12-05T18:07:41+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `04e45c5d93` and from fulltime.fm on 2026-12-06T07:44:58+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
@@ -82,12 +82,7 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `be44a38d93` 2026-12-05 docs(closeout): fold closeout notes into NOW.md
-- `ef2b1624a5` 2026-12-05 docs(voice): record the first V15 Gaffer text test result (#131)
-- `2d177b57f1` 2026-12-05 docs(closeout): fold closeout notes into NOW.md
-- `34bac97cbd` 2026-12-05 feat(voice): run the V15 Gaffer text test on the deployed site (#130)
-- `21bd31a6be` 2026-12-05 docs(closeout): fold closeout notes into NOW.md
-- `47a4e0682f` 2026-12-05 Voice: V15 Gaffer text loop, built and estimated; record the morning push ruling (#129)
+- `04e45c5d93` 2026-12-06 docs(steward): 2026-12-06 re-stamp head, fix NOW.md length audit
 
 ## Work in flight (open pull requests)
 
