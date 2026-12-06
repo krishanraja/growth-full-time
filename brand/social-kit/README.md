@@ -23,7 +23,7 @@ The rules are [spec.md](spec.md), copied verbatim from the approved board. [LOCK
 The covers, seals and atmospheres come from the product's own code; the mark and wordmark are the product's PNGs. Nothing of the product is committed here: this repository is public.
 
 ```
-node brand/social-kit/prepare-assets.mjs C:\Users\krish\dev\mindmake\full-time
+node brand/social-kit/prepare-assets.mjs C:\Users\krish\dev\full-time
 ```
 
 The checkout is the first argument, else `FULL_TIME_REPO`, else `../full-time` beside this repository. The script copies `src/lib/pundit-cover.ts`, `match-seal.ts`, `match-atmosphere.ts`, `colour.ts`, `club-colours.ts`, `premier-league.ts` and `pundit/types.ts` into a temporary folder, patches their relative imports to `.ts`, runs them with Node's type stripping (Node 22.6 or later), and deletes the folder. It writes `local/brand-kit/assets/`, with `SOURCE.json` naming the product commit and each file's SHA-256. Add `--instance <take.json>` for a match outside the four.
