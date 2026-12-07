@@ -16,14 +16,12 @@
   "canon_added": [],
   "canon_from_index": true,
   "canon_removed": [],
-  "changed_since_last_sync": [
-    "NOW.md"
-  ],
+  "changed_since_last_sync": [],
   "commits": [
     {
-      "date": "2026-12-06T01:46:46Z",
-      "sha": "04e45c5d93",
-      "subject": "docs(steward): 2026-12-06 re-stamp head, fix NOW.md length audit"
+      "date": "2026-12-07T20:00:45Z",
+      "sha": "15f80d5cb8",
+      "subject": "Branch sweep: the canonical copy from ai-harness (#125)"
     }
   ],
   "decisions": [
@@ -55,15 +53,8 @@
     }
   ],
   "notes": [],
-  "open_pulls": [
-    {
-      "branch": "auditor/canonical-branch-sweep",
-      "number": 125,
-      "title": "Branch sweep: the canonical copy from ai-harness",
-      "updated": "2026-11-29T04:33:29Z"
-    }
-  ],
-  "previous_sha": "be44a38d930fc1b73deda70edb406e6251a1aced",
+  "open_pulls": [],
+  "previous_sha": "04e45c5d93347aebfee1a7b5bbefa5bf3d6c64bc",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -188,6 +179,6 @@
       "status": "pending"
     }
   },
-  "sha": "04e45c5d93347aebfee1a7b5bbefa5bf3d6c64bc",
-  "synced_at": "2026-12-06T07:44:58+00:00"
+  "sha": "15f80d5cb882399b262d67c7b9b28859889f08e8",
+  "synced_at": "2026-12-07T22:58:37+00:00"
 }
