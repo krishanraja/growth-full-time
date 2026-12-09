@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "73227b98ade0870a",
-    "NOW.md": "345d2a7e885c110e",
+    "NOW.md": "5f9dc49e3ed8d6a1",
     "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
     "docs/07-marketing.md": "e5e183e7188600fe",
@@ -17,19 +17,13 @@
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
-    "AGENTS.md",
     "NOW.md"
   ],
   "commits": [
     {
-      "date": "2026-12-08T06:55:57Z",
-      "sha": "5dbd1a0cde",
-      "subject": "docs(canon): sync the canon block to v2026.12.07.2 (#134)"
-    },
-    {
-      "date": "2026-12-08T06:47:29Z",
-      "sha": "c5f32a334d",
-      "subject": "docs(steward): 2026-12-08 re-stamp head after branch sweep copy"
+      "date": "2026-12-09T04:52:57Z",
+      "sha": "2dee8e9581",
+      "subject": "docs(steward): 2026-12-09 re-stamp head after canon sync"
     }
   ],
   "decisions": [
@@ -62,7 +56,7 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "15f80d5cb882399b262d67c7b9b28859889f08e8",
+  "previous_sha": "5dbd1a0cde25150de5d8466df3813d22cedafb90",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -187,6 +181,6 @@
       "status": "pending"
     }
   },
-  "sha": "5dbd1a0cde25150de5d8466df3813d22cedafb90",
-  "synced_at": "2026-12-08T08:16:59+00:00"
+  "sha": "2dee8e9581fe3cb69558ebd49449054db18bacd3",
+  "synced_at": "2026-12-09T05:53:37+00:00"
 }
