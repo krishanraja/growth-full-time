@@ -5,6 +5,14 @@ by the docs steward (`krishanraja/ai-harness`, `docs/steward/RUNBOOK.md`) and by
 hand. Nothing in this file describes current behaviour; `NOW.md` and `README.md` do. Text moved here from
 `NOW.md` keeps its wording verbatim; only its relative links are re-pointed to work from here.
 
+## 2026-12-09
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "Where it is right now":
+
+- paid ads are gated, not banned (Ruling, Krish, 2026-11-15): a paid draft waits on D5, D7, RELEASE and the rail, and D5 is an ask once the engine is released. From the Claude Ads review (docs/CLAUDE-ADS.md), `growth.py links audit` checks read-only that tracked links keep their tags when they land, and `growth.py learning plan|cost` says how long a test needs and what each counted event cost. Its first live run found every show link's share card is the site card. (2026-11-15) (2026-11-15)
+
 ## 2026-12-06
 
 Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
