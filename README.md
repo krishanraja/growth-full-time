@@ -4,8 +4,9 @@ Full Time's growth engine: enforce the owner's channel limits, read live
 product truth, keep creative and experiment history, reuse approved media and
 report honestly to Control Center through its growth engine protocol.
 
-No personal social accounts, cold outbound email, paid acquisition or paid
-media generation. All implementation belongs here. Full-time and Control
+No personal social accounts, cold outbound email or paid media generation.
+Paid ads are not banned (Krish, 2026-11-15): a paid test waits on ruling D5 and
+his approval of the exact spend. All implementation belongs here. Full-time and Control
 Center changes are handoff briefs. Nothing here sends or publishes marketing.
 
 ## Start here
@@ -24,7 +25,11 @@ fixtures, prepares one matchday pack (G2) when a show is published, and reports
 to Control Center with Krish's actions as plain lines. Each Monday it proposes the
 week's plan (G1). Krish answers in Control Center and posts by hand in Buffer;
 the engine reads the permalinks back and counts what worked. A format goes live
-only when its readiness, computed from Krish's own verdicts, says so.
+only when its readiness, computed from Krish's own verdicts, says so. The report
+itself is main's design (Ruling, Krish, 2026-11-15: Full Time v2 lands on main
+keeping main's Control Center report): while the engine is held it carries no
+proposals and one NOT_READY hold, and G1 and G2 are queued locally until they are
+folded into it (EXECUTION-PLAN.md, "Follow-ups from the v2 merge").
 
 ## Run
 
@@ -83,6 +88,21 @@ platform, account_scope brand, verified true, an actual HTTPS channel source_url
 and a timezone-aware verified_at within thirty days. Missing or stale proof
 keeps CHANNEL held. This registry does not approve release or consent.
 
+Two checks adopted from the Claude Ads review ([docs/CLAUDE-ADS.md](docs/CLAUDE-ADS.md)):
+
+```bash
+python3 growth.py links audit --pack local/pack.json      # read-only: tags reach the landing page, and the share card
+python3 growth.py learning plan --rate-b 24.5 --lift 1.5 --max-matchweeks 10
+python3 growth.py learning cost --spend-gbp 40 --events 12
+```
+
+`links audit` fetches only https pages on fulltime.fm, runs no scripts (so no
+analytics event fires), never follows a redirect elsewhere and never prints a share
+token; a page it cannot read is unknown, never a pass, and any fail exits 1.
+`learning plan` says how many matchweeks a two-arm test needs to meet the What-Works
+bar at assumed rates; `learning cost` gives cost per counted event with the count's
+interval. Both are planning, never evidence, and write nothing.
+
 ## Reuse approved media
 
 ```bash
@@ -107,9 +127,12 @@ needs review. Existing renders are reused. Nothing is uploaded.
 
 `automations.json` owns these two tasks. Reuse this persistent project and its
 private history. Scheduled commands use --require-existing-history. Never silently reset the ledger if a scheduled execution
-cannot access it. Each task ends with the Control Center loop below. The
-separate hourly GitHub sync only keeps public source state current. Schedule
-status and task IDs are recorded in the final handover.
+cannot access it. Each task ends with the Control Center loop below. No
+workspace run has reached Control Center yet: every report it holds for this
+engine is a GitHub dispatch (checked 12 November 2026). The separate hourly
+GitHub sync only keeps public source state current; its commits are named
+`chore(heartbeat): sync full-time <sha>` so the harness reads them as
+automation. Schedule status and task IDs are recorded in the final handover.
 
 ## The Control Center loop
 
@@ -144,14 +167,77 @@ counted on his numbers or list). Each run, in order:
    a lower_snake code (for example `unauthorized`, `report_conflict`,
    `history_unavailable`, `checks_failed`) or `unknown`.
 
+**Held** (Ruling, Krish, 2026-10-29: Not ready means a held activation state:
+no wake, no asks on his list, no growth council move, and the bearer stays
+valid). The engine is held when Control Center's directive says so (its held
+rule as the next action, or an `activation` state of `held`) or when the
+tracked [`activation.json`](activation.json) says so; a missing or unknown
+state there is held, and only Krish releases it. A held run still journals its
+attempts, syncs and reads decisions, but its report carries no proposals and
+exactly one `NOT_READY` hold naming what would make it ready: the rail at 4 of
+6 AI Pundits, the release decision, D7, attribution, the workspace, and D1,
+which stays pending until its full-time decision-log entry exists
+(engine/activation.py, `reporting.held_build`). Both say held today: Krish held
+it on 29 October 2026 in Control Center and in `activation.json`. Control
+Center does not wake a held engine, so the last wake here was on 29
+October; a hand-started run proved the held report live on 14 November.
+
+**Krish's instruction and the engine's state** (protocol 1.20.0; Ruling,
+Krish, 2026-11-11: every growth engine's priorities, obsessions, next steps
+and outstanding items feed live across Control Centre, and Krish instructs
+each engine with his next best action, which starts it). The directive may
+carry `krish_instruction`, his own next best action for this engine. It is
+never an approval, and his words never leave the private workspace: this
+repository and its Actions logs are public, so only the id and a SHA-256
+digest are printed or reported.
+
+```bash
+python3 growth.py cc instruction                     # read it; words go only to ignored local/control-center/instruction.json
+python3 growth.py cc ack --state started --line "What I am doing, in my own words."
+python3 growth.py cc ack --state done --line "What I did, in my own words."   # or blocked, with what would unblock it
+```
+
+`cc ack` refuses a line that repeats five of his words in a row, carries an
+address or a phone number, or moves backwards, and refuses everything while
+the engine is held. Sending the step it already holds again (`started` again,
+`blocked` again) with a new line updates what Krish sees (protocol 1.21.0); the
+same line again is refused as `ack_unchanged`. The next `cc morning` sends the
+acks. On the clean runner a dispatch acks the instruction `received` (the
+morning job acts on it), or `received` then `blocked` ("Engine held") while
+`activation.json` holds it, and puts one activity line first naming its id.
+While Control Center holds the engine its directive carries no instruction
+(`krish_instruction: null`) and nothing wakes it; his instruction waits there
+and is carried and woken once when he releases it. A dispatch's `run_id` adds
+the GitHub run id and attempt (`:gh<run>.<attempt>`), because an instruction
+can wake the repository twice in one day.
+
+When the directive says `features.engine_state`, the report goes out at
+`schema_version: "1.20.0"` with `priorities` (the North Star number this week
+against its target, then the open gates or constraints), `obsessions`
+(Krish's own quoted aims from docs/NORTH_STAR.md and AGENTS.md), `next_steps`
+(the first open step of docs/GET-GOING.md, then NOW.md's "What is next") and
+`instruction_acks` (engine/engine_state.py). Before that, nothing new is sent.
+It first reached Control Center in a hand-started held run on 14 November.
+
+**Prepaid credits** (protocol 1.16.0; Ruling, Krish, 2026-10-29). The directive
+may carry a `credits` block, Full Time's share of each prepaid pool.
+engine/credits.py writes it into the report's activity (a missing block is
+unknown: nothing is spent), and its guard refuses any spend past
+`remaining_for_you` or while held. A report carries `credits_spent` at
+`schema_version: "1.16.0"` only when a run itself spent. The runner holds no
+generator keys and spends nothing; the share is spent by the daily session in
+[docs/CREDITS-SESSION.md](docs/CREDITS-SESSION.md), whose scheduled task exists
+and is switched off while the engine is held.
+
 The report maps the engine's own outputs:
 
 | Engine output | Protocol report |
 |---|---|
-| `fulltime:YYYY-MM-DD:<kind>` (daily, report, dispatch) | `run_id` |
+| `fulltime:YYYY-MM-DD:<kind>` (daily, report, dispatch; a dispatch adds `:gh<run>.<attempt>`) | `run_id` |
 | Ready actions, at most three | `proposals[]`, wall `none`; a creative that passed every gate is wall `post` with `exact_payload` and `channel` |
-| Held drafts and closed gates | `holds[]`, one per code (RAIL, RELEASE, CHANNEL, CONSENT, DATA, D1 to D7) |
-| The pending rulings, one ask at a time (D7, then D2, D3; D1 and ORGANIC are approved; RELEASE is the product's own) | wall `strategy` proposals. D4, D5 and D6 unlock only channels the owner excluded, so they are holds, not asks |
+| Held drafts and closed gates | `holds[]`, one per code (NOT_READY, LIBRARY, RAIL, RELEASE, CHANNEL, CONSENT, DATA, D1 to D7). While `activation.json` or Control Center holds the engine, NOT_READY is the only hold and there are no proposals. LIBRARY is the weekly Growth Build reconcile |
+| The release decision and pending rulings (D1 and ORGANIC are approved; RELEASE is the product's own) | wall `strategy` proposals, D5 (the paid test) among them since 15 November. D4 and D6 unlock only channels the owner excluded, so they are holds, not asks |
+| Krish's actions today, the North Star readings and Google Analytics landings | `activity[]` lines, never objectives (Krish's actions only while the engine is not held) |
 | The weekly kill list | wall `strategy` proposals |
 | Human-confirmed publication receipts | `events[]` `creative_published` with the permalink |
 | `attributed_new_completers`, `marketing_cash_gbp` | `objectives[]` over the seven complete London days ending yesterday |
@@ -172,6 +258,17 @@ and times out after 20 seconds. The last summary is in
 `local/control-center/last.json`. The Actions workflow
 (.github/workflows/control-center.yml) has read-only contents permission,
 one concurrency group, a ten-minute timeout and no artifacts.
+
+## Closeout
+
+A session that changes this repository leaves one note,
+`now-notes/YYYY-MM-DD-<slug>.md` (`Status:`, optionally `Changed:`, `Next:` and
+one `North Star check (YYYY-MM-DD): holds.` line). When it reaches main (a
+push, or a merge by Auto-merge), `.github/workflows/closeout-fold.yml` runs
+`python3 growth.py closeout fold`: the note goes into NOW.md and is deleted, and NOW.md's oldest lines move
+verbatim to [docs/history/LOG.md](docs/history/LOG.md) to stay inside the
+harness audit's limits (engine/closeout.py). `python3 growth.py closeout
+check` refuses a note the fold cannot place, in the self-test and in CI.
 
 ## Reporting history
 
@@ -207,6 +304,7 @@ included in this public repository; restore its authorised bundle when absent.
 python3 growth.py --self-test
 python3 -m unittest discover -s tests -v
 python3 scripts/verify_repository.py
+python3 growth.py closeout check
 ```
 
 Tests include actual local FFmpeg rendering, policy and release gates,

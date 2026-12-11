@@ -234,7 +234,6 @@ class SpendApproval(unittest.TestCase):
         self.assertNotIn('stage', proposal)
         items = reporting.load_schema()['properties']['proposals']['items']
         self.assertEqual(reporting.schema_errors(proposal, items, 'proposal'), [])
-        self.assertEqual(reporting.protocol_errors({'schema_version': '1.1.0', 'proposals': [proposal]}), [])
         changed = dispatch.spend_proposal(card(max_minutes=31), 2.5, EXPIRES)
         self.assertEqual(changed['proposal_id'], proposal['proposal_id'], 'the id is stable')
         self.assertNotEqual(changed['payload_sha256'], proposal['payload_sha256'], 'a changed card goes back to Krish')

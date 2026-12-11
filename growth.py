@@ -66,6 +66,8 @@ waits for a full rail. A held item is still checked for every copy rule.
 
 Kinds: daily, radar, numbers, conversion, report.
 Operations: run, history, creative, experiment, metrics, assets, export, cc.
+Also: standards (the creative system, engine/creative_system.py) and closeout
+(check or fold the session closeout notes in now-notes/, engine/closeout.py).
 Environment: GITHUB_TOKEN optionally raises GitHub's read limit;
 CONTROL_CENTER_ENGINE_TOKEN (or local/control-center/token) and
 CONTROL_CENTER_URL are read only by growth.py cc. Packs stay local.
@@ -1241,6 +1243,10 @@ def self_test():
         t(f'automation "{au["name"]}" never asks to post', not re.search(r'\b(post|publish|send|upload|boost)\b', au['prompt'], re.I))
     t('every job file has an automation', {a['job'] for a in autos} == {f'jobs/{f}' for f in os.listdir(os.path.join(HERE, 'jobs'))})
     t('every automation ends with the Control Center loop', all('python3 growth.py cc ' in au['prompt'] for au in autos))
+    morning = Path(HERE, 'jobs', 'morning.md').read_text(encoding='utf-8')
+    t("the morning job pulls Krish's instruction first and acks it by hand (protocol 1.20.0)",
+      'growth.py cc ack' in morning and re.search(r'^2\. Pull Krish.s instruction[^\n]*growth\.py cc instruction', morning, re.M)
+      is not None and morning.find('growth.py cc instruction') < morning.find('End with `python3 growth.py cc morning'))
     from engine import reporting as protocol
     example = json.loads(Path(HERE, 'docs', 'control-center', 'engine-report.example.json').read_text(encoding='utf-8'))
     t('the protocol digest reproduces the worked example', protocol.seal(example)['payload_sha256'] == example['payload_sha256'])
@@ -1251,6 +1257,23 @@ def self_test():
               'knowledge/full-time-1000-users-playbook.md', 'knowledge/sources.json',
               'knowledge/copywriting-offers-demand-corpus.md', 'knowledge/copywriting-offers-demand-corpus-summary.md'):
         t(f'{f} exists', os.path.exists(os.path.join(HERE, f)))
+    from engine import closeout
+    t('every closeout note in now-notes/ is one the fold can place (engine/closeout.py)',
+      not [problem for note in closeout.read_notes(Path(HERE)) for problem in note['problems']])
+    sync_flow = Path(HERE, '.github', 'workflows', 'sync.yml').read_text(encoding='utf-8')
+    t('the hourly sync commits as automation, so NOW.md is never marked unreconciled by it',
+      'git commit -m "chore(heartbeat): sync full-time' in sync_flow)
+    from engine import insight_sheet
+    t('the insight desk adapter holds: humour and divergent through Control Center, sheets in local/, '
+      'a measurement idea first (config/insight-desk.json)',
+      insight_sheet.adapter_errors(insight_sheet.load_adapter()) == [])
+    revenue = json.loads(Path(HERE, 'config', 'revenue-desk.json').read_text(encoding='utf-8'))
+    t('the revenue desk adapter is measure first, with no spend authority and every named source present '
+      '(config/revenue-desk.json)',
+      revenue.get('schema') == 'revenue-desk-adapter/1' and revenue.get('stage') == 'measure first'
+      and revenue.get('spend_authority') == 'none'
+      and revenue.get('reading_plan', {}).get('metric') == 'attributed_new_completers'
+      and all(os.path.exists(os.path.join(HERE, r['path'])) for s in revenue['money_path'] for r in s['read']))
     ignored = Path(HERE, '.gitignore').read_text(encoding='utf-8')
     t('local/ is never committed (the repository is public)', re.search(r'^/?local/?$', ignored, re.M) is not None)
     print(f'growth-fulltime self-test passed: {n} checks')
@@ -1258,12 +1281,12 @@ def self_test():
 
 ENGINE_COMMANDS = ('run', 'history', 'creative', 'experiment', 'metrics', 'assets', 'export', 'cc',
                    'spec', 'formats', 'pack', 'buffer', 'library', 'session', 'dispatch', 'audience', 'ga4',
-                   'fixtures', 'actions', 'invariants')
+                   'fixtures', 'actions', 'invariants', 'links', 'learning')
 
 
 ENGINE_HELP = """engine commands (python3 growth.py <command> --help for each):
   run morning|weekly       the daily batch or weekly review, saved locally
-  cc morning|weekly|dispatch   the Control Center loop: report, read Krish's decisions
+  cc morning|weekly|dispatch|instruction|ack   the Control Center loop: report, read Krish's decisions
   actions [--all]          Krish's actions today and the engine's own to-do
   fixtures fetch|import|show   this London week's Premier League fixtures
   spec check|digest|compile|propose   the weekly plan, G1
@@ -1276,6 +1299,10 @@ ENGINE_HELP = """engine commands (python3 growth.py <command> --help for each):
   dispatch CARD            a Codex task card, behind the allowance guard
   audience actions|plan|followers   brand-profile actions within platform rules
   invariants check         every invariant in invariants/registry.json
+  divergent OP             divergent-thinker through Control Center: score and record free, paid moves capped
+  humour check|doctor      humour-engine's reading of a caption through Control Center; a check, never a send
+  links audit URL|--pack F  read-only: tracked links keep their tags when they land
+  learning plan|cost       how long a test needs, and cost per event with its band
   ga4 doctor|report|authorize   the fallback Google Analytics reader
   history, creative, experiment, metrics, export, standards   the ledger and creative system
 None of these posts, sends, schedules or spends."""
@@ -1285,6 +1312,17 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] == 'standards':
         from engine.creative_system import main as standards_main
         raise SystemExit(standards_main(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] == 'closeout':
+        from engine.closeout import command as closeout_command
+        raise SystemExit(closeout_command(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] in ('divergent', 'humour'):
+        # divergent-thinker and humour-engine at will, through Control Center on this engine's own bearer.
+        from engine import control_center as cc
+        tool = __import__('engine.' + sys.argv[1], fromlist=['command'])
+
+        def client():
+            return cc.Client(cc.base_url(), cc.load_token(LOCAL))
+        raise SystemExit(tool.command(sys.argv[2:], client))
     if len(sys.argv) > 1 and sys.argv[1] in ENGINE_COMMANDS:
         from engine.cli import main as operations_main
         return operations_main(sys.argv[1:], sys.modules[__name__])

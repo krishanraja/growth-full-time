@@ -15,6 +15,12 @@ version is refused.
 
 The bearer comes from CONTROL_CENTER_ENGINE_TOKEN or the ignored file
 local/control-center/token. It is never printed, logged or written.
+
+Protocol 1.20.0 (engine/engine_state.py): a directive may carry Krish's own
+instruction. It comes first in the run's work, inside the walls, and the
+report acks it by id. His words are never printed, logged or reported: they
+are kept only in the ignored local/control-center/instruction.json for the
+morning job, which records what it did with `growth.py cc ack`.
 """
 import datetime as dt
 import json
@@ -28,13 +34,15 @@ import urllib.parse
 import urllib.request
 import uuid
 
-from . import gates, policy, reporting
+from . import activation, ai_answers, credits, engine_state, gates, policy, reporting
 from .records import History, atomic_json, instant
 
 DEFAULT_URL = 'https://controlcenter.krishraja.com'
 TOKEN_ENV = 'CONTROL_CENTER_ENGINE_TOKEN'
 URL_ENV = 'CONTROL_CENTER_URL'
 TIMEOUT = 20
+DIVERGE_TIMEOUT = 300   # a full divergent-thinker run makes about 25 model calls inside Control Center's 300 s
+HUMOUR_TIMEOUT = 150    # a humour comprehension call takes longer than the protocol's 20 s
 LIMIT = 1_048_576
 MESSAGES = {
     'missing_token': 'Control Center bearer unavailable: set CONTROL_CENTER_ENGINE_TOKEN or write it to '
@@ -42,16 +50,36 @@ MESSAGES = {
     'token_malformed': 'The Control Center bearer is not a single printable token. Nothing was run.',
     'bad_base_url': 'CONTROL_CENTER_URL must be an https origin with no path, query or credentials. Nothing was run.',
     'wrong_engine': 'This dispatch names another engine. Nothing was run.',
+    'no_instruction': "No instruction of Krish's is kept here: run python3 growth.py cc instruction first. "
+                      'Nothing was recorded.',
+    'engine_held': 'The engine is held, so nothing is done or acked by hand; each report acks his instruction '
+                   'received and blocked. Nothing was recorded.',
+    'bad_ack_state': 'An ack by hand is started, done or blocked; received is recorded by itself. Nothing was recorded.',
+    'bad_ack_line': 'An ack line is one plain line of at most 280 characters with no address or phone number, '
+                    'saying what was done or what would unblock it. Nothing was recorded.',
+    'ack_quotes_words': "An ack line never repeats Krish's words (the repository is public): say what was done in "
+                        'your own words. Nothing was recorded.',
+    'ack_backwards': 'Acks move forward only: received, then started or blocked, then done, and nothing after done. '
+                     'Nothing was recorded.',
+    'ack_unchanged': 'That is the step it already holds, with the same line, so it would change nothing. To update '
+                     'what Krish sees, say what is new in a new line. Nothing was recorded.',
+    'bad_evidence_url': 'Evidence is an https URL. Nothing was recorded.',
+    'protocol_version_unsupported': 'Control Center sent another major protocol version than 1. Nothing was taken.',
 }
 
 
-class ControlCenterError(Exception):
-    """A lower_snake code, never a message, body, URL or credential."""
+SERVER_CODE = re.compile(r'^[a-z][a-z0-9_]{0,63}$')
 
-    def __init__(self, code, status=None):
+
+class ControlCenterError(Exception):
+    """A lower_snake code, never a message, body, URL or credential. server_code is Control
+    Center's own lower_snake reason when it gave one (daily_diverge_cap_reached, engine_held)."""
+
+    def __init__(self, code, status=None, server_code=None):
         super().__init__(code)
         self.code = code
         self.status = status
+        self.server_code = server_code if isinstance(server_code, str) and SERVER_CODE.match(server_code) else None
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -90,6 +118,8 @@ def base_url(value=None):
 
 STATUS_CODES = {400: 'bad_request', 401: 'unauthorized', 403: 'forbidden', 404: 'not_found',
                 409: 'conflict', 413: 'report_too_large', 429: 'rate_limited'}
+
+
 VERSION_REFUSED = 'protocol_version_unsupported'
 BY_HAND = {'post': 'post it yourself', 'send': 'send it yourself', 'spend': 'spend it yourself'}
 
@@ -114,7 +144,7 @@ class Client:
     def __repr__(self):
         return 'Client(<redacted>)'
 
-    def _call(self, method, path, body=None, headers=None):
+    def _call(self, method, path, body=None, headers=None, timeout=None):
         data = None
         head = {'Authorization': 'Bearer ' + self._token, 'Accept': 'application/json',
                 'User-Agent': 'growth-fulltime (+https://github.com/krishanraja/growth-fulltime)'}
@@ -124,7 +154,7 @@ class Client:
         head.update(headers or {})
         request = urllib.request.Request(self._base + path, data=data, headers=head, method=method)
         try:
-            with self._opener.open(request, timeout=self._timeout) as response:
+            with self._opener.open(request, timeout=timeout or self._timeout) as response:
                 status, raw = response.status, response.read(LIMIT + 1)
         except urllib.error.HTTPError as error:
             status = error.code
@@ -156,6 +186,37 @@ class Client:
             return ControlCenterError('server_error', status)
         return ControlCenterError(STATUS_CODES.get(status, 'unexpected_status'), status)
 
+    def _routed(self, path, body=None, method='POST', timeout=None):
+        """One call to an engine route that answers {ok: true, ...}; a refusal keeps Control Center's own code."""
+        status, payload = self._call(method, path, body, timeout=timeout)
+        if 200 <= status < 300 and isinstance(payload, dict) and payload.get('ok') is True:
+            return payload
+        error = self._refuse(status, payload) if status >= 300 else ControlCenterError('bad_response', status)
+        if isinstance(payload, dict):
+            error.server_code = (payload.get('error') if isinstance(payload.get('error'), str)
+                                 and SERVER_CODE.match(payload['error']) else None)
+        raise error
+
+    def capabilities(self):
+        """What Control Center serves this engine (features.divergent, features.humour). Reads only."""
+        return self._routed('capabilities', method='GET')
+
+    def divergent(self, body):
+        """One divergent-thinker call through Control Center (POST divergent, features.divergent): ideas, or a score
+        of this engine's own words against the obvious ones. score and record make no model call; diverge takes up
+        to four minutes. It approves, sends and posts nothing (engine/divergent.py)."""
+        wait = DIVERGE_TIMEOUT if isinstance(body, dict) and body.get('op') == 'diverge' else None
+        return self._routed('divergent', body, timeout=wait)
+
+    def humour(self, call):
+        """One humour-engine comprehension call through Control Center (POST humour, features.humour): the
+        published prompt and forced tool, Control Center's key and model, capped per day. A reading only
+        (engine/humour.py)."""
+        result = self._routed('humour', call, timeout=HUMOUR_TIMEOUT)
+        if not isinstance(result.get('payload'), dict):
+            raise ControlCenterError('bad_humour')
+        return result
+
     def attempt(self, record):
         status, payload = self._call('POST', 'attempts', record)
         if status in (200, 201) and isinstance(payload, dict) and payload.get('ok') is True:
@@ -169,18 +230,6 @@ class Client:
         if status == 200 and isinstance(payload, dict) and isinstance(payload.get('directive'), dict):
             if not (version_supported(payload.get('schema_version'))
                     and version_supported(payload['directive'].get('schema_version'))):
-                raise ControlCenterError(VERSION_REFUSED, status)
-            return payload
-        raise self._refuse(status, payload) if status >= 300 else ControlCenterError('bad_response', status)
-
-    def capabilities(self):
-        """What Control Center takes (ENGINE-PROTOCOL.md: check that the version you send is
-        in schema_versions). None when an older server has no such route."""
-        status, payload = self._call('GET', 'capabilities')
-        if status == 404:
-            return None
-        if status == 200 and isinstance(payload, dict):
-            if not version_supported(payload.get('schema_version')):
                 raise ControlCenterError(VERSION_REFUSED, status)
             return payload
         raise self._refuse(status, payload) if status >= 300 else ControlCenterError('bad_response', status)
@@ -335,32 +384,6 @@ def classify(decisions, proposals):
     return out
 
 
-def still_waiting(report, decided, answered=()):
-    """What a live report leaves on Krish's list: its walled asks he has not answered on
-    their current digest, in this run (`decided`) or any earlier one (`answered`, pairs
-    of proposal_id and payload_sha256). Control Center keeps an answered digest off his
-    list for good, so it never waits again. An ask answered on an older digest comes
-    back to him, so it still waits. A synthetic report puts nothing on his list, so it
-    returns None."""
-    if report.get('mode') != 'live':
-        return None
-    done = reporting.answered_pairs(answered) | reporting.answered_pairs(
-        (pid, row.get('payload_sha256')) for pid, row in ((decided or {}).get('answered') or {}).items())
-    return {p['proposal_id']: reporting.ask_kind(p) for p in report['proposals']
-            if p.get('wall') != 'none' and (p['proposal_id'], p['payload_sha256']) not in done}
-
-
-def answered_in(directive):
-    """(proposal_id, payload_sha256) of each answer in the directive's decisions_since (his
-    last seven days), so a run with no history of its own, such as a clean runner, still
-    knows what he has answered and asks the next thing instead."""
-    found = ((directive or {}).get('directive') or {}).get('decisions_since')
-    return reporting.answered_pairs(
-        (d.get('proposal_id'), d.get('payload_sha256')) for d in (found if isinstance(found, list) else [])
-        if isinstance(d, dict) and d.get('decision') in ('approved', 'declined', 'done')
-        and version_supported(d.get('schema_version')))
-
-
 def _jsonl(path):
     """The object rows of a local JSON-lines file; a line that cannot be read is skipped."""
     rows = []
@@ -404,34 +427,6 @@ def record_answers(local, decided, at):
     return len(new)
 
 
-def answered_before(local):
-    """Every (proposal_id, payload_sha256) Krish has answered, from decisions.jsonl."""
-    return reporting.answered_pairs((row.get('proposal_id'), row.get('payload_sha256'))
-                                    for row in _jsonl(Path(local) / ANSWERS))
-
-
-OVERLAP = dt.timedelta(minutes=15)
-
-
-def read_from(previous, moment=None):
-    """Where a run starts reading his decisions: the last read less fifteen minutes,
-    because decided_at is Control Center's clock and the read time is this machine's.
-    What is read twice is taken once (settle, record_answers and record_instructions
-    keep each answer once). With no valid last read, seven days back."""
-    try:
-        return reporting.iso(instant(previous) - OVERLAP)
-    except ValueError:
-        return reporting.iso((moment or reporting.utc_now()) - dt.timedelta(days=7))
-
-
-def waiting_from(value):
-    """A saved waiting map, or None when it is missing or not of the right shape."""
-    if not isinstance(value, dict) or not all(
-            isinstance(k, str) and isinstance(v, str) and v in reporting.ASK_KINDS for k, v in value.items()):
-        return None
-    return dict(value)
-
-
 def record_instructions(local, instructions, at):
     """Append each new instruction once (by proposal and digest) to the ignored
     local/control-center/instructions.jsonl. Returns how many were new."""
@@ -447,15 +442,13 @@ def record_instructions(local, instructions, at):
     return len(new)
 
 
-def execute(client, command, run_id, work, since, answered=()):
-    """The protocol loop. Returns a summary that names codes only. `answered` is what
-    earlier runs know he answered (answered_before), for what still waits."""
+def execute(client, command, run_id, work, since):
+    """The protocol loop. Returns a summary that names codes only."""
     started = reporting.utc_now()
     attempt_id = f'{run_id}:{started.strftime("%Y%m%dT%H%M%SZ")}:{uuid.uuid4().hex[:6]}'
     summary = {'command': command, 'attempt_id': attempt_id, 'run_id': None, 'status': None,
                'phase': None, 'error_code': None, 'report_sha256': None, 'readback': False,
-               'replayed': None, 'next_action': None, 'decisions': None, 'decisions_read_at': None,
-               'waiting': None}
+               'replayed': None, 'next_action': None, 'decisions': None, 'decisions_read_at': None}
 
     def finish(status, phase, code=None, delivered=None):
         record = {'attempt_id': attempt_id, 'command': command, 'run_id': delivered, 'status': status,
@@ -486,17 +479,10 @@ def execute(client, command, run_id, work, since, answered=()):
         return finish('failed', 'plan', error.code)
     except (ValueError, OSError, KeyError, TypeError, subprocess.SubprocessError):
         return finish('failed', 'plan', 'run_failed')
+    if notes.get('instruction'):
+        summary['instruction'] = notes['instruction']
     if reporting.schema_errors(report):
         return finish('failed', 'report', 'report_invalid')
-    try:
-        offered = client.capabilities()
-    except ControlCenterError as error:
-        return finish('failed', 'report', error.code)
-    if offered is not None:
-        summary['autonomy'] = offered.get('autonomy')        # ruling 3: Full Time should read handcrafted
-        versions = offered.get('schema_versions')
-        if isinstance(versions, list) and report['schema_version'] not in versions:
-            return finish('failed', 'report', 'version_not_offered')
     try:
         delivery = client.deliver(report)
     except ControlCenterError as error:
@@ -510,7 +496,6 @@ def execute(client, command, run_id, work, since, answered=()):
         return finish('failed', 'decisions', error.code, delivery['run_id'])
     summary['decisions'] = classify(decisions, delivery['report']['proposals'])
     summary['decisions_read_at'] = read_at
-    summary['waiting'] = still_waiting(delivery['report'], summary['decisions'], answered)
     code = notes.get('error_code')
     return finish('failed' if code else 'succeeded', notes.get('phase', 'decisions') if code else 'decisions',
                   code, delivery['run_id'])
@@ -521,8 +506,8 @@ def execute(client, command, run_id, work, since, answered=()):
 # ---------------------------------------------------------------------------
 def measurement_lines(local, today, rows=None, directive=None):
     """The North Star readings and Google Analytics landings, as activity lines for
-    Control Center. They stay out of the objectives until Control Center registers
-    the new keys (briefs/2026-10-27-control-center-measurement.md), and out of the
+    Control Center. The objective itself is reporting.objectives' attributed_new_completers,
+    so these stay activity lines (briefs/2026-10-27-control-center-measurement.md), and out of the
     printed summary, because the runner's log is public. Landings come from Control
     Center itself when its directive carries ga4_landings (Krish, 2026-10-27: "just
     get google analytics data from control center"), else from local/ga4/."""
@@ -554,6 +539,7 @@ def measurement_lines(local, today, rows=None, directive=None):
 
 
 LISTING_FRESH = dt.timedelta(days=7)
+LISTING_SKEW = dt.timedelta(minutes=15)    # this machine's clock against the session that read the listing
 
 
 def library_check(local, moment=None):
@@ -588,7 +574,7 @@ def library_check(local, moment=None):
         read = instant(read_at)
     except ValueError:
         return unreconciled('the listing does not say when it was read (read_at, an RFC 3339 time)')
-    if read > moment + OVERLAP:
+    if read > moment + LISTING_SKEW:
         return unreconciled(f'the listing says it was read at {read_at}, which is in the future')
     if moment - read > LISTING_FRESH:
         return unreconciled(f'the newest listing was read at {read_at}, more than 7 days ago')
@@ -603,16 +589,25 @@ def library_check(local, moment=None):
     return 'Growth Build library: ' + held['detail'], [(held['code'], held['detail'])]
 
 
-def directive_line(directive, dispatched=None):
+def directive_line(directive, dispatched=None, held=False):
+    """The directive in the report's words. Krish's instruction, when there is one, comes first (by id,
+    never his words); Control Center's push follows."""
     body = directive.get('directive') or {}
     action = body.get('next_action') or {}
     line = (f'Control Center push for {body.get("for_date", "today")}: '
             f'{action.get("proposal_id") or "no proposal"} (chosen by {directive.get("chosen_by", "rule")}); '
             'used as data, never as permission to send or post.')
-    lines = [line]
+    instr = engine_state.instruction(directive)
+    lines = ([engine_state.activity_line(instr, held)] if instr else []) + [line]
     if dispatched and body.get('directive_id') and dispatched != body['directive_id']:
         lines.append('The dispatch named a different directive from the one pulled; the pulled one was used.')
     return lines
+
+
+def held_line(sources):
+    named = ' and '.join({'control_center': 'Control Center', 'activation.json': 'activation.json'}[x] for x in sources)
+    return (f'Held by Krish ({named} says held): no proposals and no asks on his list; one NOT_READY hold '
+            'names what would make it ready. The bearer stays valid.')
 
 
 def action_lines(growth, today, state, directive):
@@ -630,11 +625,10 @@ def max_actions(directive):
     return min(3, value) if type(value) is int and value >= 0 else 3
 
 
-def workspace_work(growth, mode, report_mode, offline, observations, require_existing, waiting=None, answered=()):
-    """The morning batch or weekly review in the persistent workspace, mapped to a report.
-    `waiting` is what the last live delivery left on Krish's list (one ask at a time);
-    `answered` is what he has already answered (answered_before), with the directive's
-    own decisions_since added."""
+def workspace_work(growth, mode, report_mode, offline, observations, require_existing, client=None):
+    """The morning batch or weekly review in the persistent workspace, mapped to a report. With a client,
+    divergent-thinker scores the prepared captions against the published ones and records what went out
+    (engine/divergent.py; zero model calls, dormant until Control Center serves it)."""
     def work(directive):
         from .runner import run
         journal = History(Path(growth.LOCAL) / 'engine')
@@ -657,15 +651,23 @@ def workspace_work(growth, mode, report_mode, offline, observations, require_exi
         state = dict(growth.load_state() or {})
         state['push'] = record['gate']
         identities = state.get('brand_identities') or {}
-        identity_known = any(policy.identity_verified(x, platform) for x in identities.values()
-                             for platform in ('tiktok', 'instagram', 'youtube'))   # ruling 2: the three pushed
+        identity_known = any(policy.identity_verified(x, 'youtube') for x in identities.values())
         usage = record['usage']
         gate = record['gate']
-        activity = [f'Synced full-time {record["source_sha"][:10]}, read {record["source_observed_at"]}; '
-                    f'rail gate {"OPEN" if gate["open"] else "HOLD"}: {gate["why"]}.',
-                    f'Prepared {len(record["actions"])} of at most three actions; nothing was sent, posted or spent.',
-                    f'Recorded usage: {usage["marketing_cash_gbp"]} GBP marketing cash, {usage["model_calls"]} model calls, '
-                    f'{usage["audio_generation_calls"]} audio generation calls.']
+        is_held, sources = activation.held(directive)
+        instr = engine_state.instruction(directive)
+        acks = engine_state.workspace_acks(growth.LOCAL, instr, sources if is_held else [], reporting.utc_now())
+        head = directive_line(directive, held=is_held)
+        first, head = (head[:1], head[1:]) if instr else ([], head)
+        prepared = ('Held, so no action goes to his list; the batch stays in private history, and nothing was '
+                    'sent, posted or spent.' if is_held else
+                    f'Prepared {len(record["actions"])} of at most three actions; nothing was sent, posted or spent.')
+        activity = first + [f'Synced full-time {record["source_sha"][:10]}, read {record["source_observed_at"]}; '
+                            f'rail gate {"OPEN" if gate["open"] else "HOLD"}: {gate["why"]}.',
+                            prepared,
+                            f'Recorded usage: {usage["marketing_cash_gbp"]} GBP marketing cash, '
+                            f'{usage["model_calls"]} model calls, {usage["audio_generation_calls"]} audio generation '
+                            'calls.']
         held = reporting.held_creatives(saved['creatives'])
         activity.append(f'{len(held)} creatives are held in private history with their codes.')
         library_holds = []
@@ -674,31 +676,54 @@ def workspace_work(growth, mode, report_mode, offline, observations, require_exi
                             + record['native_weekly_review']['findings']['measurement'])
             line, library_holds = library_check(growth.LOCAL)
             activity.append(line)
-        activity += directive_line(directive)
+        activity += head
         activity += measurement_lines(growth.LOCAL, today, saved['observations'], directive)
-        activity += action_lines(growth, today, state, directive)
+        if client is not None:
+            from . import divergent
+            try:
+                activity += divergent.batch_lines(client, pack['items'], saved['creatives'],
+                                                  (today - dt.timedelta(days=divergent.RECORD_DAYS)).isoformat())
+            except (TypeError, ValueError, KeyError, AttributeError) as error:
+                activity.append('divergent-thinker: not consulted (' + type(error).__name__ + ')')
+        if not is_held:     # held means no asks of him (Ruling, Krish, 2026-10-29), so no action list either
+            activity += action_lines(growth, today, state, directive)
         degraded = [] if record.get('rail') is not None else ['The live rail was not read; fulltime.fm did not answer.']
         start = reporting.week_window(today)[0].isoformat()
+        objectives_list = reporting.objectives(today, saved['observations'], saved['runs'])
+        gates = (reporting.not_ready_parts(state, objectives_list, identity_known) if is_held
+                 else [a['text'] for a in record['actions']])
+        fields = engine_state.report_fields(directive, today, objectives_list, gates, is_held, acks)
+        notes = {'instruction': engine_state.shown(instr)} if instr else {}
+        pools = credits.read(directive)
+        activity += credits.lines(pools, is_held)
+        # AI answers are AEO-Engine's (protocol 1.22.0; Ruling, Krish, 2026-11-12): Full Time's standing in one line.
+        activity += ai_answers.lines(directive)
+        guard = credits.Guard(pools, is_held)
+        if is_held:
+            activity.append(held_line(sources))
+            report = reporting.held_build(
+                reporting.run_id_for(today, kind), report_mode, reporting.iso(reporting.utc_now()), state,
+                objectives_list, activity, events=reporting.publication_events(saved['creatives'], start),
+                identity_known=identity_known, degraded=degraded, engine_state=fields)
+            return report, notes
         report = reporting.build(
             reporting.run_id_for(today, kind), report_mode, reporting.iso(reporting.utc_now()), state,
             reporting.ready_creatives(saved['creatives']) + pack['items'], growth.load_rulings(),
-            reporting.objectives(today, saved['observations'], saved['runs']),
-            activity, held_items=held,
-            events=reporting.publication_events(saved['creatives'], start) + gates.events(growth.LOCAL, start),
+            objectives_list,
+            activity, held_items=held, events=reporting.publication_events(saved['creatives'], start),
             identity_known=identity_known,
             kill_list=record['native_weekly_review']['kill_list'] if mode == 'weekly' else (),
-            degraded=degraded, max_actions=max_actions(directive), waiting=waiting,
-            gate_proposals=gates.pending(growth.LOCAL), extra_holds=library_holds,
-            answered=reporting.answered_pairs(answered) | answered_in(directive))
-        return report, {}
+            degraded=degraded, max_actions=max_actions(directive), credits_spent=guard.credits_spent(),
+            engine_state=fields, extra_holds=library_holds)
+        return report, notes
     return work
 
 
-def runner_work(growth, report_mode, dispatched=None, waiting=None, answered=()):
+def runner_work(growth, report_mode, dispatched=None, run_id=None):
     """What a clean runner can see: the checks, the committed rulings and contracts,
-    and the public sources the hourly sync reads. No private history. `waiting` and
-    `answered` are as for workspace_work; a clean runner has no ledger, so they are
-    usually empty and the directive's decisions_since says what he answered."""
+    and the public sources the hourly sync reads. No private history. It has no model
+    and no workspace, so Krish's instruction is acked received here and acted on by the
+    morning job (or received and blocked while the engine is held)."""
     def work(directive):
         from .measurements import scorecard
         from .runner import constraints
@@ -707,13 +732,16 @@ def runner_work(growth, report_mode, dispatched=None, waiting=None, answered=())
         if os.environ.get('GITHUB_RUN_ID', '').isdigit() and re.fullmatch(
                 r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', os.environ.get('GITHUB_REPOSITORY', '')):
             run_url = f'https://github.com/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{os.environ["GITHUB_RUN_ID"]}'
-        activity, degraded, notes = [], [], {}
+        is_held, sources = activation.held(directive)
+        instr = engine_state.instruction(directive)
+        head = directive_line(directive, dispatched, held=is_held)
+        first, head = (head[:1], head[1:]) if instr else ([], head)
+        activity, degraded, notes = list(first), [], {}
         for name, script in (('Self-test', ['growth.py', '--self-test']),
                              ('Repository verification', ['scripts/verify_repository.py'])):
             quiet_env = {k: v for k, v in os.environ.items() if k != TOKEN_ENV}
-            quiet_env['PYTHONIOENCODING'] = 'utf-8'     # a Windows child would otherwise write its code page (R35)
-            proc = subprocess.run([sys.executable] + script, cwd=here, capture_output=True, text=True, encoding='utf-8',
-                                  errors='replace', timeout=300, env=quiet_env)
+            proc = subprocess.run([sys.executable] + script, cwd=here, capture_output=True, text=True,
+                                  timeout=300, env=quiet_env)
             last = (proc.stdout.strip().splitlines() or [''])[-1][:300]
             if proc.returncode == 0:
                 activity.append((f'{name} passed: {last}', run_url))
@@ -750,16 +778,82 @@ def runner_work(growth, report_mode, dispatched=None, waiting=None, answered=())
         activity.append(f'Rail gate {"OPEN" if gate.get("open") else "HOLD"}: {gate.get("why")}.')
         activity.append('Private history, held creatives, brand identity proof and approved aggregates stay in '
                         'the persistent workspace; this runner reports only what it can see.')
-        activity += directive_line(directive, dispatched)
+        activity += head
         activity += measurement_lines(growth.LOCAL, today, directive=directive)
-        activity += action_lines(growth, today, state, directive)
+        if not is_held:     # held means no asks of him (Ruling, Krish, 2026-10-29), so no action list either
+            activity += action_lines(growth, today, state, directive)
+        today_id = run_id or reporting.run_id_for(today, 'dispatch')
+        objectives_list = reporting.objectives(today, workspace=False)
+        acks = (engine_state.runner_acks(instr, sources if is_held else [], reporting.utc_now(), run_url)
+                if engine_state.features_on(directive) else [])
+        gates = (reporting.not_ready_parts(state, objectives_list, None) if is_held
+                 else [item['text'] for item in items])
+        fields = engine_state.report_fields(directive, today, objectives_list, gates, is_held, acks)
+        if instr:
+            notes['instruction'] = engine_state.shown(instr)
+        pools = credits.read(directive)
+        activity += credits.lines(pools, is_held)
+        # AI answers are AEO-Engine's (protocol 1.22.0; Ruling, Krish, 2026-11-12): Full Time's standing in one line.
+        activity += ai_answers.lines(directive)
+        guard = credits.Guard(pools, is_held)
+        if is_held:
+            activity.append(held_line(sources))
+            report = reporting.held_build(
+                today_id, report_mode, reporting.iso(reporting.utc_now()), state,
+                objectives_list, activity, identity_known=None, degraded=degraded, engine_state=fields)
+            return report, notes
         report = reporting.build(
-            reporting.run_id_for(today, 'dispatch'), report_mode, reporting.iso(reporting.utc_now()), state,
-            items, growth.load_rulings(), reporting.objectives(today, workspace=False), activity,
-            identity_known=None, degraded=degraded, max_actions=max_actions(directive), waiting=waiting,
-            answered=reporting.answered_pairs(answered) | answered_in(directive))
+            today_id, report_mode, reporting.iso(reporting.utc_now()), state,
+            items, growth.load_rulings(), objectives_list, activity,
+            identity_known=None, degraded=degraded, max_actions=max_actions(directive),
+            credits_spent=guard.credits_spent(), engine_state=fields)
         return report, notes
     return work
+
+
+def wake_suffix(env=None):
+    """A run id unique per wake (1.20.0): Krish's instruction can wake the repository a second time in a
+    day, so a GitHub run adds its run id and attempt. Elsewhere the revision suffix (:r2 to :r9) still
+    keeps a same-day rerun apart."""
+    env = os.environ if env is None else env
+    run, attempt = env.get('GITHUB_RUN_ID', '').strip(), env.get('GITHUB_RUN_ATTEMPT', '').strip() or '1'
+    if run.isdigit() and attempt.isdigit() and len(run) <= 20 and len(attempt) <= 4:
+        return f':gh{run}.{attempt}'
+    return ''
+
+
+def record_ack(args, growth):
+    """`growth.py cc ack`: what the morning job did with Krish's instruction, kept under ignored local/
+    for the next report. It makes no request."""
+    kept = engine_state.read_current(growth.LOCAL) or {}
+    held = activation.local_state() == 'held' or kept.get('held') is True
+    try:
+        entry = engine_state.record(growth.LOCAL, args.state, args.line, args.evidence_url,
+                                    reporting.utc_now(), held)
+    except engine_state.AckRefused as error:
+        return {'status': 'refused', 'error_code': error.code, 'message': MESSAGES[error.code]}, 1
+    return {'status': 'recorded', 'instruction_id': entry['instruction_id'], 'state': entry['state'],
+            'at': entry['at'], 'sent': False,
+            'message': 'Kept for the next report: python3 growth.py cc morning sends it.'}, 0
+
+
+def pull_instruction(client, growth):
+    """`growth.py cc instruction`: read today's directive and keep Krish's instruction, if any, under
+    ignored local/ for the morning job to act on first. Prints the id and digest only, never his words."""
+    try:
+        directive = client.directive()
+    except ControlCenterError as error:
+        return {'status': 'failed', 'error_code': error.code}, 1
+    is_held, sources = activation.held(directive)
+    instr = engine_state.instruction(directive)
+    engine_state.keep(growth.LOCAL, instr, sources if is_held else [], reporting.utc_now())
+    act = bool(instr) and not is_held
+    return {'status': 'read', 'instruction': engine_state.shown(instr), 'held': is_held, 'act': act,
+            'engine_state': engine_state.features_on(directive),
+            'file': 'local/control-center/instruction.json' if instr else None,
+            'message': ('Act on it first, inside the walls, then record what you did with growth.py cc ack.'
+                        if act else 'Held: do nothing on it; the report acks it received and blocked.'
+                        if instr else 'No instruction from Krish today.')}, 0
 
 
 def main(args, growth):
@@ -767,6 +861,8 @@ def main(args, growth):
     dispatched_engine = os.environ.get('CC_DISPATCH_ENGINE_ID', '').strip()
     if dispatched_engine and dispatched_engine != reporting.ENGINE_ID:
         return {'status': 'not_started', 'error_code': 'wrong_engine', 'message': MESSAGES['wrong_engine']}, 2
+    if args.target == 'ack':
+        return record_ack(args, growth)
     try:
         token = load_token(growth.LOCAL)
         base = base_url()
@@ -774,51 +870,43 @@ def main(args, growth):
         return {'status': 'not_started', 'error_code': error.code, 'message': MESSAGES[error.code]}, 2
     client = Client(base, token)
     del token
+    if args.target == 'instruction':
+        return pull_instruction(client, growth)
     report_mode = 'synthetic' if args.synthetic else 'live'
-    # Only a live workspace report carries every ask he can answer, the queued gates
-    # included, so only its run takes his decisions: it records his answers and
-    # instructions, settles gates and moves the read window. A synthetic run or a
-    # dispatch reads them and leaves every one for the next live workspace run.
-    takes = report_mode == 'live' and args.target != 'dispatch'
     ledger = Path(growth.LOCAL) / 'control-center' / 'last.json'
-    previous, waiting = None, None
+    previous = None
     try:
-        saved = json.loads(ledger.read_text(encoding='utf-8'))
-        previous = saved.get('decisions_read_at')
-        waiting = waiting_from(saved.get('waiting'))
+        previous = json.loads(ledger.read_text()).get('decisions_read_at')
     except (OSError, ValueError, AttributeError):
         pass
-    answered = answered_before(growth.LOCAL)
-    since = read_from(previous)
+    since = previous or reporting.iso(reporting.utc_now() - dt.timedelta(days=7))
     today = reporting.london_today()
     if args.target == 'dispatch':
         dispatched = os.environ.get('CC_DIRECTIVE_ID', '').strip()[:120] or None
-        summary = execute(client, 'dispatch', reporting.run_id_for(today, 'dispatch'),
-                          runner_work(growth, report_mode, dispatched, waiting, answered=answered), since, answered)
+        run_id = reporting.run_id_for(today, 'dispatch') + wake_suffix()
+        summary = execute(client, 'dispatch', run_id, runner_work(growth, report_mode, dispatched, run_id), since)
     else:
         kind = 'report' if args.target == 'weekly' else 'daily'
         summary = execute(client, args.target, reporting.run_id_for(today, kind),
                           workspace_work(growth, args.target, report_mode, args.offline, args.observations,
-                                         args.require_existing_history, waiting, answered=answered), since, answered)
+                                         args.require_existing_history, client), since)
     summary['mode'] = report_mode
-    if summary.get('waiting') is None:   # a synthetic or failed run leaves his list as it was
-        summary['waiting'] = waiting
     decided = summary.get('decisions')
     instructions = (decided or {}).get('instructions') or []
-    if takes and decided is not None and summary.get('decisions_read_at'):
+    # Only a live workspace run takes his decisions: it keeps his answers (his declines and
+    # amendments are the bar), records an approved go-live as an instruction for him, and
+    # settles any queued G1 or G2 gate he answered. A synthetic run or a dispatch leaves them.
+    if report_mode == 'live' and args.target != 'dispatch' and decided is not None and summary.get('decisions_read_at'):
         record_answers(growth.LOCAL, decided, summary['decisions_read_at'])
         record_instructions(growth.LOCAL, instructions, summary['decisions_read_at'])
         settled = gates.settle(growth.LOCAL, decided)
         if settled:
             summary['verdicts_recorded'] = len(settled)
-    else:
-        summary['decisions_read_at'] = previous     # nothing taken, so the next live run reads it all again
+    summary['decisions_read_at'] = summary.get('decisions_read_at') or previous
     atomic_json(ledger, summary)
     shown = dict(summary)
     if shown.get('decisions'):
         shown['decisions'] = {k: len(v) for k, v in shown['decisions'].items()}
-    if isinstance(shown.get('waiting'), dict):
-        shown['waiting'] = len(shown['waiting'])
     if instructions:
         shown['instructions'] = [x['line'] for x in instructions]
     return shown, 0 if summary['status'] == 'succeeded' else 1

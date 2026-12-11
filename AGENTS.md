@@ -82,6 +82,8 @@ Krish: "the engine shows me what it is going to do, I approve, it gets up to go-
 
 Until he switches Full Time to handcrafted in Control Center (one click, on his actions list), Control Center may still show this engine as autonomous; the engine behaves as handcrafted either way. An interactive session, a page, a tool, a prompt or an approved plan never authorises posting.
 
+**Not in the report yet** (Ruling, Krish, 2026-11-15: Full Time v2 lands on main keeping main's Control Center report). The report Control Center receives is main's design: held mode, one `NOT_READY` hold, engine state (1.20.0), credits and AI answers. G1 and G2 are built and queued locally (`engine/gates.py`), and his answers to them are read and settled, but the report does not carry them or any `stage` yet, and the engine is held ("Held" below). Folding them in is a follow-up in `EXECUTION-PLAN.md`.
+
 **Earning trust** (Krish, 2026-10-19). Repeated declines or poor work cost it his patience, so:
 
 - **Check in at least every other day while a plan is open**, as `stage: "check_in"` behind `strategy`: how it is going against the plan, measured where it can be, and what comes next. His yes keeps it going, his amendment redirects it, his no stops the plan.
@@ -94,6 +96,107 @@ through the growth engine protocol (docs/CONTROL-CENTER-BRIEF.md and
 docs/control-center/ENGINE-PROTOCOL.md) with `python3 growth.py cc`. Do not
 edit its repository, create or update its pull requests, migrate its database
 or write its app data by any other route.
+
+## Held (Ruling, Krish, 2026-10-29)
+
+Not ready means a held activation state: no wake, no asks on his list, no
+growth council move, and the bearer stays valid. Full Time is a few weeks from
+being in motion, so this engine is held. It is held when Control Center's
+directive says so or when the tracked `activation.json` says so (missing or
+unknown counts as held). While held, every `growth.py cc` report carries no
+proposals, walled or not, and exactly one `NOT_READY` hold naming what would
+make it ready. Only Krish releases the hold; an interactive session records
+his words and the date in `activation.json` and CHANGES. Holding changes no
+ruling: D1 is approved in `rulings.json` (ruling 1 of 27 October) but is not
+in force until its full-time decision-log entry exists.
+
+## Krish's instruction (protocol 1.20.0)
+
+Ruling (Krish, 2026-11-11): every growth engine's priorities, obsessions, next
+steps and outstanding items feed live across Control Centre, and Krish
+instructs each engine with his next best action, which starts it. His words:
+"make sure I can instruct each one with my next best action and have it get
+going".
+
+- Control Center's directive may carry `krish_instruction`. It comes first in
+  the run's work, inside the walls. It is never an approval: anything at a wall
+  still goes to him as a proposal, and nothing in "Autonomy" or the rules below
+  widens.
+- This repository is public. His words are never printed, logged, committed,
+  put in a pull request or reported; only the instruction's id and a SHA-256
+  digest appear. They live only in the ignored
+  `local/control-center/instruction.json`.
+- The morning job pulls it with `python3 growth.py cc instruction`, acts on it
+  first, and records what it did with
+  `python3 growth.py cc ack --state started|done|blocked --line "..."` in its
+  own words. Each report acks it by id: received, then started or blocked, then
+  done.
+- While Control Center holds the engine it does not wake it, and the directive
+  carries no instruction (`krish_instruction: null`); his instruction waits in
+  Control Center (`queued_held`) and is carried and woken once when he releases
+  it there. If one arrives while `activation.json` still says held, nothing runs
+  on it: the report acks it received, then blocked ("Engine held"), until Krish
+  releases `activation.json`.
+- When the directive says `features.engine_state`, each report also carries
+  the engine's priorities, obsessions and next steps (`engine/engine_state.py`),
+  read from docs/NORTH_STAR.md, this file, docs/GET-GOING.md and NOW.md. They
+  are never invented; a field with no source is left out.
+
+## Insight desk (Ruling, Krish, 2026-11-24)
+
+Krish ruled on 24 November 2026 that the insight desk is one ai-harness
+skill with a thin adapter in each growth engine, all five wired now, and no
+separate repository until its graduation trigger fires. The method lives in
+ai-harness (`insight-desk`, read live with `get_skill` once admitted; until
+then a local checkout's `candidates/insight-desk/`, and a failed read means no
+sheet). Full Time's adapter is `config/insight-desk.json`:
+
+- **Humour is a check through Control Center.** `python3 growth.py humour
+  check` reads a caption through Control Center's humour route on this engine's
+  bearer (`engine/humour.py`: at_person, needs_explaining, forced); it never
+  writes or rewrites a joke, pundit voice stays with full-time and the creative
+  system, and unavailable is never a pass.
+- **Divergent runs through Control Center**, in `growth-fulltime:ideas` and
+  `growth-fulltime:copy` (`engine/divergent.py`), dormant until capabilities
+  serve `features.divergent`. The morning batch only scores its captions
+  against the published ones and records what went out, with no model call.
+  Paid moves run at will (`python3 growth.py divergent <op>`), refuse while
+  held, and stay inside Control Center's daily caps; a cap answer is final.
+- **The first sheet is a measurement idea.** While NOW.md says U4 with no
+  reading, every idea on the sheet is a measurement idea.
+- **Sheets live in `local/insight/`**, never committed. `engine/insight_sheet.py`
+  checks one (the skill's `insight-sheet/1` rules plus this engine's).
+- **The hook is G1.** `python3 growth.py spec propose <spec> --expires-at <iso>
+  --insight <sheet>` checks the sheet against the adapter and NOW.md and names
+  its lead in the plan's why and evidence. The spec, its digest and Krish's
+  Clear are unchanged, and a measurement lead needs the spec to name
+  `attributed_new_completers`. Without `--insight`, propose is as before. The
+  signed week then reaches `crew/take_writer`.
+- **Methods are checked against the skill only when it is at hand.** Set
+  `INSIGHT_DESK_SKILL` to a checkout of the skill and the hook checks each
+  idea's method against its `references/methods-by-category.md`; unset, a
+  method is checked for its shape only, and the output says
+  `methods_checked: false`. This repository keeps no copy of the list.
+- **Held means local.** While the engine is held, no ask reaches his list.
+  Approving an idea is plan approval only; it writes ideas, never copy, and
+  never posts, sends, schedules or spends.
+
+## Revenue desk (Ruling, Krish, 2026-11-24)
+
+Krish ruled on 24 November 2026 to build the revenue desk as recommended:
+one ai-harness method (`revenue-desk`, read with `get_skill` once admitted;
+until then a local checkout's `skills/revenue-desk/`), run by
+krishanraja/strategist, with a thin adapter here, `config/revenue-desk.json`.
+
+- **Measure first.** No step here is counted and Full Time has no paid step,
+  so the desk runs no money path rule, reach check or test card. Its one
+  output is the reading plan for `attributed_new_completers` (MEASUREMENT.md,
+  "The North Star number"): the export full-time owes, how it is imported and
+  where it is scored.
+- **Bands are assumptions**, unset until two counted weeks, and bind only
+  after Krish's yes. `spend_authority` is none.
+- **Held means local**, as for the insight desk. `tests/test_revenue_desk.py`
+  and the self-test check that the adapter parses and its sources exist.
 
 ## Read before a job
 
@@ -110,19 +213,29 @@ or write its app data by any other route.
 
 ## Owner instructions
 
-Krish, 17 October 2026: no personal social media accounts, no cold outbound
-email, and cost as close to free as possible. These apply to held drafts too.
-Krish, 17 October 2026: finish growth-fulltime before handing him a Control
-Centre brief. No implementation work in Control Centre.
+Krish, 17 October 2026: "this cannot use my personal social media accounts
+and no cold outbound email. This needs to be as low cost and close to free as
+possible." These apply to held drafts too.
+Krish, 17 October 2026: "you are not to do any actual work in control-center,
+only pass me a brief once you have completed your work". Since 19 October this
+engine reports through the protocol (below); there is still no implementation
+work in Control Centre.
 
 - Use Full Time's product and verified brand identities. Never inspect or use
   Krish's personal posts, followers, DMs, contacts or WhatsApp groups.
 - WhatsApp copy is for voluntary sharing by listeners. Email requires an
   inbound request or explicit permission covering that message. Keep recipient
   details in their existing system, outside packs and this public repository.
-- No cold press or creator pitches, ads, paid creators, prizes, new SaaS or
-  paid generation. The active first public channel is branded YouTube, after
-  release and channel decisions. Other brand channels are expansion options.
+- No cold press or creator pitches, paid creators, prizes, new SaaS or
+  paid generation. Paid ads are not banned (Ruling, Krish, 2026-11-15: "Full
+  Time does not ban paid ads"): a paid test waits on D5, which needs D7, and on
+  RELEASE and the whole-match rail gate, and money moves only on his approval of
+  that exact spend; the engine never spends it. Prepaid credits Krish has already paid for are not new
+  money: once he releases the engine, its share may be spent by the daily
+  session in docs/CREDITS-SESSION.md (Ruling, Krish, 2026-10-29), and nothing
+  it makes goes out without its own approval. The active first public channel
+  is branded YouTube, after release and channel decisions. Other brand
+  channels are expansion options.
   Since 27 October (Krish, rulings 1 and 2 above): every Full Time handle is
   reserved and TikTok, Reels and Shorts are pushed daily once a format is ready,
   under the per-take gate. The Higgsfield and Runway credits already placed
@@ -193,9 +306,13 @@ ruling 3 he posts by hand, and nothing here sends, posts, spends or publishes. T
 `growth.py` handles sync, canon, rail, tracked links, pack checking and local
 storage. `post` is a compatibility name for saving locally; it makes no remote
 request. New operations are documented in README: `run`, `history`, `creative`,
-`experiment`, `metrics`, `assets`, `export`, and `cc`, the Control Center loop
+`experiment`, `metrics`, `assets`, `export`, `cc`, the Control Center loop
 (engine/control_center.py, the one transport; engine/reporting.py builds and
-checks the report).
+checks the report; engine/engine_state.py reads Krish's instruction and fills
+the 1.20.0 state; engine/credits.py reads the credits share), `standards`
+(the creative system) and `closeout` (engine/closeout.py). `cc instruction`
+only reads the directive, and `cc ack` only writes the ignored ledger; neither
+sends a report.
 
 A draft uses an exact creative ID, account scope, source commit and all held
 reasons in `holds`. Brand work without identity proof has CHANNEL; acquisition
@@ -218,14 +335,18 @@ from a validated backup; never silently reset it.
 private history survives. Hosted tasks must verify the existing workspace
 before running; never silently start a fresh ledger. No duplicate eight-job
 setup. The hourly GitHub source-sync workflow is infrastructure, not an agent
-job. So is `.github/workflows/control-center.yml`, which runs
+job; its commits are named `chore(heartbeat): sync full-time <sha>` so the
+NOW.md audit and the closeout rule read them as automation. So is
+`.github/workflows/control-center.yml`, which runs
 `python3 growth.py cc dispatch` on a clean runner when Control Center wakes
 the repository (about 06:10 London): the self-test, repository verification,
 the public sources, the committed rulings and contracts. It cannot see private
 history, so the objectives measured only in the workspace report as missing
-with that reason. A morning HOLD run produces at most three useful actions and
-no repeated bank of promotional copy. Krish's budget is twenty minutes daily,
-thirty weekly.
+with that reason. Control Center does not wake a held engine: its last wake
+here was on 29 October 2026, a hand-started dispatch run proved the held report
+live on 14 November 2026, and no workspace run has ever reached it. A morning HOLD run produces at most three
+useful actions and no repeated bank of promotional copy. Krish's budget is
+twenty minutes daily, thirty weekly.
 
 ## Verification and handoff
 
@@ -235,5 +356,82 @@ runs, publication preservation, locking, recovery, report field preservation,
 real FFmpeg rendering, and the Control Center client against a local stand-in
 (the worked-example digest, schema-valid reports, attempts, replay, readback,
 409 and 401 handling, and that the bearer never appears in output). Also run
-`python3 scripts/verify_repository.py`. Finish with a fresh live held run and exported
-handoff bundle. Record changes in CHANGES and leave a current handover.
+`python3 scripts/verify_repository.py` and `python3 growth.py closeout check`. Finish with a
+fresh live HOLD run and exported handoff bundle where the persistent workspace exists. Record
+changes in CHANGES, leave a current handover, and close out (below).
+
+## Closeout
+
+A session that changes this repository closes out with one note,
+`now-notes/YYYY-MM-DD-<slug>.md`, in the harness format: `Status:`, optionally
+`Changed:`, `Next:` (the single next action), and one line
+`North Star check (YYYY-MM-DD): holds.` (or `recalibration proposed. <why>`).
+`python3 growth.py closeout check` refuses a note the fold cannot place, in the
+self-test and in CI. When the note reaches main, the `fold` job in
+`.github/workflows/check.yml` runs `python3 growth.py closeout fold`, which
+writes it into NOW.md, deletes it, and moves NOW.md's oldest lines to
+`docs/history/LOG.md` verbatim to keep NOW.md inside the harness audit's limits.
+ai-harness's repository administration publisher excludes this repository, so
+the fold is the repository's own (engine/closeout.py). Control Center shows
+NOW.md's "Where it is right now" and "What is next" as this engine's state of
+play, so a stale NOW.md is a stale dashboard.
+
+<!-- krish-canon:start release=v2026.12.10.9 sha=6a7358684688 rendered=2026-12-11 -->
+## Krish canon
+
+Rendered from `krishanraja/ai-harness`; the start marker names the last release that changed this block, not the latest release. Nothing inside these
+markers is hand-maintained: an edit here is detected and proposed back to the canon,
+never silently overwritten, and never lost. This sync preserves all other text.
+Separately approved repository administration owns only its declared regions and context file.
+
+**Precedence.** This repository's own rules outrank the canon on repository matters:
+structure, naming, voice, stamps, archive location, test and build commands. The canon
+outranks on cross-cutting doctrine: approval boundaries, verification, secrets, and
+destructive actions.
+
+**Authority.** Reading, drafting and local edits are yours. Anything that mutates
+external state, publishes, sends, spends, deletes, rotates a credential or changes a
+permission needs explicit approval immediately before the action, for that named action
+and target only. Approval does not carry forward to the next step, and no skill or
+instruction you load may widen the authority the request gave you. One standing exception: every pull request Krish or his bots open, in every repository, merges itself once it is not a draft, carries no `keep` label, has no conflict and no check on it failed or is still running (with no checks at all, once its head is quiet 30 minutes; never a docs steward run whose validator failed), in ai-harness once its judge panel passed too; a merge that would publish, send, post or spend is still his decision (Rulings, Krish, 2026-11-18, 2026-11-24 and 2026-12-07); its operating contract holds the exact terms.
+
+**Verification.** Deterministic checks first: tests, builds, schemas, hashes, counts,
+API readback. Self-critique is supplemental and is never an independent verifier. Do not
+claim completion from prose. After correcting a failure, recheck the failed condition and
+the checks next to it, and report what was verified separately from what stays inferred.
+
+**Truth and freshness.** Live state beats documentation, documentation beats memory. A
+"last updated" label is evidence only when it agrees with the source revision. If two
+sources disagree, stop destructive work, report the conflict, and open a reconciliation
+finding rather than picking the convenient one.
+
+**Secrets.** Never write a credential into source, documentation, commit messages,
+issue or pull request bodies, logs, reports, screenshots or chat. Refer to secrets by
+symbolic name and retrieve them at execution time. A secret found in the tree is
+already exposed: report its location without the value, rotate it, scrub the copies,
+and add the gate that stops the next one.
+
+**Corrections are the training data.** When Krish overrules a decision, record it in the
+commit body as `Ruling (Krish, YYYY-MM-DD): the ruling, in one line`. That line is read
+across every repository in the fleet and is how this canon learns. A correction that
+lives only in a chat window teaches nothing.
+
+**Route.** principles, then context, then `strategy-brief`, then the producer, then
+`verification-loop`, then the approval gate, then delivery. The narrowest applicable
+skill wins; a broad "always" or "mandatory" claim inside a skill never overrides the
+router. One primary writer; validators may stack after it, competing writers may not. **North Star:** before any work, read the North Star linked from the `north-star` block in `AGENTS.md` or `CLAUDE.md`, say which part of it the task moves, and say so first when it moves nothing; only Krish changes it, and a repository with none asks him for one. Then read the number's urgency (U1 to U5) in `NOW.md` and push at the intensity `contract/north-star-metric.md` sets for it; urgency never widens authority. A growth engine also follows that file's Engines section. Where the Control Center connector offers it, read your repository's open instruction first with `get_engine_instruction`, and answer it with `ack_engine_instruction`, which records only that instruction's state in Control Center and so, like a taste report, is exempt from the approval wall and is never a send, post or publish to anyone (Ruling, Krish, 2026-11-14); never print, log or commit his words. `registered: false` means the repository is no engine; a failed read means do not act from memory. **Close out:** before a session that changed the repository ends, write `now-notes/YYYY-MM-DD-<slug>.md` (`Status:`, `Next:` the single next step, and one dated North Star check line: holds, or recalibration proposed for Krish), folded into `NOW.md` on main. **Folders:** a session that creates a folder in Krish's Google Drive or dev folders, or moves, renames, merges or removes one there with his yes for that folder (removing one stays his decision, under the Authority rules above), reports the change to krishanraja/filearchives with his words, the way that repository's AGENTS.md says; a session that cannot reach his computer names the change in its closeout note instead, and filearchives follows every folder by id either way (Ruling, Krish, 2026-11-24; docs/proposals/2026-11-24-folder-change-reports.md). **Branches:** each session works in its own worktree on its own branch, one branch per pull request; a branch with no pull request after a day gets one or is removed, and every repository carries the weekly branch sweep (`.github/workflows/branch-sweep.yml`, canonical in ai-harness), which deletes branches whose work is already on main and lists the rest (Ruling, Krish, 2026-11-15; docs/proposals/2026-11-15-branch-hygiene.md); deleting any other unmerged branch is Krish's decision, and his standing one is that internal-auditor may also retire idle work within the bounds in the operating contract's Authority section (Ruling, Krish, 2026-11-23). **Codex:** Claude opens a Codex session only through the repository's codex_thread tool (`scripts/codex_thread.mjs`, canonical in ai-harness), from a session on Krish's computer when he must see or share the session, and a Codex start failure is reported in one line, never worked around by editing MCP or Claude settings (Ruling, Krish, 2026-11-15; docs/proposals/2026-11-15-visible-codex-sessions.md). Whenever Claude starts or spawns a session he can open (a Codex thread, a Claude Code session, a cloud session), it tells Krish that session's exact name in the same message, and its id or link where it has one; a session he cannot name is one he cannot find (Ruling, Krish, 2026-11-16). Content production is the one exception and opens no session: Claude queues it as Codex cards from the cloud to the build lane, which builds them away from his Codex Desktop app and hands each result back to the Claude session that checks and records it, while social media legwork runs only in a codex_thread session on his computer that he can watch (Ruling, Krish, 2026-11-15). Claude owns strategy, planning, orchestration, verification and writing learnings back, and is the only writer to ai-harness and Google Drive; Codex does art direction, visual builds and browser legwork, a defined minimum of every video session, and hands what it made or read to the Claude session that checks and records it; Codex's own report is never proof, and no rule here widens what either may post, send or spend (Ruling, Krish, 2026-11-15; docs/proposals/2026-11-15-claude-codex-division.md). **One home per fact:** read a venture's state from its repository, doctrine from ai-harness; never keep a copy. **Neighbours:** before you build or decide, read what every other repository can do for you in krish-principles `references/capabilities.md` (generated from the registry in `state/fleet.yaml`; Control Center `get_skill` serves it), and when your work matches one's trigger, call it through its route instead of doing its job yourself; a call goes through that repository's own walls, and this widens nothing a session may post, send or spend (Krish, 2026-11-24). **Research:** file routing's home for a research document is the research library: the session that wrote it files it there as it writes, where its authority already covers that write (`add_piece_material`, kind `research`, on its piece or on its venture's own shelf), and cites it by id; it is not committed to a repository as its home or left only in scratch or a chat, and every other artifact follows file routing as before (docs/proposals/2026-11-14-research-shelf-route.md). **Divergence:** when the obvious answer is not good enough (a number at U4 or U5 with nothing proposed, ideas returning the same, an angle about to be committed, a draft that feels familiar), consult divergence-engine (formerly divergent-thinker) through Control Center, in the repository's own namespace only (never another venture's), cheapest move first (`score` and `record` spend nothing; `map`, `provoke`, `challenge` and `diverge` are paid model calls that follow this contract's spend rules, and Control Center also refuses them past the per-caller daily caps in krishanraja/divergence-engine `docs/WHEN-TO-USE.md`, never routed around): the engine route, the repository's own `divergent` command, or the connector tools `divergent_score`, `divergent_record` and `divergent_run`, as krishanraja/divergence-engine `docs/WHEN-TO-USE.md` says. Never for facts, exact words or Krish's taste. Its sparks are proposals: checked against the repository's own walls, reduced to one, labelled `divergent-thinker spark <id>, run <run>` (the label keeps the former name, which Control Center counts), and sent through the normal approval flow; `divergent_record` writes only to that namespace's memory and is never a send, post or publish to anyone (Ruling, Krish, 2026-11-18; docs/proposals/2026-11-18-divergent-thinker.md; renamed by Ruling, Krish, 2026-11-24; docs/proposals/2026-11-24-fleet-renames.md). **Taste:** where the Control Center connector offers them, before writing or designing for Krish read his approved rules with `get_approved_taste` (form only; empty means none yet, never invent one; without the connector, the `krish-voice` and `krish-design` copies), giving the repository you are in (owner/name) and, from a repository that serves several ventures, the venture the work is for; it returns only that venture's rules, never another's (Ruling, Krish, 2026-10-28: the taste ledger is keyed by venture, not repository), and when he states a preference about voice, design, a piece or an idea, send his exact typed words to `report_to_taste_engine` with where and when he typed them and the repository you are in (naming the venture from a repository that serves several); anything else you noticed goes only as an observation. A defect or engine failure never goes there: record it with `record_harness_observation`, so the taste system holds only preference and inspiration (Ruling, Krish, 2026-11-23). A report writes only to his own taste ledger and is exempt from the approval wall above (Ruling, Krish, 2026-10-26: "reports to my taste ledger are exempt from the approval wall"); it is never a send, post or publish to anyone. Never answer a card or approve a rule for him. **Voice:** words in Krish's name or on his personal channels (his email, posts, comments, scripts, talks, his book, and anything a synthetic voice of his will say) meet `krish-voice` at five moments. Before planning or drafting, read its SKILL.md live with Control Center `get_skill` (the installed copy where the harness is installed), the references it names for that job, and `get_approved_taste`. Before Krish sees a draft, run `check_voice` on the channel where it lands, rewrite a hard fail, and put the score beside the draft. When he edits or corrects the words, his exact typed words go to `report_to_taste_engine` as the Taste clause says. Before a cloned voice of his says anything, the text has passed `check_voice` and is bound to that pass by its sha256. A failed `get_skill` or `check_voice` stops the work: never act from memory or a copy, and keep pointers to `krish-voice` only, never its rules (Ruling, Krish, 2026-12-10; docs/proposals/2026-12-10-voice-at-the-right-moment.md).
+
+**Who Krish is.** Purpose: "I see what is coming before it is obvious and make it
+legible to people while it still counts." Mindmake is his mission and his one company;
+Heartside, Full Time, Legibility, CTRL and Pulse roll into it. One queue: the mission
+leads, and product work is ordered beneath it by the live priority ladder. Profile,
+decision rules and standing rulings: `skills/krish-principles/references/who-krish-is.md`
+in the harness. What he works on is live, never copied here; read it from Control Center at
+https://controlcenter.krishraja.com/api/canon/KRISH.md (and `PORTFOLIO.md` beside it).
+
+**Where the rest lives.** The operating contract, the routing contract and the
+35 curated skills are in `krishanraja/ai-harness`. On a machine with the harness installed the same skills are under the user skills root, and the local copy is
+authoritative for reading; the repository is authoritative for what is correct. Where none is installed (claude.ai, a cloud session), read each skill live with Control Center `get_skill`.
+
+**This repository's own rules:** `AGENTS.md`, `PLAYBOOK.md`
+<!-- krish-canon:end -->

@@ -215,7 +215,7 @@
    "origin": "R24",
    "status": "enforced",
    "enforced_by": "engine.control_center.version_supported",
-   "test": "tests.test_protocol_v11.VersionRefusalTests.test_any_1x_is_taken_and_another_major_is_refused",
+   "test": "tests.test_decisions.VersionRefusalTests.test_any_1x_is_taken_and_another_major_is_refused",
    "remains": null
   },
   {
@@ -466,9 +466,9 @@
    "rule": "The plan, go-live and check-in loop, with amended_sha256, checking in every other day.",
    "origin": "doc rule 2",
    "status": "open",
-   "enforced_by": "engine.reporting.protocol_errors",
-   "test": "tests.test_protocol_v11.StageTests.test_plan_go_live_and_check_in_are_valid_and_taken",
-   "remains": "Stages and amendments are code. Posting is handcrafted (ruling 3), so a go-live is an instruction for Krish. The every-other-day check-in is not scheduled in code."
+   "enforced_by": "engine.control_center.amended_digest",
+   "test": "tests.test_decisions.AmendmentTests.test_his_verified_version_is_what_he_approved",
+   "remains": "Amendments are code (amended_sha256). Stages are not in main's report yet (EXECUTION-PLAN.md, follow-ups from the v2 merge, item 2). Posting is handcrafted (ruling 3), so a go-live is an instruction for Krish. The every-other-day check-in is not scheduled in code."
   },
   {
    "id": "DOC03",
@@ -483,10 +483,10 @@
    "id": "DOC04",
    "rule": "One ask per engine at a time, deferring to subject_ref.",
    "origin": "doc rule 4",
-   "status": "enforced",
-   "enforced_by": "engine.reporting.one_ask",
-   "test": "tests.test_protocol_v11.OneAskTests.test_a_waiting_ask_is_kept_current_and_no_second_of_its_kind_is_added",
-   "remains": null
+   "status": "open",
+   "enforced_by": null,
+   "test": null,
+   "remains": "The engine's own one-ask logic was not folded into main's report when v2 landed on 15 November (Ruling, Krish, 2026-11-15: keep main's report); Control Center keeps one ask per engine on his list. EXECUTION-PLAN.md, follow-ups from the v2 merge, items 3 and 4."
   },
   {
    "id": "DOC05",
@@ -494,7 +494,7 @@
    "origin": "doc rule 5",
    "status": "enforced",
    "enforced_by": "engine.control_center.version_supported",
-   "test": "tests.test_protocol_v11.VersionRefusalTests.test_a_later_1x_directive_is_taken",
+   "test": "tests.test_decisions.VersionRefusalTests.test_a_later_1x_directive_is_taken",
    "remains": null
   },
   {
@@ -674,7 +674,7 @@
    "origin": "GET-GOING step 1",
    "status": "enforced",
    "enforced_by": "engine.control_center.handcrafted_instruction",
-   "test": "tests.test_protocol_v11.HandcraftedTests.test_an_approved_go_live_is_an_instruction_never_an_action",
+   "test": "tests.test_decisions.HandcraftedTests.test_an_approved_post_is_an_instruction_for_krish_never_an_action",
    "remains": "Superseded for posts by ruling 3: an approved go-live is an instruction for Krish, never an action. The creative review part is DOC01."
   },
   {
@@ -683,7 +683,7 @@
    "origin": "GET-GOING step 2",
    "status": "owner_item",
    "enforced_by": "growth.rulings_state",
-   "test": "tests.test_protocol_v11.OneAskTests.test_an_approved_ruling_is_never_asked_again",
+   "test": null,
    "remains": "D1 and ORGANIC are recorded; they come into force when full-time's decision log carries their heading (a handoff). D2, D3 and D7 wait for Krish."
   },
   {
@@ -861,10 +861,10 @@
    "id": "INV-ONE-ASK",
    "rule": "One ask at a time: a new strategy ask waits behind one already on Krish's list, and a ruling ask retires once ruled.",
    "origin": "docs/ENGINE-V2.md section 5",
-   "status": "enforced",
-   "enforced_by": "engine.reporting.one_ask",
-   "test": "tests.test_protocol_v11.OneAskTests.test_a_new_strategy_ask_waits_behind_one_already_on_his_list",
-   "remains": null
+   "status": "open",
+   "enforced_by": null,
+   "test": null,
+   "remains": "The engine's own one-ask logic was not folded into main's report when v2 landed on 15 November (Ruling, Krish, 2026-11-15: keep main's report); Control Center keeps one ask per engine on his list. EXECUTION-PLAN.md, follow-ups from the v2 merge, items 3 and 4."
   },
   {
    "id": "INV-READINESS-COMPUTED",
@@ -1045,6 +1045,33 @@
    "enforced_by": null,
    "test": null,
    "remains": "Code only makes sure his verdict is asked for and never replaced by a technical or model pass (R38)."
+  },
+  {
+   "id": "INV-PAID-GATED",
+   "rule": "Paid ads are gated, never refused (Ruling, Krish, 2026-11-15: \"Full Time does not ban paid ads\"): a paid test waits on D5, which needs D7, on RELEASE, the whole-match rail and CONSENT, from a brand account, and the engine never spends.",
+   "origin": "Ruling, Krish, 2026-11-15",
+   "status": "enforced",
+   "enforced_by": "engine.policy.errors",
+   "test": "tests.test_engine.PolicyTests.test_a_paid_test_is_gated_never_refused",
+   "remains": null
+  },
+  {
+   "id": "INV-LINK-AUDIT",
+   "rule": "The link audit is read-only: it fetches only https pages on fulltime.fm, never follows a redirect anywhere else, prints no share token, and reports a page it could not read as unknown, never a pass.",
+   "origin": "docs/CLAUDE-ADS.md",
+   "status": "enforced",
+   "enforced_by": "engine.links.audit_one",
+   "test": "tests.test_links.Redirects.test_a_redirect_off_full_time_is_never_fetched",
+   "remains": null
+  },
+  {
+   "id": "INV-TEST-PLAN",
+   "rule": "A test plan is worked out on judge()'s own bar (two matchweeks, 20 events per arm, z of 2) from declared rates, and is never evidence or written to the register.",
+   "origin": "docs/CLAUDE-ADS.md",
+   "status": "enforced",
+   "enforced_by": "engine.learning.plan",
+   "test": "tests.test_learning.Planning.test_the_planned_weeks_meet_judges_bar_at_the_expected_counts",
+   "remains": null
   }
  ]
 }

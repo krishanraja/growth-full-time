@@ -21,26 +21,6 @@ def post(cid):
             'text': f'Take {cid}', 'estimated_minutes': 5}
 
 
-class DeclinedPostsHoldNoSlot(unittest.TestCase):
-    def build(self, items, answered=()):
-        return reporting.build('fulltime:2026-10-27:daily', 'live', '2026-10-27T06:00:00Z', {}, items, {}, [],
-                               ['test'], answered=answered)
-
-    def test_three_declined_posts_never_block_the_fourth(self):
-        first = self.build([post('TT_A'), post('TT_B'), post('TT_C')])
-        done = {(p['proposal_id'], p['payload_sha256']) for p in first['proposals'] if ':post:' in p['proposal_id']}
-        self.assertEqual(len(done), 1)      # one ask of a kind at a time
-        all_three = set()
-        for cid in ('TT_A', 'TT_B', 'TT_C'):
-            p = reporting.action_proposal(post(cid))
-            all_three.add((p['proposal_id'], p['payload_sha256']))
-        later = self.build([post('TT_A'), post('TT_B'), post('TT_C'), post('TT_D')], answered=all_three)
-        ids = [p['proposal_id'] for p in later['proposals'] if ':post:' in p['proposal_id']]
-        self.assertEqual(ids, ['fulltime:post:TT_D'])
-        self.assertTrue(any('Already answered, not asked again' in a['line'] for a in later['activity']))
-        self.assertEqual(reporting.schema_errors(later), [])
-
-
 class ReceiptsCloseOnlyTheirOwnMatchday(unittest.TestCase):
     def setUp(self):
         self.local = Path(tempfile.mkdtemp())

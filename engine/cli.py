@@ -7,7 +7,7 @@ import sys
 from .records import History, atomic_json
 
 V2 = ('spec', 'formats', 'pack', 'buffer', 'library', 'session', 'dispatch', 'audience', 'fixtures', 'actions',
-      'invariants')
+      'invariants', 'links', 'learning')
 
 
 def _json(path):
@@ -23,6 +23,7 @@ def _add_v2(commands):
     spec.add_argument('operation', choices=['check', 'digest', 'compile', 'propose'])
     spec.add_argument('file'); spec.add_argument('--expires-at')
     spec.add_argument('--queue', action='store_true', help='put the G1 ask on the queue for the next loop report')
+    spec.add_argument('--insight', help='propose: an insight sheet (local/insight/) whose lead idea seeds the week')
     formats = commands.add_parser('formats', help='the format registry and readiness computed from verdicts')
     formats.add_argument('operation', choices=['list', 'readiness', 'lock'])
     formats.add_argument('--verdicts'); formats.add_argument('--spec')
@@ -73,6 +74,23 @@ def _add_v2(commands):
     audience = commands.add_parser('audience', help='brand-profile visibility: action rulings, the daily plan, followers')
     audience.add_argument('operation', choices=['actions', 'plan', 'followers'])
     audience.add_argument('--minutes', type=float, default=10)
+    links = commands.add_parser('links', help='read-only: do tracked links keep their tags when they land, and what a share shows')
+    links.add_argument('operation', choices=['audit'])
+    links.add_argument('urls', nargs='*'); links.add_argument('--pack', help='audit every Full Time link in this pack')
+    learning = commands.add_parser('learning', help='plan a test before registering it, and read cost per event')
+    learning.add_argument('operation', choices=['plan', 'cost'])
+    learning.add_argument('--rate-a', type=float, help='plan: expected events a matchweek in arm a')
+    learning.add_argument('--rate-b', type=float, help='plan: expected events a matchweek in arm b')
+    learning.add_argument('--lift', type=float, help='plan: arm a per exposure over arm b, instead of --rate-a')
+    learning.add_argument('--exposure-a', type=float, default=1, help='plan: arm a exposure a matchweek, such as posts')
+    learning.add_argument('--exposure-b', type=float, default=1, help='plan: arm b exposure a matchweek')
+    learning.add_argument('--max-matchweeks', type=int, help='plan: the matchweeks the test may run')
+    learning.add_argument('--power', type=float, default=0.8)
+    learning.add_argument('--spend-gbp', type=float, help='cost: what was spent')
+    learning.add_argument('--events', type=int, help='cost: the events the export counted for that spend')
+    learning.add_argument('--budget-gbp', type=float, help='cost: a budget before it is spent')
+    learning.add_argument('--cost-gbp', type=float, nargs=2, metavar=('LOW', 'HIGH'),
+                          help='cost: the assumed cost band per event for --budget-gbp')
 
 
 def _learning_errors(growth, campaign):
@@ -105,6 +123,8 @@ def _run_v2(args, growth):
     if args.command == 'spec':
         from . import spec
         data = spec.load(args.file)
+        if getattr(args, 'insight', None) and args.operation != 'propose':
+            raise ValueError('--insight seeds a G1 plan, so it goes with spec propose only')
         if args.operation == 'check':
             errors = spec.validate(data)
             if errors:
@@ -124,6 +144,18 @@ def _run_v2(args, growth):
         learned = _learning_errors(growth, data)      # what Krish signs relies only on real learnings
         if learned:
             raise ValueError('the spec is refused: ' + '; '.join(learned))
+        if getattr(args, 'insight', None):              # the insight desk's hook; absent, nothing changes
+            from . import insight_sheet
+            methods = insight_sheet.skill_methods()      # INSIGHT_DESK_SKILL set: methods checked against the skill
+            seeded = insight_sheet.seed(data, insight_sheet.load_json(args.insight), methods=methods,
+                                        root=growth.HERE)
+            proposal = spec.proposal(data, args.expires_at, insight=seeded)
+            checked = {'methods_checked': methods is not None}
+            if args.queue:
+                from . import gates
+                return {'prepared': True, 'sent': False, 'insight': seeded, **checked,
+                        **gates.prepare(growth.LOCAL, 'g1', proposal)}
+            return {'prepared': True, 'sent': False, 'insight': seeded, **checked, 'proposal': proposal}
         proposal = spec.proposal(data, args.expires_at)
         if args.queue:
             from . import gates
@@ -234,6 +266,26 @@ def _run_v2(args, growth):
         result = actions.compute(growth.LOCAL, reporting.london_today(), state, growth.load_rulings(),
                                  setup_shown=None if args.all else actions.SETUP_SHOWN)
         return '\n'.join(actions.lines(result))
+    if args.command == 'links':
+        from . import links
+        urls = list(args.urls)
+        if args.pack:
+            urls += [u for u in links.links_in(_json(args.pack), growth.OWN_LINK) if u not in urls]
+        return links.audit(urls)
+    if args.command == 'learning':
+        from . import learning
+        if args.operation == 'plan':
+            if args.rate_b is None or (args.rate_a is None) == (args.lift is None):
+                raise ValueError('plan needs --rate-b and one of --rate-a or --lift')
+            if not args.exposure_b > 0:
+                raise ValueError('exposure_b must be above zero')
+            rate_a = args.rate_a if args.lift is None else args.lift * (args.exposure_a / args.exposure_b) * args.rate_b
+            return learning.plan(rate_a, args.rate_b, args.exposure_a, args.exposure_b, args.max_matchweeks, args.power)
+        if args.budget_gbp is not None and args.cost_gbp:
+            return learning.spend_plan(args.budget_gbp, *args.cost_gbp)
+        if args.spend_gbp is not None:
+            return learning.cost_per_event(args.spend_gbp, args.events)
+        raise ValueError('cost needs --spend-gbp with --events, or --budget-gbp with --cost-gbp LOW HIGH')
     if args.command == 'invariants':
         from . import invariants
         result = invariants.check()
@@ -374,13 +426,18 @@ def main(argv, growth):
     assets.add_argument('operation', choices=['fetch', 'render'])
     assets.add_argument('file', nargs='?'); assets.add_argument('--drop'); assets.add_argument('--pundit')
     cc = commands.add_parser('cc', help='run the Control Center protocol loop')
-    cc.add_argument('target', choices=['morning', 'weekly', 'dispatch'])
+    cc.add_argument('target', choices=['morning', 'weekly', 'dispatch', 'instruction', 'ack'])
     cc.add_argument('--offline', action='store_true')
     cc.add_argument('--require-existing-history', action='store_true')
     cc.add_argument('--observations')
     cc.add_argument('--synthetic', action='store_true')
+    cc.add_argument('--state', choices=['started', 'done', 'blocked'], help='cc ack: what was done with the instruction')
+    cc.add_argument('--line', help='cc ack: one plain line in your own words, never his')
+    cc.add_argument('--evidence-url', help='cc ack: an https URL, optional')
     _add_v2(commands)
     args = parser.parse_args(argv)
+    if args.command == 'cc' and args.target == 'ack' and not (args.state and args.line):
+        parser.error('cc ack needs --state and --line')
     journal = History(Path(growth.LOCAL) / 'engine')
     try:
         if args.command == 'cc':
@@ -393,6 +450,8 @@ def main(argv, growth):
         if args.command in V2:
             result = _run_v2(args, growth)
             print(result if isinstance(result, str) else json.dumps(result, indent=2, allow_nan=False))
+            if args.command == 'links' and result.get('verdict') == 'fail':
+                raise SystemExit(1)   # a lost tag or a wrong landing is a failed check, said after the full result
             return
         if args.command == 'run':
             if args.require_existing_history and not journal.path.exists():

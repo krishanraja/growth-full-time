@@ -46,6 +46,8 @@ Each has `crew/<name>/card.md` (3 KB at most) and a reviewer's `lens.md` (1 KB).
 
 ## Gates, one ask at a time on Krish's list
 
+Built and queued locally (`engine/gates.py`); main's report does not carry them yet, and the engine is held (EXECUTION-PLAN.md, "Follow-ups from the v2 merge").
+
 - G1, each Monday: the weekly spec as a `plan` behind `strategy`, with last week's check-in folded in, then that week's `spend`.
 - G2, each matchday: one handcrafted `post` ask listing every item. Clear is "post it" for all, Purge rejects all, Change it first gives a verdict per item by diff, Bump waits a day.
 - No questions mid-turn: they go in `open_questions[]` and the session ends at the gate.
@@ -66,6 +68,7 @@ growth.py formats readiness|lock   # readiness is computed, never written
 growth.py pack check|propose F     # G2
 growth.py buffer receipts ... --record
 growth.py library | session | dispatch | audience | ga4
+growth.py links audit | learning plan|cost   # docs/CLAUDE-ADS.md
 python3 -m unittest discover -s tests; python3 scripts/verify_repository.py
 python3 scripts/baseline.py   # build and run cost, from real logs
 ```

@@ -1,13 +1,13 @@
 {
   "canon": {
-    "AGENTS.md": "61b3e89764732995",
-    "NOW.md": "4a7f4198d5b78f38",
-    "docs/00-product.md": "7948356c0178f0dd",
+    "AGENTS.md": "73227b98ade0870a",
+    "NOW.md": "5f9dc49e3ed8d6a1",
+    "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
     "docs/07-marketing.md": "e5e183e7188600fe",
     "docs/09-growth.md": "69fbad02fd6d2f24",
-    "docs/11-legal.md": "77d172de3a4cc0e0",
-    "docs/12-roadmap.md": "f70e7df818dfe63a",
+    "docs/11-legal.md": "3d91c8e4d5991731",
+    "docs/12-roadmap.md": "b576b3485a36de55",
     "docs/19-release-state.md": "34041a668b216d8b",
     "docs/21-go-to-market-agent.md": "6f0328fbfd58bf1a",
     "docs/22-vision-and-beta.md": "d12a9746f02d9fd9",
@@ -21,18 +21,26 @@
   ],
   "commits": [
     {
-      "date": "2026-10-26T23:57:09Z",
-      "sha": "b27280fe84",
-      "subject": "docs(steward): 2026-10-26 flatten NOW.md frontmatter lists, stamp head"
+      "date": "2026-12-09T04:52:57Z",
+      "sha": "2dee8e9581",
+      "subject": "docs(steward): 2026-12-09 re-stamp head after canon sync"
     }
   ],
   "decisions": [
+    "2026-10-26 - Solo analysis first; paid conversation after quality and adoption",
     "2026-10-16 - A pilot beta for fans, a December target, one feedback inbox",
     "2026-09-27 - Premier League only, one match, no scroll",
     "2026-09-05 - Publish the pundits that passed",
     "2026-09-04 - Launch by founder override",
     "2026-08-10 - One documentation hierarchy",
-    "2026-08-08 - Six minds, not six voices"
+    "2026-08-08 - Six minds, not six voices",
+    "2026-08-08 - Prediction and accountability as proof",
+    "2026-08-08 - Launch by evidence, not date",
+    "2026-08-08 - Free pundit choice and billing off",
+    "2026-08-11 - AI-native, player-first product",
+    "2026-08-11 - Three-tab shell",
+    "2026-08-11 - Premier League first, staged personalization",
+    "2026-08-11 - Quiet accountability"
   ],
   "feed": [
     {
@@ -47,15 +55,8 @@
     }
   ],
   "notes": [],
-  "open_pulls": [
-    {
-      "branch": "harness/canon-sync",
-      "number": 97,
-      "title": "Sync the canon block",
-      "updated": "2026-10-27T00:04:27Z"
-    }
-  ],
-  "previous_sha": "975360d07a47e3b8e1b116dd80467c6cba4bb87d",
+  "open_pulls": [],
+  "previous_sha": "5dbd1a0cde25150de5d8466df3813d22cedafb90",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -137,7 +138,7 @@
     "D1": {
       "in_force": false,
       "recorded": false,
-      "status": "pending"
+      "status": "approved"
     },
     "D2": {
       "in_force": false,
@@ -168,8 +169,18 @@
       "in_force": false,
       "recorded": false,
       "status": "pending"
+    },
+    "ORGANIC": {
+      "in_force": false,
+      "recorded": false,
+      "status": "approved"
+    },
+    "RELEASE": {
+      "in_force": false,
+      "recorded": false,
+      "status": "pending"
     }
   },
-  "sha": "b27280fe8408cde9d5d310867b1ba9489bf30175",
-  "synced_at": "2026-10-27T05:13:49+00:00"
+  "sha": "2dee8e9581fe3cb69558ebd49449054db18bacd3",
+  "synced_at": "2026-12-09T05:53:37+00:00"
 }

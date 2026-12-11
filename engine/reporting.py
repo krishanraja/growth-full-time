@@ -1,13 +1,7 @@
 """Reports. The version 2 envelope is the private local checkpoint; the protocol
 report is what Control Center receives (docs/control-center/ENGINE-PROTOCOL.md).
 This module builds and checks reports. It has no HTTP path: the transport is
-engine/control_center.py.
-
-Reports go as protocol 1.1.0, which adds a proposal's stage (plan, go_live,
-check_in) and parent_proposal_id; 1.2.0 only when a proposal names a subject.
-Krish sees one ask per engine at a time: an answered ruling is never asked
-again, no second walled ask of a kind already waiting is added, and an ask he has
-already answered on its digest takes no ask's place."""
+engine/control_center.py."""
 import copy
 import datetime as dt
 import hashlib
@@ -27,20 +21,12 @@ ENGINE_ID = 'growth-fulltime'
 PRODUCT_SLUG = 'full-time'
 SLUG = 'fulltime'
 REPO_URL = 'https://github.com/krishanraja/growth-fulltime'
-HOLD_ORDER = ['LIBRARY', 'RAIL', 'RELEASE', 'CHANNEL', 'CONSENT', 'DATA', 'ASSETS', 'APPROVAL',
+HOLD_ORDER = ['NOT_READY', 'LIBRARY', 'RAIL', 'RELEASE', 'CHANNEL', 'CONSENT', 'DATA', 'ASSETS', 'APPROVAL',
               'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7']
 POSTABLE = policy.BRAND_CHANNELS | {'whatsapp'}
-PROTOCOL_VERSION = '1.1.0'
-STAGES = ('plan', 'go_live', 'check_in')
-GO_LIVE_WALLS = ('send', 'post', 'spend')
-ASK_KINDS = STAGES + GO_LIVE_WALLS + ('strategy',)
-NEWER_FIELDS = {'stage': (1, 1), 'parent_proposal_id': (1, 1), 'subject_ref': (1, 2)}
-PROPOSAL_ID = r'[A-Za-z0-9][A-Za-z0-9:._-]{0,119}'
-RULING_PREFIX = SLUG + ':ruling:'
-# The order the standing ruling asks reach Krish, one at a time: D7, the consent item,
-# must close first (ruling 1 of 27 October), then D2 and D3, then the rest as built.
-RULING_FIRST = ('D7', 'D2', 'D3')
 GA4_COMPLETERS = 'A Google Analytics row is web landings, never people who finished a show; it is not counted.'
+ENGINE_STATE_VERSION = '1.20.0'
+GO_LIVE_WALLS = ('send', 'post', 'spend')
 
 
 def envelope(pack, receipt):
@@ -107,72 +93,14 @@ def seal(report):
 # A strict reading of the report schema: every property not named is refused,
 # at every depth, because Control Center refuses unknown fields.
 # ---------------------------------------------------------------------------
-def load_schema():
-    return json.loads(SCHEMA_PATH.read_text(encoding='utf-8'))
-
-
 def version_numbers(version):
     """(major, minor) of a protocol version such as '1.1.0', or None when it is not one."""
     match = re.fullmatch(r'(\d+)\.(\d+)\.(\d+)', version) if isinstance(version, str) else None
     return (int(match.group(1)), int(match.group(2))) if match else None
 
 
-def report_version(proposals):
-    """1.1.0, which carries stages, or 1.2.0 only when a proposal uses subject_ref.
-    A version is raised only for a field in use."""
-    used = any(isinstance(p, dict) and p.get('subject_ref') is not None for p in proposals or [])
-    return '1.2.0' if used else PROTOCOL_VERSION
-
-
-def protocol_errors(report):
-    """The protocol rules the JSON schema cannot say: a field newer than the report's
-    version is refused, and each stage sits behind the wall ENGINE-PROTOCOL.md gives it.
-    A plan is behind a wall with the plan in exact_payload; a go-live is a send, post or
-    spend naming its plan; a check-in is a strategy call naming its plan, with its
-    progress in exact_payload. parent_proposal_id belongs on those two only."""
-    if not isinstance(report, dict) or not isinstance(report.get('proposals'), list):
-        return []
-    out = []
-    version = version_numbers(report.get('schema_version'))
-    proposals = [p for p in report['proposals'] if isinstance(p, dict)]
-    stage_of = {p['proposal_id']: p.get('stage') for p in proposals if isinstance(p.get('proposal_id'), str)}
-    for i, p in enumerate(proposals):
-        path = f'report.proposals[{i}]'
-        for field, needs in NEWER_FIELDS.items():
-            if field in p and version is not None and version < needs:
-                out.append(f'{path}: {field} needs protocol {needs[0]}.{needs[1]}.0 or later, '
-                           f'and this report is {report["schema_version"]}')
-        stage, parent, wall = p.get('stage'), p.get('parent_proposal_id'), p.get('wall')
-        if p.get('kind') == 'autonomous' and wall != 'none':
-            out.append(f'{path}: an autonomous proposal cannot be behind a wall')
-        if wall == 'spend' and p.get('amount_usd') is None:
-            out.append(f'{path}: a spend needs amount_usd')
-        if wall in ('send', 'post') and not p.get('exact_payload'):
-            out.append(f'{path}: a {wall} needs its exact_payload')
-        if stage == 'plan':
-            if wall == 'none':
-                out.append(f'{path}: a plan must be behind a wall')
-            if not p.get('exact_payload'):
-                out.append(f'{path}: a plan carries the plan itself in exact_payload, so Krish can amend it')
-        elif stage == 'go_live' and wall not in GO_LIVE_WALLS:
-            out.append(f'{path}: a go-live must be behind send, post or spend')
-        elif stage == 'check_in':
-            if wall != 'strategy':
-                out.append(f'{path}: a check-in must be behind strategy')
-            if not p.get('exact_payload'):
-                out.append(f'{path}: a check-in carries its progress against the plan in exact_payload')
-        if stage in ('go_live', 'check_in'):
-            if not isinstance(parent, str) or not parent:
-                out.append(f'{path}: a {stage.replace("_", "-")} needs parent_proposal_id, the plan it belongs to')
-            elif not re.fullmatch(PROPOSAL_ID, parent):
-                out.append(f'{path}: parent_proposal_id is not a proposal id')
-            elif parent == p.get('proposal_id'):
-                out.append(f'{path}: parent_proposal_id cannot name the proposal itself')
-            elif parent in stage_of and stage_of[parent] != 'plan':
-                out.append(f'{path}: parent_proposal_id must name a plan, and {parent} is not one')
-        elif parent is not None:
-            out.append(f'{path}: parent_proposal_id belongs only on a go-live or a check-in')
-    return out
+def load_schema():
+    return json.loads(SCHEMA_PATH.read_text(encoding='utf-8'))
 
 
 def _is_datetime(value):
@@ -183,11 +111,8 @@ def _is_datetime(value):
 
 
 def schema_errors(value, schema=None, path='report'):
-    """Every way a value breaks the schema. Called with the report schema itself (no
-    schema given), it also applies protocol_errors, so a whole report is checked whole."""
-    whole = schema is None
-    schema = load_schema() if whole else schema
-    out = protocol_errors(value) if whole else []
+    schema = load_schema() if schema is None else schema
+    out = []
     kinds = schema.get('type')
     if kinds is not None:
         kinds = kinds if isinstance(kinds, list) else [kinds]
@@ -196,7 +121,7 @@ def schema_errors(value, schema=None, path='report'):
                   'integer': lambda v: type(v) is int,
                   'number': lambda v: type(v) in (int, float) and math.isfinite(v)}
         if not any(checks[k](value) for k in kinds):
-            return out + [f'{path}: expected {"/".join(kinds)}']
+            return [f'{path}: expected {"/".join(kinds)}']
     if 'const' in schema and value != schema['const']:
         out.append(f'{path}: must be {schema["const"]!r}')
     if 'enum' in schema and value not in schema['enum']:
@@ -210,6 +135,12 @@ def schema_errors(value, schema=None, path='report'):
             out.append(f'{path}: not a date-time with a time zone')
     if type(value) in (int, float) and 'minimum' in schema and value < schema['minimum']:
         out.append(f'{path}: below {schema["minimum"]}')
+    if type(value) in (int, float) and 'exclusiveMinimum' in schema and value <= schema['exclusiveMinimum']:
+        out.append(f'{path}: not above {schema["exclusiveMinimum"]}')
+    if type(value) in (int, float) and 'maximum' in schema and value > schema['maximum']:
+        out.append(f'{path}: above {schema["maximum"]}')
+    if isinstance(value, str) and 'minLength' in schema and len(value) < schema['minLength']:
+        out.append(f'{path}: shorter than {schema["minLength"]}')
     if isinstance(value, dict):
         props = schema.get('properties', {})
         for key in schema.get('required', []):
@@ -282,11 +213,11 @@ def objectives(today, rows=None, runs=None, workspace=True):
                 _objective('marketing_cash_gbp', 'GBP', None, 'missing', why, window)]
     from .measurements import scorecard
     rows = list(rows or [])
-    # A Google Analytics row is landings on fulltime.fm, never completers (rulings 8 and 15), so it
-    # never enters this count, whatever its label; the product's own row still counts.
+    # A Google Analytics row is landings on fulltime.fm, never completers (rulings 8 and 15 of 27 October),
+    # so it never enters this count, whatever its label; the product's own row still counts.
     landings = [r for r in rows if isinstance(r, dict) and r.get('metric') == 'attributed_new_completers'
                 and _from_ga4(r)]
-    card = scorecard([r for r in rows if not any(r is x for x in landings)], start, end)
+    card = scorecard([r for r in rows if not any(r is x for x in landings)], start, end, as_of=utc_now())
     completers = card['attributed_new_completers']
     in_window = any((r.get('window_start'), r.get('window_end')) == (start, end) and 'creative_id' not in r
                     for r in landings)
@@ -323,16 +254,13 @@ def objectives(today, rows=None, runs=None, workspace=True):
 
 def _proposal(proposal_id, title, why, kind, wall, payload, close_event, reference,
               objective_key='attributed_new_completers', channel=None, exact_payload=None,
-              evidence=None, expires_at=None, amount_usd=None, stage=None, parent_proposal_id=None):
-    """One proposal. stage and parent_proposal_id (1.1.0) are written only when used."""
-    out = {'proposal_id': proposal_id, 'title': title[:160], 'why': why[:1000], 'kind': kind, 'wall': wall,
-           'amount_usd': amount_usd, 'channel': channel, 'objective_key': objective_key,
-           'exact_payload': exact_payload, 'payload_sha256': canonical_sha256(payload),
-           'evidence': evidence or [], 'close_condition': {'event': close_event, 'reference': reference},
-           'expires_at': expires_at}
-    if stage is not None or parent_proposal_id is not None:
-        out.update(stage=stage, parent_proposal_id=parent_proposal_id)
-    return out
+              evidence=None, expires_at=None, amount_usd=None):
+    """One proposal. amount_usd is set only by a spend (engine/dispatch.py, the queued G1 and G2 gates)."""
+    return {'proposal_id': proposal_id, 'title': title[:160], 'why': why[:1000], 'kind': kind, 'wall': wall,
+            'amount_usd': amount_usd, 'channel': channel, 'objective_key': objective_key,
+            'exact_payload': exact_payload, 'payload_sha256': canonical_sha256(payload),
+            'evidence': evidence or [], 'close_condition': {'event': close_event, 'reference': reference},
+            'expires_at': expires_at}
 
 
 def action_proposal(item):
@@ -440,129 +368,116 @@ def merge_holds(entries, held_items):
     return out[:40]
 
 
-def ruled(rulings_file, rid):
-    """True when rulings.json records Krish's yes on this ruling."""
-    return ((rulings_file or {}).get(rid) or {}).get('status') == 'approved'
+def not_ready_parts(state, objectives_list, identity_known):
+    """The readiness gates still shut, in order, one sentence each. It reads gates only; it never
+    marks a ruling approved or a gate open. A held report's priorities (1.20.0) are these too."""
+    state = state or {}
+    gate = state.get('push') or {}
+    rulings = state.get('rulings') or {}
+    parts = []
+    if not gate.get('open'):
+        parts.append(f'Rail: {gate.get("why") or "the rail was not read"}; it needs a match with 4 of 6 '
+                     'published AI Pundits.')
+    if policy.release_needed(state):
+        parts.append('Release: no product release decision is recorded in full-time docs/12-roadmap.md, and the '
+                     'ORGANIC per-take exception is not in force there yet.')
+    if not (rulings.get('D7') or {}).get('in_force'):
+        parts.append('D7: the analytics consent ruling is not in force.')
+    attribution = next((o for o in objectives_list if o.get('key') == 'attributed_new_completers'), None)
+    if not attribution or attribution.get('availability') != 'measured':
+        parts.append('Attribution: new listeners who arrived through a shared link are not measured yet.')
+    if identity_known is None:
+        parts.append('Workspace: private history and brand identity proof live only in the persistent '
+                     'workspace, which this run cannot see.')
+    elif not identity_known:
+        parts.append('Workspace: no verified Full Time brand identity on TikTok, Instagram or YouTube within '
+                     'thirty days.')
+    if not (rulings.get('D1') or {}).get('in_force'):
+        parts.append('D1 is not in force until its full-time decision-log entry exists (rulings.json records '
+                     'his 27 October yes); a yes on his list is not that entry.')
+    return parts
 
 
-def release_retired(state, rulings_file):
-    """The release ask is answered once the release is open, or once rulings.json
-    approves ruling 1 of 27 October (D1, with ORGANIC) or a release entry. The RELEASE
-    hold itself still lifts only on the product's own decision (policy.release_open)."""
-    return policy.release_open(state) or any(ruled(rulings_file, r) for r in ('release', 'RELEASE', 'D1', 'ORGANIC'))
+def not_ready_detail(state, objectives_list, identity_known, degraded=()):
+    """What would make a held engine ready: the readiness gates still shut, in order."""
+    parts = not_ready_parts(state, objectives_list, identity_known)
+    if degraded:
+        parts.append('Sources: ' + ' '.join(degraded))
+    if not parts:
+        parts.append('Every readiness gate reads clear; only Krish releases the hold.')
+    return ('Held until Krish releases it. What would make it ready: ' + ' '.join(parts))[:1000]
 
 
-def ask_kind(proposal):
-    """What Krish's one list orders an ask by: its stage, or else its wall."""
-    return proposal.get('stage') or proposal.get('wall')
+def with_engine_state(report, engine_state):
+    """Protocol 1.20.0: priorities, obsessions, next_steps and instruction_acks, sent only when the
+    directive said features.engine_state (engine/engine_state.py report_fields). Any of them raises the
+    report to 1.20.0, which still carries every older field."""
+    if not engine_state:
+        return report
+    allowed = ('priorities', 'obsessions', 'next_steps', 'instruction_acks')
+    fields = {k: [dict(x) for x in v] for k, v in engine_state.items() if k in allowed and v}
+    if not fields:
+        return report
+    return {**report, 'schema_version': ENGINE_STATE_VERSION, **fields}
 
 
-def answered_pairs(value):
-    """(proposal_id, payload_sha256) pairs Krish has answered, from any iterable of pairs."""
-    return {(pid, sha) for pid, sha in (value or ()) if isinstance(pid, str) and isinstance(sha, str)}
-
-
-def one_ask(proposals, waiting=None, answered=()):
-    """One ask at a time (ENGINE-PROTOCOL.md). `waiting` maps each proposal_id already on
-    Krish's list and unanswered to its kind. `answered` holds (proposal_id, payload_sha256)
-    for each ask he has already answered on that digest: Control Center keeps it off his
-    list, so it is kept as it is, waits for nothing and holds no place. An ask that waits
-    is kept, and so kept current. No ask is added beside another of its kind that waits,
-    and only one new ask of each kind is added per report, the standing ruling asks
-    included (build orders them D7, D2, D3, then the rest). Returns (kept, deferred)."""
-    answered = answered_pairs(answered)
-    digest = {p['proposal_id']: p.get('payload_sha256') for p in proposals}
-    waiting = {pid: kind for pid, kind in (waiting or {}).items() if (pid, digest.get(pid)) not in answered}
-    kinds_waiting = set(waiting.values())
-    kept, deferred, added = [], [], set()
-    for p in proposals:
-        pid, kind = p['proposal_id'], ask_kind(p)
-        if p.get('wall') == 'none' or pid in waiting or (pid, p.get('payload_sha256')) in answered:
-            kept.append(p)
-        elif kind in kinds_waiting or kind in added:
-            deferred.append(p)
-        else:
-            kept.append(p)
-            added.add(kind)
-    return kept, deferred
-
-
-def standing_order(proposals):
-    """The standing ruling asks put in the order they reach Krish, D7, D2, D3, then the
-    rest as built, each into a place one of them held; every other proposal stays put."""
-    places = [i for i, p in enumerate(proposals) if p['proposal_id'].startswith(RULING_PREFIX)]
-    rank = lambda p: (RULING_FIRST.index(p['proposal_id'][len(RULING_PREFIX):])
-                      if p['proposal_id'][len(RULING_PREFIX):] in RULING_FIRST else len(RULING_FIRST))
-    out = list(proposals)
-    for i, p in zip(places, sorted((proposals[i] for i in places), key=rank)):
-        out[i] = p
-    return out
+def held_build(run_id, mode, observed_at, state, objectives_list, activity, events=(), identity_known=None,
+               degraded=(), engine_state=None):
+    """A held engine's report (Ruling, Krish, 2026-10-29): no proposals, so nothing walled or
+    unwalled reaches his list, and exactly one NOT_READY hold that names what would make it ready.
+    At 1.20.0 it still says where the engine stands, and acks his instruction received and blocked."""
+    state = state or {}
+    source = {'revision': str(state.get('sha') or 'unknown')[:128],
+              'captured_at': state.get('synced_at') or observed_at}
+    report = {'schema_version': '1.0.0', 'engine_id': ENGINE_ID, 'product_slug': PRODUCT_SLUG,
+              'run_id': run_id, 'mode': mode, 'observed_at': observed_at, 'source': source,
+              'status': 'degraded' if degraded else 'held', 'objectives': objectives_list,
+              'activity': [{'line': a[0][:500], 'evidence_url': a[1]} if isinstance(a, tuple)
+                           else {'line': a[:500], 'evidence_url': None} for a in activity][:40],
+              'proposals': [], 'events': list(events)[:40],
+              'holds': [{'reason': 'NOT_READY',
+                         'detail': not_ready_detail(state, objectives_list, identity_known, degraded)}]}
+    return seal(with_engine_state(report, engine_state))
 
 
 def build(run_id, mode, observed_at, state, items, rulings_file, objectives_list, activity,
           held_items=(), events=(), identity_known=None, kill_list=(), degraded=(), max_actions=3,
-          waiting=None, gate_proposals=(), extra_holds=(), answered=()):
-    """The whole protocol report, sealed. `degraded` names sources that were missing.
-    `waiting` is what is already on Krish's list (proposal_id to kind), from the last
-    live delivery; unknown is None, and then nothing is taken to be waiting.
-    `answered` holds the (proposal_id, payload_sha256) pairs he has already answered.
-    `gate_proposals` are the queued G1 and G2 asks (engine/gates.py); they lead, so
-    one ask at a time keeps them ahead of others of their kind."""
+          credits_spent=(), engine_state=None, extra_holds=()):
+    """The whole protocol report, sealed. `degraded` names sources that were missing. `credits_spent`
+    (engine/credits.py Guard) raises the report to 1.16.0 only when this run spent something;
+    `engine_state` (1.20.0, engine/engine_state.py) raises it to 1.20.0 only when the directive asked.
+    `extra_holds` are (code, detail) pairs such as the weekly LIBRARY reconcile (engine/control_center.py)."""
     state = state or {}
-    proposals, release_done = [copy.deepcopy(p) for p in gate_proposals], False
-    retired = release_retired(state, rulings_file)
-    ready = [x for x in items if not holds(x) and not (retired and x.get('why') == 'release')]
-    done, slots = answered_pairs(answered), max(0, min(3, max_actions))
-    settled = []
-    for item in ready:
-        if slots == 0:
-            break
+    proposals, release_done = [], False
+    for item in [x for x in items if not holds(x)][:max(0, min(3, max_actions))]:
         if item.get('why') == 'release':
-            proposals.append(release_proposal()); release_done = True; slots -= 1
-            continue
-        p = action_proposal(item)
-        # One he has already answered on this digest (approved or declined) is not asked
-        # again and holds no slot, so three declines never block the next post.
-        if (p['proposal_id'], p.get('payload_sha256')) in done:
-            settled.append(p['proposal_id'])
-            continue
-        proposals.append(p); slots -= 1
-    if not release_done and not retired:
+            proposals.append(release_proposal()); release_done = True
+        else:
+            proposals.append(action_proposal(item))
+    if not release_done and not policy.release_open(state):
         proposals.append(release_proposal())
     for rid, ruling in sorted(rulings_file.items()):
         unlocks = set(ruling.get('unlocks') or [])
-        # Only a pending ruling is asked: one approved in rulings.json is never asked again.
-        # RELEASE is the product's own decision: its one ask is the release proposal above,
-        # which ruling 1 retired, so it is never asked a second time under its own name.
-        if rid == 'RELEASE':
-            continue
         if ruling.get('status') == 'pending' and not (unlocks and unlocks <= policy.EXCLUDED):
             proposals.append(ruling_proposal(rid, ruling))
     proposals += [kill_proposal(line) for line in kill_list]
-    proposals, deferred = one_ask(standing_order(proposals), waiting, answered)
     entries = gate_holds(state, rulings_file, identity_known)
     entries += [('DATA', reason) for reason in degraded]
-    entries += list(extra_holds)       # e.g. the weekly LIBRARY reconcile (engine/library.py)
+    entries += list(extra_holds)
     hold_list = merge_holds(entries, list(held_items) + [x for x in items if holds(x)])
     status = 'degraded' if degraded else ('held' if hold_list else 'ready')
     source = {'revision': str(state.get('sha') or 'unknown')[:128],
               'captured_at': state.get('synced_at') or observed_at}
-    lines = [{'line': a[0][:500], 'evidence_url': a[1]} if isinstance(a, tuple)
-             else {'line': a[:500], 'evidence_url': None} for a in activity]
-    if settled:
-        lines = lines[:39] + [{'line': ('Already answered, not asked again: ' + ', '.join(settled) + '.')[:500],
-                               'evidence_url': None}]
-    if deferred:
-        lines = lines[:39] + [{'line': ('One ask at a time: these wait until the ask of their kind already '
-                                        "on Krish's list is answered: "
-                                        + ', '.join(p['proposal_id'] for p in deferred) + '.')[:500],
-                               'evidence_url': None}]
-    proposals = proposals[:10]
-    report = {'schema_version': report_version(proposals), 'engine_id': ENGINE_ID, 'product_slug': PRODUCT_SLUG,
+    report = {'schema_version': '1.0.0', 'engine_id': ENGINE_ID, 'product_slug': PRODUCT_SLUG,
               'run_id': run_id, 'mode': mode, 'observed_at': observed_at, 'source': source,
-              'status': status, 'objectives': objectives_list, 'activity': lines[:40],
-              'proposals': proposals, 'events': list(events)[:40], 'holds': hold_list}
-    return seal(report)
+              'status': status, 'objectives': objectives_list,
+              'activity': [{'line': a[0][:500], 'evidence_url': a[1]} if isinstance(a, tuple)
+                           else {'line': a[:500], 'evidence_url': None} for a in activity][:40],
+              'proposals': proposals[:10], 'events': list(events)[:40], 'holds': hold_list}
+    if credits_spent:
+        report['schema_version'] = '1.16.0'
+        report['credits_spent'] = [dict(c) for c in credits_spent][:40]
+    return seal(with_engine_state(report, engine_state))
 
 
 def publication_events(creatives, since_date):

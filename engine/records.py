@@ -97,7 +97,10 @@ class History:
             try:
                 lock.mkdir()
                 break
-            except FileExistsError:
+            except (FileExistsError, PermissionError) as error:
+                # Windows reports a lock directory that is mid-removal as access denied.
+                if isinstance(error, PermissionError) and os.name != 'nt':
+                    raise
                 if time.monotonic() >= deadline:
                     raise ValueError('history is locked; verify no writer is running before removing .write-lock')
                 time.sleep(0.02)

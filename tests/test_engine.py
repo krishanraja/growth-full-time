@@ -48,6 +48,31 @@ class PolicyTests(unittest.TestCase):
                 errors = growth.check_pack(pack({'platform': platform, 'text': 'An AI Pundit draft.', 'needs': 'D1'}), state())
                 self.assertTrue(any('excluded' in x for x in errors))
 
+    def test_a_paid_test_is_gated_never_refused(self):
+        """Ruling (Krish, 2026-11-15): "Full Time does not ban paid ads." It waits on D5 (which needs
+        D7), RELEASE, the whole-match rail and CONSENT, from a brand account; it is never excluded."""
+        self.assertNotIn('ads', policy.EXCLUDED)
+        draft = {'platform': 'ads', 'text': 'An AI Pundit draft.', 'creative_id': 'AD_CLASH_CLIP_C01_H01_V1_20261115'}
+        errors = growth.check_pack(pack(draft), state())
+        self.assertFalse(any('excluded' in x for x in errors))
+        for gate in ('brand account', 'RELEASE', 'RAIL', 'CONSENT', 'D5'):
+            with self.subTest(gate=gate):
+                self.assertTrue(any(gate in x for x in errors))
+        held = {**draft, 'account_scope': 'brand', 'holds': ['RELEASE', 'RAIL', 'CONSENT'], 'needs': 'D5'}
+        self.assertEqual(growth.check_pack(pack(held), state()), [])
+
+    def test_a_paid_test_needs_its_own_match_at_four_of_six_on_a_fresh_rail(self):
+        rail = [{'drop': 'd1', 'fill': 4, 'pundits': ['zen', 'gaffer', 'romantic', 'doomer']},
+                {'drop': 'd2', 'fill': 1, 'pundits': ['zen']}]
+        fresh = {**state(), 'rail': rail}
+        ad = {'platform': 'ads', 'account_scope': 'brand', 'drop_id': 'd2', 'pundits': ['zen'],
+              'holds': ['RELEASE', 'CONSENT'], 'text': 'An AI Pundit take.'}
+        self.assertTrue(any('RAIL' in e for e in policy.errors(ad, fresh)))
+        full = {**ad, 'drop_id': 'd1', 'pundits': ['zen', 'gaffer']}
+        self.assertFalse(any('RAIL' in e for e in policy.errors(full, fresh)))
+        stale = {**fresh, 'synced_at': (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=30)).isoformat()}
+        self.assertTrue(any('RAIL' in e for e in policy.errors(full, stale)))
+
     def test_personal_account_refused(self):
         self.assertTrue(any('personal' in e for e in policy.errors({**creative(), 'account_scope': 'personal'}, state())))
 
@@ -143,7 +168,7 @@ class HistoryTests(unittest.TestCase):
         self.history.checkpoint(pack())
         self.history.checkpoint({**pack(), 'headline':'A changed constraint'})
         backup = next((self.root/'backups').glob('*.json'))
-        expected = json.loads(backup.read_text())
+        expected = json.loads(backup.read_text(encoding='utf-8'))
         self.history.path.write_text('{damaged')
         with self.assertRaises(ValueError): self.history.checkpoint(pack())
         self.assertEqual(self.history.restore(backup), expected)
@@ -284,7 +309,7 @@ class ReportingAndRunnerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root, patch.object(growth,'LOCAL',root), contextlib.redirect_stdout(io.StringIO()):
             History(Path(root)/'engine').checkpoint(pack(creative()))
             main(['export'],growth)
-            exported=json.loads((Path(root)/'handoff/reporting-bundle.json').read_text())
+            exported=json.loads((Path(root)/'handoff/reporting-bundle.json').read_text(encoding='utf-8'))
             self.assertEqual(len(exported['reports']),1)
             self.assertIn(creative()['creative_id'],exported['creative_history'])
     def test_lossless_report_and_strict_receipt(self):
@@ -301,7 +326,7 @@ class ReportingAndRunnerTests(unittest.TestCase):
         self.assertFalse(verify_receipt(bundle,{'ok':True,'report':altered}))
 
     def test_report_envelope_matches_the_published_schema_boundary(self):
-        schema=json.loads(Path(growth.HERE,'contracts/reporting-v2.schema.json').read_text())
+        schema=json.loads(Path(growth.HERE,'contracts/reporting-v2.schema.json').read_text(encoding='utf-8'))
         original=pack(creative())
         bundle=envelope(original,{'id':'fulltime:2026-10-17:daily','digest':fingerprint(original)})
         self.assertEqual(set(bundle),set(schema['required']))
@@ -318,7 +343,7 @@ class ReportingAndRunnerTests(unittest.TestCase):
             records = History(Path(root)/'engine').read()
             self.assertEqual(len(records['packs']),1)
             self.assertEqual(len(records['runs']),1)
-            saved = json.loads(Path(second['report']).read_text())
+            saved = json.loads(Path(second['report']).read_text(encoding='utf-8'))
             self.assertIsNone(saved['scorecard']['unique_completers']['value'])
             self.assertEqual(saved['usage']['model_calls'],0)
             self.assertEqual(saved['reporting_delivery'],'pending_handoff')
@@ -337,7 +362,7 @@ class ReportingAndRunnerTests(unittest.TestCase):
     def test_weekly_review_keeps_human_decisions_untouched(self):
         with tempfile.TemporaryDirectory() as root, patch.object(growth,'LOCAL',root), patch.object(growth,'load_state',return_value=state()):
             result=run(growth,'weekly',offline=True)
-            review=json.loads(Path(result['report']).read_text())['native_weekly_review']
+            review=json.loads(Path(result['report']).read_text(encoding='utf-8'))['native_weekly_review']
             self.assertNotIn('krish_decision',review)
             self.assertNotIn('decided_at',review)
             self.assertEqual(set(review),{'product_slug','week_start','findings','kill_list','double_down'})

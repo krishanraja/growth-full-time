@@ -5,6 +5,92 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2026-11-24: the insight desk is wired.
+  Ruling (Krish, 2026-11-24): the insight desk is the ai-harness insight-desk skill with a thin adapter
+  in each growth engine, all five wired now; no separate repository until the graduation trigger fires.
+  His own typed words are not copied into this public file; the ruling line above is its record.
+  Full Time's adapter is `config/insight-desk.json` (humour unavailable, divergent through the connector
+  only, the first sheet a measurement idea while U4 is unmeasured). `engine/insight_sheet.py` checks a
+  sheet, and `spec propose --insight <sheet>` names its lead on the G1 plan without changing the spec or
+  its digest. Without the flag nothing changes. Nothing was sent, posted or spent.
+
+- 2026-11-15: paid ads are gated, not banned, and the Claude Ads review.
+  Ruling (Krish, 2026-11-15): Full Time does not ban paid ads. His words: "Full Time does not ban paid
+  ads." The bullet in AGENTS.md that listed ads beside paid creators was a session's reading of his
+  17 October words, "as low cost and close to free as possible": `engine/policy.py` refused `ads` as
+  excluded, so the report never asked D5, the one paid test. Now a paid draft waits on D5 (which needs
+  D7), RELEASE, the whole-match rail and CONSENT, from a brand account; D5 is a strategy ask once the
+  engine is released; paid creators and prizes stay excluded; the engine still never spends. The Claude
+  Ads review (docs/CLAUDE-ADS.md) adopted a read-only link audit (`growth.py links audit`) and a test
+  planner with a cost readout (`growth.py learning plan|cost`), and rejected the plugin and every
+  paid-platform audit until a paid test is approved. Its first live run found that a fan's share of any
+  show carries the site card, not the show (share brief, item 6). Nothing was sent, posted or spent.
+
+- 2026-11-15: engine v2 lands on main, keeping main's Control Center report.
+  Ruling (Krish, 2026-11-15): Full Time v2 lands on main keeping main's Control Center report. His words:
+  "keep main's report". Everything v2 built on 27 October (the signed spec, the matchday pack, Google
+  Analytics through Control Center, the Audience Builder, the social kit lock, the crew of eleven and the
+  27 October rulings) is now on main beside main's report design: held mode, the NOT_READY hold, engine
+  state at 1.20.0, credits, AI answers and the wake suffix. From v2's report logic, the parts that fit
+  main's protocol were folded in: the North Star and Google Analytics readings, Krish's actions (only when
+  not held) and the weekly library reconcile as activity lines, LIBRARY as a hold when not held, Google
+  Analytics rows kept out of the completers objective, the ORGANIC per-take exception and the three pushed
+  platforms in the holds, a refusal of any protocol major other than 1, his amended version checked by
+  amended_sha256, an approved go-live recorded as his instruction, and his answers kept and settled
+  against the queued G1 and G2. The 1.1.0 ask logic (stages, one ask at a time, the D7, D2, D3 order, G1
+  and G2 in the report, the capabilities check) is not in the report; EXECUTION-PLAN.md lists it as
+  follow-ups. The engine stays held, and nothing was sent, posted or spent.
+
+- 2026-11-12: the docs match the engine, and closeout notes fold into NOW.md.
+  Krish, 2026-11-12: "Is everything done? Are the project documentations up to date, 100%, every single
+  word, with what this engine now is and how it works? Are there any other small bugs that you discovered
+  that you just randomly left open?" NOW.md, README, AGENTS.md, the brief, GET-GOING, the credits session,
+  the execution plan and the morning job now say what the code and Control Center do: the engine is held,
+  Control Center has not woken it since 29 October, and no workspace run has reached it. The third
+  obsession now quotes his own words of 17 October instead of summarising them. `growth.py closeout`
+  checks and folds the closeout notes (engine/closeout.py, the fold job in check.yml); the six notes that
+  had waited since 29 October are in docs/history/LOG.md. A repeated ack with a new line is now recorded,
+  as Control Center accepts since protocol 1.21.0, the copy in docs/control-center/ is 1.21.0, and the
+  hourly sync commits as `chore(heartbeat)` so the harness never marks NOW.md unreconciled for it. No
+  job, schedule, ruling or wall changed, and the engine stays held.
+
+- 2026-11-11: Control Center protocol 1.20.0, Krish's instruction and the engine's state.
+  Krish, 2026-11-11: "Ensure the priorities, obsessions, and next steps for all the growth engines are
+  feeding live to this dashboard, and not just in the growth tab. They are responsible for driving the
+  overall success of each venture, so make sure I can instruct each one with my next best action and have
+  it get going (as well as always understand the current state of play and what's outstanding). ... Get
+  building". The morning job now pulls his instruction first (`growth.py cc instruction`) and records what
+  it did (`growth.py cc ack`); the morning automation's prompt says so. Reports carry the acks and the
+  engine's priorities, obsessions and next steps when the directive asks. His words stay in ignored
+  `local/`. No wall moved and the engine stays held.
+
+- 2026-10-30: the seven channel tasks join the plan as GET-GOING Step 7, dormant while the engine is
+  held and until D1 is cleared. Krish asked for each of seven saved Instagram growth prompts to be its
+  own task for every growth engine's specialists, defined once in ai-harness `contract/channel-tasks.md`.
+  No job, automation or code changes.
+
+- 2026-10-29: the credits step is built.
+  Krish, 2026-10-29: "Scheduled sessions". `engine/credits.py` reads the
+  share and guards any spend; the daily session in docs/CREDITS-SESSION.md
+  spends it through Control Center's reserve and settle, never while held.
+  No job, schedule or wall changed.
+- 2026-10-29: Control Center protocol 1.16.0, prepaid credits.
+  Ruling (Krish, 2026-10-29): a growth engine may spend up to its placement
+  share of a tool's prepaid credits each cycle with no per-batch approval, and
+  reports what it made. The protocol copy in `docs/control-center/` is now
+  Control Center's current one, and docs/CONTROL-CENTER-BRIEF.md names Full
+  Time's shares. While the engine is held it spends nothing. No code, schedule
+  or wall changed.
+- 2026-10-29: the engine is held until Krish releases it.
+  Ruling (Krish, 2026-10-29): Not ready means a held activation state: no
+  wake, no asks on his list, no growth council move, and the bearer stays
+  valid. Full Time is a few weeks from being in motion. While Control Center's
+  directive or the tracked `activation.json` (held by default) says held,
+  each report has no proposals and one `NOT_READY` hold naming the readiness
+  gates: the rail at 4 of 6, the release decision, D7, attribution, the
+  workspace, and D1, still pending until its full-time decision-log entry
+  exists. No ruling status, schedule or wall changed.
+
 - 2026-10-27: the social kit's AI disclosure is enough as it stands. Krish, asked
   whether take clips also need "synthetic voices" as the old renderer said: "Ai
   pundit is fine". The kit shows "AI Pundit" on every frame and "Made by AI from

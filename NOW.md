@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/growth-fulltime
 product: Full Time growth engine
-as_of: 2026-10-27
-head: 2aeeb71
+as_of: 2026-12-09
+head: 6029bbe
 lifecycle: building
 production_url: none
 state_doc: README.md
@@ -16,56 +16,62 @@ steward: https://github.com/krishanraja/ai-harness/blob/main/docs/steward/RUNBOO
 
 ## What it is
 
-Full Time's growth engine: it reads the product, prepares the posts that bring football fans to Full Time, asks Krish one thing at a time in Control Center, and counts what worked. Nothing it makes sends, posts, schedules or spends on its own: Krish posts by hand in Buffer.
+Full Time's growth engine: it drafts the moves that bring football fans to Full Time, and nothing it makes sends or posts on its own.
 
 ## Who it is for and why it matters for Mindmake
 
-Football fans who become Full Time's returning listeners. It proves Mindmake can grow a product with approved moves, no paid acquisition and a measured number.
+Football fans who become Full Time's returning listeners. It proves Mindmake can grow a product with drafted, approved moves at close to no cost.
 
-## Where it is right now (as of 2026-10-27)
+## Where it is right now (as of 2026-12-09)
 
-<!-- north-star-state {"week_of": "2026-10-26", "week_target": 5, "current": null, "current_as_of": "2026-10-27", "current_source": "No fresh cohort measurement available; prior 2026-10-23 value is historical", "urgency": 4, "urgency_reason": "current number unmeasured"} --> **North Star number: U4, unmeasured.** New listeners this week who arrived through a fan's shared link or clip: unknown, against 5 this week, on the way to 1,250 by 25 January 2027. It stays unmeasured until full-time ships share tokens (`briefs/2026-10-27-share-attribution.md`).
+<!-- north-star-state {"week_of": "2026-11-09", "week_target": 30, "current": null, "current_as_of": "2026-11-12", "current_source": "Not measured: Full Time share links are not yet joined to new listens", "urgency": 4, "urgency_reason": "current number unmeasured"} --> **North Star number: U4, unmeasured.** New listeners this week who arrived through a fan's shared link or clip: unknown, against 30 this week, on the way to 1,250 by 25 January 2027. Nothing measures it yet: Full Time's share links are not joined to new listens (MEASUREMENT.md, and Step 3 of docs/GET-GOING.md). To measure it, full-time must export one weekly aggregate, metric `attributed_new_completers` (MEASUREMENT.md, "The North Star number", lists its exact fields): new identities whose first completed show came through a shared link, joined on the link's `utm_*` tags.
 
-Lifecycle: building. Engine v2 ([docs/ENGINE-V2.md](docs/ENGINE-V2.md), approved by Krish on 27 October: "approved, do it all") is built through its engine phases and waits on Krish and the product for the rest.
+Lifecycle: building, and held. Krish held the engine on 29 October 2026 (Ruling, Krish, 2026-10-29: Not ready means a held activation state): Control Center's registry says held and so does the tracked `activation.json`. Control Center has not woken it since. On 14 November a hand-started run of the loop proved the held path live: Control Center accepted it as `held`, at 1.20.0, with no proposals and one NOT_READY hold, carrying the engine's priorities, obsessions and next steps. No workspace run has ever reached Control Center: its 13 reports are 12 dispatches from 19 to 29 October and that run. So Control Center shows this file's "Where it is right now" and "What is next" as the engine's state of play.
 
-- **Built and verified:** the weekly plan (G1) and matchday pack (G2) gates, readiness computed from Krish's own verdicts, eleven crew cards, the invariant registry (116 entries, 80 enforced by passing tests), session packs, the Codex dispatch guard, the Growth Build library rules, the read-only Buffer reader and receipts, attribution and learning, protocol 1.1.0, the Match Clock's fixtures reader, and Krish's daily actions list in every report. Two independent review waves found real defects; every confirmed one is fixed with a regression test. CI is green on Linux, Python 3.9 and Windows.
-- **The social kit is approved:** "The Switch, revision 1" (Krish: "I like it. Looks good."), in `brand/social-kit/`, pinned by `LOCK.json`. The take_clip renderer draws it: a published show becomes a 1080x1920 clip in the approved look, proved here on a synthetic tone.
-- **Nothing is posted yet,** by design: the handles, D7 consent and a published show to link to come first, and every format must earn readiness from three no-edit "post it" verdicts.
-- **Supply is the binding constraint:** four published editions in five weeks, each with 1 of 6 AI Pundits, none since 19 October (`briefs/2026-10-27-rail-supply.md`).
+- The history write lock now retries on Windows when the lock folder is briefly in use by another writer, so concurrent writers no longer fail there. (2026-12-09)
+- C:\Users\krish\dev was flattened to dev\<repo> (mirrors GitHub; worktrees in <repo>\.wt, non-repo material in dev\_workspace, tools in dev\_vendor); this repo's live paths, config roots and the tests that pin them now point there. (2026-12-06)
+- The North Star has one name, `attributed_new_completers`, in code, specs, objectives, NOW.md, MEASUREMENT.md and the revenue and insight desks. It is the key reporting.py sends and Control Center registers; the v2 name `share_arrived_new_listeners` in engine/attribution.py was never registered and is retired (the dated briefs keep it with a note). GA4 rows are refused for an explicit set of listener metrics, the North Star included, instead of by a `_listeners` suffix. (2026-11-24)
+- humour-engine and divergent-thinker are wired through Control Center on this engine's own bearer, dormant until capabilities serve features.humour and features.divergent. The morning batch scores its prepared captions against the published ones and records what went out (engine/divergent.py, namespace growth-fulltime:copy), both with no model call; paid moves (map, provoke, challenge, diverge) run only at will with `python3 growth.py divergent`, refuse while held, and a Control Center cap answer is final. `python3 growth.py humour check` reads a caption (at_person, needs_explaining, forced) and never rewrites it; unavailable is never a pass. config/insight-desk.json names both routes. (2026-11-24)
+- The revenue desk adapter is in (Ruling, Krish, 2026-11-24): config/revenue-desk.json sets this engine's stage to measure first, since no step is counted and Full Time has no paid step, and its one output is the reading plan for attributed_new_completers: the weekly aggregate full-time owes, how growth.py imports it and where engine/measurements.py and engine/reporting.py score it. Bands are unset assumptions that bind only after Krish's yes, and spend_authority is none. tests/test_revenue_desk.py and the self-test check the adapter parses and its sources exist. (2026-11-24)
+- Closeout notes fold again after every merge: the fold moved from check.yml into closeout-fold.yml, which runs on a push to main, after each Auto-merge run and by hand, so notes merged with the Actions token no longer pile up as they did from 14 to 24 Nov (2026-11-24). (2026-11-24)
+- The insight desk is wired into Full Time (Ruling, Krish, 2026-11-24). `config/insight-desk.json` is the adapter (humour unavailable, divergent through the connector only in growth-fulltime:ideas, the first sheet a measurement idea while U4 is unmeasured); `engine/insight_sheet.py` checks a sheet; `python3 growth.py spec propose --insight <sheet>` names the sheet's lead on the G1 plan without changing the spec or its digest. Without the flag nothing changes, proved byte for byte against the previous commit's output (tests/golden/). With INSIGHT_DESK_SKILL set, methods are checked against the skill's list. The skill is still a candidate in ai-harness, so get_skill does not serve it yet. (2026-11-24)
+- Engine v2, approved on 27 October, is on main (Ruling, Krish, 2026-11-15: Full Time v2 lands on main keeping main's Control Center report). The signed spec, the matchday pack, Google Analytics through Control Center, the Audience Builder, the social kit lock, the crew of eleven and the 27 October rulings now sit beside main's report design: held mode, the NOT_READY hold, engine state at 1.20.0, credits, AI answers and the wake suffix. Folded into that report: the North Star and Google Analytics readings, Krish's actions (only when not held) and the weekly library reconcile as activity lines, LIBRARY as a hold when not held, Google Analytics rows kept out of the completers objective, the ORGANIC exception and the three pushed platforms in the holds, the 1.x refusal, the amended_sha256 check, approved go-lives kept as his instructions, and his answers settled against the queued G1 and G2. The engine stays held; nothing was sent, posted or spent. (2026-11-15)
 
 ## What changed recently
 
-- 2026-10-27: engine v2 built, reviewed twice and fixed; daily autonomy (Krish's actions, the engine's to-do, fixtures, receipts); the social kit chosen by two blind judges from three concepts and approved by Krish. See [the v2 handover](HANDOVER-2026-10-27-ENGINE-V2.md).
-- 2026-10-27: the full private two-ad session and creative baseline archived to Drive `Growth Build/06_Reference/creative-handoff/2026-10-27/`. See [the creative handover](HANDOVER-2026-10-27-CREATIVES.md).
-- 2026-10-23: the North Star got a number, a weekly ladder and an urgency rating (`docs/NORTH_STAR.md`).
+- 2026-12-09 engine/records.py (History.transaction retries on a Windows access-denied error from the lock folder).
+- 2026-11-24 engine/attribution.py, engine/measurements.py, engine/spec.py, specs/campaign.schema.json, the synthetic example, MEASUREMENT.md, docs/ENGINE-V2.md, tests and the propose golden file.
+- 2026-11-24 engine/divergent.py, engine/humour.py, engine/control_center.py (capabilities, divergent, humour, Control Center's refusal code), engine/insight_sheet.py, growth.py, config/insight-desk.json, requirements-humour*.txt, tests/test_divergent_humour.py.
+- 2026-11-15 engine/control_center.py, engine/reporting.py, engine/engine_state.py, jobs/morning.md, automations.json, check.yml (Python 3.9 and Windows jobs beside the fold), tests/test_decisions.py (replaces tests/test_protocol_v11.py), the invariant registry and its register, AGENTS.md, README, CHANGES, EXECUTION-PLAN (seven follow-ups), GET-GOING, the brief and docs/ENGINE.md.
+- 2026-11-15 Krish asked which Claude Ads capabilities genuinely help Full Time, and said "Full Time does not ban paid ads"; the code had refused the ads channel since 17 October.
+- 2026-11-12 Krish, 2026-11-12: "make sure everything's a cohesive system and that the project documentation is 100% up to date with absolutely nothing old or misleading left in there".
+- 2026-11-12 Krish asked whether the documentation was up to date, every word. It was not: NOW.md had stopped at 27 October with six notes waiting and no fold to write them in, the brief still said the engine was switched on with dispatch on, the third obsession was a summary of his words rather than his words, and the hourly sync's commits would have marked NOW.md unreconciled two days after every update. Each is fixed, and the sync now commits as chore(heartbeat).
+- 2026-11-11 Protocol 1.20.0 (PR 19). Ruling (Krish, 2026-11-11): every growth engine's priorities, obsessions, next steps and outstanding items feed live across Control Centre, and he instructs each engine with his next best action. The morning job now pulls his instruction first (`growth.py cc instruction`) and records what it did (`growth.py cc ack`); his words stay in ignored `local/`, and a dispatch's run id is unique per wake.
+- 2026-11-10 Claude sessions here show Krish a ChatGPT sign-in link and code whenever Codex is signed out (`.claude/hooks/codex-login.sh`, commit 05d8b8b), so Codex runs on his subscription, never an API key.
 
 ## What is next and what is waiting on Krish
 
-`python3 growth.py actions` is the live list; `--all` shows every step, and
-[docs/OPEN.md](docs/OPEN.md) holds everything open with its holder. On 27 October,
-in the order it asks:
-
-1. Rule on D7 (consent) in Control Center; it closes in the product with counsel's check, before the first post.
-2. Switch Full Time to handcrafted in Control Center (one click).
-3. Listen to the whole Liverpool v8 mix once and give one verdict.
-4. Put the per-take ruling into force: approve `briefs/2026-10-27-decision-log-rulings.md` for a full-time session.
-5. Then the briefs (share attribution, rail supply, Control Center), the handles and Buffer, the Canva kit and the baseline: six one-off steps behind these.
-
-The engine's next work, without asking: read fixtures each morning, propose each
-week's plan on Monday, and run proof zero (take clips with real audio, in the
-approved kit) as the first G2 on Krish's machine ([the runbook](docs/RUNBOOK-MATCHDAY.md)).
-
-North Star check (2026-10-27): holds; U4 until attribution exists.
+- Next (2026-12-09): Confirm the Windows job in CI is green on main.
+- Waiting on Krish (2026-11-12): the release decision and D1, each recorded in full-time's decision log, and a full listen to Liverpool v8 (HANDOVER-2026-10-27-CREATIVES.md).
+- North Star check (2026-12-09): holds.
 
 ## Read next
 
 - `docs/NORTH_STAR.md`: the North Star, its number and its weekly ladder.
-- `docs/ENGINE.md`: the 6 KB map a fresh session starts from.
-- `docs/RUNBOOK-MATCHDAY.md`: one matchday, from a published show to Krish's ask.
-- `docs/OPEN.md`: everything open, with its holder.
-- `HANDOVER-2026-10-27-ENGINE-V2.md`: what was built, how it was proved, what is open.
 - `README.md`: what this repository is and how it runs.
+- `docs/GET-GOING.md`: the build, step by step, and which steps wait while held.
+- `docs/CONTROL-CENTER-BRIEF.md`: how this engine reports to Control Center.
+- `docs/history/LOG.md`: what this file used to say, verbatim.
 
 ## Do not trust
 
-Do not treat a render, a technical media pass or a review-ready receipt as approval to post. Do not read the prior listener count as a fresh attribution measurement. Do not read a sample line in the social kit as anything an AI Pundit said: real quotes come from published show transcripts only.
+Do not treat a successful render, technical media pass or historical review-ready
+receipt as current creative approval. Do not read the prior listener count as a
+fresh attribution measurement, or an empty local reporting export as delivery.
+Do not read the 7 proposals in Control Center's 29 October report as live
+asks: they predate the hold, and a held engine's asks never reach his list.
+`briefs/CONTROL-CENTRE-HANDOFF.md` was superseded on 18 October by
+`docs/CONTROL-CENTER-BRIEF.md`, and `briefs/2026-10-22-media-credits.md` on 29
+October by the prepaid credits ruling and `docs/CREDITS-SESSION.md`. The
+creative next action in `HANDOVER-2026-10-26.md` was superseded on 27 October by
+`HANDOVER-2026-10-27-CREATIVES.md`.
