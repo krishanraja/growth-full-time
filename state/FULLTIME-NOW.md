@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `2dee8e9581` and from fulltime.fm on 2026-12-09T05:53:37+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `fe439e6939` and from fulltime.fm on 2026-12-11T20:59:51+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
@@ -20,7 +20,7 @@ No match has 4 of 6 AI Pundits (newest: 1 of 6). A push sends fans to a match on
 
 Read these again before drafting anything:
 
-- changed: `NOW.md`
+- changed: `AGENTS.md`
 
 ## Krish's actions
 
@@ -82,7 +82,7 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `2dee8e9581` 2026-12-09 docs(steward): 2026-12-09 re-stamp head after canon sync
+- `fe439e6939` 2026-12-11 docs(canon): sync the canon block to v2026.12.10.9 (#135)
 
 ## Work in flight (open pull requests)
 

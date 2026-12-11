@@ -1,6 +1,6 @@
 {
   "canon": {
-    "AGENTS.md": "73227b98ade0870a",
+    "AGENTS.md": "4dbde92f31a0069a",
     "NOW.md": "5f9dc49e3ed8d6a1",
     "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
@@ -17,13 +17,13 @@
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
-    "NOW.md"
+    "AGENTS.md"
   ],
   "commits": [
     {
-      "date": "2026-12-09T04:52:57Z",
-      "sha": "2dee8e9581",
-      "subject": "docs(steward): 2026-12-09 re-stamp head after canon sync"
+      "date": "2026-12-11T10:39:24Z",
+      "sha": "fe439e6939",
+      "subject": "docs(canon): sync the canon block to v2026.12.10.9 (#135)"
     }
   ],
   "decisions": [
@@ -56,7 +56,7 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "5dbd1a0cde25150de5d8466df3813d22cedafb90",
+  "previous_sha": "2dee8e9581fe3cb69558ebd49449054db18bacd3",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -181,6 +181,6 @@
       "status": "pending"
     }
   },
-  "sha": "2dee8e9581fe3cb69558ebd49449054db18bacd3",
-  "synced_at": "2026-12-09T05:53:37+00:00"
+  "sha": "fe439e6939916574890f1654bd78434c800ef6a8",
+  "synced_at": "2026-12-11T20:59:51+00:00"
 }
