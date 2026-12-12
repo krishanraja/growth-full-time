@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `fe439e6939` and from fulltime.fm on 2026-12-11T20:59:51+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `c9bc77da14` and from fulltime.fm on 2026-12-12T11:12:44+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
@@ -82,8 +82,8 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `fe439e6939` 2026-12-11 docs(canon): sync the canon block to v2026.12.10.9 (#135)
+- `c9bc77da14` 2026-12-12 docs(canon): sync the canon block to v2026.12.11.3 (#136)
 
 ## Work in flight (open pull requests)
 
-- none
+- #137 docs(steward): 2026-12-12 needs review (`steward/2026-12-12`, updated 2026-12-12)
