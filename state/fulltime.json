@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "aca0522c1d02d0a9",
-    "NOW.md": "094a4784bea70589",
+    "NOW.md": "547b0537a4ed08f2",
     "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
     "docs/07-marketing.md": "e5e183e7188600fe",
@@ -21,9 +21,9 @@
   ],
   "commits": [
     {
-      "date": "2026-12-13T08:44:19Z",
-      "sha": "cf8c02d7ce",
-      "subject": "docs(steward): 2026-12-13 re-stamp head after canon syncs"
+      "date": "2026-12-14T09:00:18Z",
+      "sha": "34d2986387",
+      "subject": "docs(steward): 2026-12-14 re-stamp as_of, North Star check left for a session"
     }
   ],
   "decisions": [
@@ -56,7 +56,7 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "c9bc77da1425c40bc0f4b6b8589c3e51b0deb407",
+  "previous_sha": "cf8c02d7ce8dd1cc293780338f929a25af13aa9e",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -181,6 +181,6 @@
       "status": "pending"
     }
   },
-  "sha": "cf8c02d7ce8dd1cc293780338f929a25af13aa9e",
-  "synced_at": "2026-12-13T17:56:59+00:00"
+  "sha": "34d298638772565b7a354351725cc2165e9bb6c1",
+  "synced_at": "2026-12-15T05:17:53+00:00"
 }

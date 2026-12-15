@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `cf8c02d7ce` and from fulltime.fm on 2026-12-13T17:56:59+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `34d2986387` and from fulltime.fm on 2026-12-15T05:17:53+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
@@ -82,7 +82,7 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `cf8c02d7ce` 2026-12-13 docs(steward): 2026-12-13 re-stamp head after canon syncs
+- `34d2986387` 2026-12-14 docs(steward): 2026-12-14 re-stamp as_of, North Star check left for a session
 
 ## Work in flight (open pull requests)
 
