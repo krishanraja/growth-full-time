@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `b17ba0111b` and from fulltime.fm on 2026-12-16T01:19:19+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `b17ba0111b` and from fulltime.fm on 2026-12-16T12:32:23+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
@@ -15,13 +15,6 @@ No match has 4 of 6 AI Pundits (newest: 1 of 6). A push sends fans to a match on
 | Crystal Palace 3-1 Nottingham Forest | 2026-10-11 | 1 of 6 | The Reporter |
 | Manchester City 5-3 Sunderland | 2026-09-20 | 1 of 6 | The Romantic |
 | Tottenham 2-3 Aston Villa | 2026-09-19 | 1 of 6 | The Gaffer |
-
-## Canon changed since the last sync
-
-Read these again before drafting anything:
-
-- changed: `AGENTS.md`
-- changed: `NOW.md`
 
 ## Krish's actions
 
@@ -83,10 +76,8 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `b17ba0111b` 2026-12-15 docs(closeout): fold closeout notes into NOW.md
-- `93e6d45dc1` 2026-12-15 Answer hub: Markdown copies and AI crawler visit counts (#142)
-- `b3473e5a3d` 2026-12-15 docs(canon): sync the canon block to v2026.12.12.2 (#140)
+- none since the last sync
 
 ## Work in flight (open pull requests)
 
-- #141 docs(steward): 2026-12-15 needs review (`steward/2026-12-15`, updated 2026-12-15)
+- #143 docs(steward): 2026-12-16 needs review (`steward/2026-12-16`, updated 2026-12-16)

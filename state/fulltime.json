@@ -16,27 +16,8 @@
   "canon_added": [],
   "canon_from_index": true,
   "canon_removed": [],
-  "changed_since_last_sync": [
-    "AGENTS.md",
-    "NOW.md"
-  ],
-  "commits": [
-    {
-      "date": "2026-12-15T17:57:35Z",
-      "sha": "b17ba0111b",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-15T17:57:23Z",
-      "sha": "93e6d45dc1",
-      "subject": "Answer hub: Markdown copies and AI crawler visit counts (#142)"
-    },
-    {
-      "date": "2026-12-15T15:09:28Z",
-      "sha": "b3473e5a3d",
-      "subject": "docs(canon): sync the canon block to v2026.12.12.2 (#140)"
-    }
-  ],
+  "changed_since_last_sync": [],
+  "commits": [],
   "decisions": [
     "2026-10-26 - Solo analysis first; paid conversation after quality and adoption",
     "2026-10-16 - A pilot beta for fans, a December target, one feedback inbox",
@@ -68,13 +49,13 @@
   "notes": [],
   "open_pulls": [
     {
-      "branch": "steward/2026-12-15",
-      "number": 141,
-      "title": "docs(steward): 2026-12-15 needs review",
-      "updated": "2026-12-15T15:09:36Z"
+      "branch": "steward/2026-12-16",
+      "number": 143,
+      "title": "docs(steward): 2026-12-16 needs review",
+      "updated": "2026-12-16T09:20:25Z"
     }
   ],
-  "previous_sha": "34d298638772565b7a354351725cc2165e9bb6c1",
+  "previous_sha": "b17ba0111be776c052f0ebc1f59fb2ce7ee83b6f",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -200,5 +181,5 @@
     }
   },
   "sha": "b17ba0111be776c052f0ebc1f59fb2ce7ee83b6f",
-  "synced_at": "2026-12-16T01:19:19+00:00"
+  "synced_at": "2026-12-16T12:32:23+00:00"
 }
