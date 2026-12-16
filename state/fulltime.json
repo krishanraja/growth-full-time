@@ -1,7 +1,7 @@
 {
   "canon": {
-    "AGENTS.md": "aca0522c1d02d0a9",
-    "NOW.md": "547b0537a4ed08f2",
+    "AGENTS.md": "c83985bc01919f76",
+    "NOW.md": "df2acad0c6820b7f",
     "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
     "docs/07-marketing.md": "e5e183e7188600fe",
@@ -17,13 +17,24 @@
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
+    "AGENTS.md",
     "NOW.md"
   ],
   "commits": [
     {
-      "date": "2026-12-14T09:00:18Z",
-      "sha": "34d2986387",
-      "subject": "docs(steward): 2026-12-14 re-stamp as_of, North Star check left for a session"
+      "date": "2026-12-15T17:57:35Z",
+      "sha": "b17ba0111b",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-15T17:57:23Z",
+      "sha": "93e6d45dc1",
+      "subject": "Answer hub: Markdown copies and AI crawler visit counts (#142)"
+    },
+    {
+      "date": "2026-12-15T15:09:28Z",
+      "sha": "b3473e5a3d",
+      "subject": "docs(canon): sync the canon block to v2026.12.12.2 (#140)"
     }
   ],
   "decisions": [
@@ -55,8 +66,15 @@
     }
   ],
   "notes": [],
-  "open_pulls": [],
-  "previous_sha": "cf8c02d7ce8dd1cc293780338f929a25af13aa9e",
+  "open_pulls": [
+    {
+      "branch": "steward/2026-12-15",
+      "number": 141,
+      "title": "docs(steward): 2026-12-15 needs review",
+      "updated": "2026-12-15T15:09:36Z"
+    }
+  ],
+  "previous_sha": "34d298638772565b7a354351725cc2165e9bb6c1",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -181,6 +199,6 @@
       "status": "pending"
     }
   },
-  "sha": "34d298638772565b7a354351725cc2165e9bb6c1",
-  "synced_at": "2026-12-15T05:17:53+00:00"
+  "sha": "b17ba0111be776c052f0ebc1f59fb2ce7ee83b6f",
+  "synced_at": "2026-12-16T01:19:19+00:00"
 }
