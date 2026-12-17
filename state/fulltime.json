@@ -49,10 +49,10 @@
   "notes": [],
   "open_pulls": [
     {
-      "branch": "steward/2026-12-16",
-      "number": 143,
-      "title": "docs(steward): 2026-12-16 needs review",
-      "updated": "2026-12-16T09:20:25Z"
+      "branch": "steward/2026-12-17",
+      "number": 144,
+      "title": "docs(steward): 2026-12-17 needs review",
+      "updated": "2026-12-17T01:36:12Z"
     }
   ],
   "previous_sha": "b17ba0111be776c052f0ebc1f59fb2ce7ee83b6f",
@@ -181,5 +181,5 @@
     }
   },
   "sha": "b17ba0111be776c052f0ebc1f59fb2ce7ee83b6f",
-  "synced_at": "2026-12-16T12:32:23+00:00"
+  "synced_at": "2026-12-17T02:30:28+00:00"
 }
