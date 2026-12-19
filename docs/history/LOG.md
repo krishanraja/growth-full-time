@@ -5,6 +5,23 @@ by the docs steward (`krishanraja/ai-harness`, `docs/steward/RUNBOOK.md`) and by
 hand. Nothing in this file describes current behaviour; `NOW.md` and `README.md` do. Text moved here from
 `NOW.md` keeps its wording verbatim; only its relative links are re-pointed to work from here.
 
+## 2026-12-19
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "What changed recently":
+
+- 2026-11-15 engine/control_center.py, engine/reporting.py, engine/engine_state.py, jobs/morning.md, automations.json, check.yml (Python 3.9 and Windows jobs beside the fold), tests/test_decisions.py (replaces tests/test_protocol_v11.py), the invariant registry and its register, AGENTS.md, README, CHANGES, EXECUTION-PLAN (seven follow-ups), GET-GOING, the brief and docs/ENGINE.md.
+- 2026-11-15 Krish asked which Claude Ads capabilities genuinely help Full Time, and said "Full Time does not ban paid ads"; the code had refused the ads channel since 17 October.
+- 2026-11-12 Krish, 2026-11-12: "make sure everything's a cohesive system and that the project documentation is 100% up to date with absolutely nothing old or misleading left in there".
+- 2026-11-12 Krish asked whether the documentation was up to date, every word. It was not: NOW.md had stopped at 27 October with six notes waiting and no fold to write them in, the brief still said the engine was switched on with dispatch on, the third obsession was a summary of his words rather than his words, and the hourly sync's commits would have marked NOW.md unreconciled two days after every update. Each is fixed, and the sync now commits as chore(heartbeat).
+- 2026-11-11 Protocol 1.20.0 (PR 19). Ruling (Krish, 2026-11-11): every growth engine's priorities, obsessions, next steps and outstanding items feed live across Control Centre, and he instructs each engine with his next best action. The morning job now pulls his instruction first (`growth.py cc instruction`) and records what it did (`growth.py cc ack`); his words stay in ignored `local/`, and a dispatch's run id is unique per wake.
+- 2026-11-10 Claude sessions here show Krish a ChatGPT sign-in link and code whenever Codex is signed out (`.claude/hooks/codex-login.sh`, commit 05d8b8b), so Codex runs on his subscription, never an API key.
+
+From "Where it is right now":
+
+- Engine v2, approved on 27 October, is on main (Ruling, Krish, 2026-11-15: Full Time v2 lands on main keeping main's Control Center report). The signed spec, the matchday pack, Google Analytics through Control Center, the Audience Builder, the social kit lock, the crew of eleven and the 27 October rulings now sit beside main's report design: held mode, the NOT_READY hold, engine state at 1.20.0, credits, AI answers and the wake suffix. Folded into that report: the North Star and Google Analytics readings, Krish's actions (only when not held) and the weekly library reconcile as activity lines, LIBRARY as a hold when not held, Google Analytics rows kept out of the completers objective, the ORGANIC exception and the three pushed platforms in the holds, the 1.x refusal, the amended_sha256 check, approved go-lives kept as his instructions, and his answers settled against the queued G1 and G2. The engine stays held; nothing was sent, posted or spent. (2026-11-15)
+
 ## 2026-12-09
 
 Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
