@@ -8,7 +8,7 @@
 #
 # It creates no key, secret or refresh token. GitHub Actions proves who it is with
 # its own short-lived identity token; Google accepts that only from
-# krishanraja/growth-fulltime on its main branch, and hands back a ten-minute token
+# krishanraja/growth-full-time on its main branch, and hands back a ten-minute token
 # that can only read Analytics. Running it twice changes nothing.
 #
 # Afterwards, two things by hand (docs/GA4-ACCESS.md, route A):
@@ -19,7 +19,7 @@
 set -euo pipefail
 
 PROJECT_ID="${1:?usage: bash ga4-github-setup.sh <google-cloud-project-id>}"
-REPO="krishanraja/growth-fulltime"
+REPO="krishanraja/growth-full-time"   # the repository's current name: GitHub's identity token carries it, not the old growth-fulltime
 OWNER_ID="226431269"            # krishanraja's numeric GitHub ID: a renamed or re-registered account cannot match
 POOL="github-actions"
 PROVIDER="growth-fulltime-main"
@@ -50,6 +50,12 @@ if ! gcloud iam workload-identity-pools providers describe "$PROVIDER" \
     --display-name="growth-fulltime, main branch" \
     --issuer-uri="https://token.actions.githubusercontent.com" \
     --attribute-mapping="google.subject=assertion.sub,attribute.repository=assertion.repository,attribute.repository_owner_id=assertion.repository_owner_id,attribute.ref=assertion.ref" \
+    --attribute-condition="assertion.repository == '${REPO}' && assertion.repository_owner_id == '${OWNER_ID}' && assertion.ref == 'refs/heads/main'"
+else
+  # A provider made before the repository was renamed still names the old one and
+  # would refuse every token; keep its condition on the current name.
+  gcloud iam workload-identity-pools providers update-oidc "$PROVIDER" \
+    --location=global --workload-identity-pool="$POOL" \
     --attribute-condition="assertion.repository == '${REPO}' && assertion.repository_owner_id == '${OWNER_ID}' && assertion.ref == 'refs/heads/main'"
 fi
 

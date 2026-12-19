@@ -49,7 +49,7 @@ short-lived identity token, and Google answers with a ten-minute token that can 
 read Analytics. No key, client secret or refresh token exists anywhere, so there is
 nothing to leak, rotate or let expire, and nothing depends on a chat session or on
 your computer being on. Google accepts the identity only from
-`krishanraja/growth-fulltime` on its `main` branch (checked against your numeric
+`krishanraja/growth-full-time` (the repository's current name) on its `main` branch (checked against your numeric
 GitHub ID), and the reader it acts as has one permission: Viewer on the Full Time
 property. The export stays on the runner and is never uploaded.
 
