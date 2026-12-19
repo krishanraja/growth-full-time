@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "c83985bc01919f76",
-    "NOW.md": "8ddfc8b0c9691056",
+    "NOW.md": "4ba54588a2c9a50a",
     "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
     "docs/07-marketing.md": "e5e183e7188600fe",
@@ -21,9 +21,9 @@
   ],
   "commits": [
     {
-      "date": "2026-12-17T23:42:02Z",
-      "sha": "728d1e35a4",
-      "subject": "docs(steward): 2026-12-17 re-stamp head, fix NOW.md audit"
+      "date": "2026-12-18T23:45:39Z",
+      "sha": "7d589131a7",
+      "subject": "docs(steward): 2026-12-18 re-stamp as_of, refresh waiting-on-Krish dates"
     }
   ],
   "decisions": [
@@ -55,15 +55,8 @@
     }
   ],
   "notes": [],
-  "open_pulls": [
-    {
-      "branch": "steward/2026-12-17",
-      "number": 144,
-      "title": "docs(steward): 2026-12-17 needs review",
-      "updated": "2026-12-17T01:36:12Z"
-    }
-  ],
-  "previous_sha": "b17ba0111be776c052f0ebc1f59fb2ce7ee83b6f",
+  "open_pulls": [],
+  "previous_sha": "728d1e35a4bdbd442cb2ed1ddd8890c6d600119f",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -188,6 +181,6 @@
       "status": "pending"
     }
   },
-  "sha": "728d1e35a4bdbd442cb2ed1ddd8890c6d600119f",
-  "synced_at": "2026-12-18T00:43:52+00:00"
+  "sha": "7d589131a78ae49f2cd3d23f03e45423f3d1a07d",
+  "synced_at": "2026-12-19T02:16:56+00:00"
 }
