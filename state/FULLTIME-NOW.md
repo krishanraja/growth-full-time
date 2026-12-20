@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `7e34b3f8d9` and from fulltime.fm on 2026-12-20T13:29:51+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `4838f4f141` and from fulltime.fm on 2026-12-20T18:32:50+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
@@ -20,7 +20,7 @@ No match has 4 of 6 AI Pundits (newest: 1 of 6). A push sends fans to a match on
 
 Read these again before drafting anything:
 
-- changed: `docs/09-growth.md`
+- changed: `NOW.md`
 
 ## Krish's actions
 
@@ -82,7 +82,11 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `7e34b3f8d9` 2026-12-20 Resume daily shows and measure signed-in return listening when storage is ready (#148)
+- `4838f4f141` 2026-12-20 docs(closeout): fold closeout notes into NOW.md
+- `6403a19861` 2026-12-20 Verify season-restricted scores against the official league calendar and live match details (#150)
+- `cd5e971c86` 2026-12-20 docs(closeout): fold closeout notes into NOW.md
+- `0e56b97e7e` 2026-12-20 Require independent public fixture proof after an explicit season plan denial (#149)
+- `e73ec55fa0` 2026-12-20 docs(closeout): fold closeout notes into NOW.md
 
 ## Work in flight (open pull requests)
 
