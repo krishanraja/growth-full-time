@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `7d589131a7` and from fulltime.fm on 2026-12-19T02:16:56+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `46740276d4` and from fulltime.fm on 2026-12-20T01:03:55+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
@@ -82,8 +82,13 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `7d589131a7` 2026-12-18 docs(steward): 2026-12-18 re-stamp as_of, refresh waiting-on-Krish dates
+- `46740276d4` 2026-12-19 docs(steward): 2026-12-19 re-stamp head, correct merged-PR wording
+- `141a268049` 2026-12-19 docs(closeout): fold closeout notes into NOW.md
+- `b3b86ed488` 2026-12-19 Merge pull request #145 from krishanraja/claude/false-green-sweep
+- `f46c3d68d2` 2026-12-19 docs(closeout): 2026-12-19 scheduled-job sweep note
+- `12acf27bfe` 2026-12-19 Deps: patch vite and semver so the prod audit stops failing every PR
+- `99386235ca` 2026-12-19 Evidence intake: record why API-Football refused, not a fixed string
 
 ## Work in flight (open pull requests)
 
-- none
+- #146 Maintain the repository operating guide from the brain (`harness/repository-administration-e0054ead260d`, updated 2026-12-20)

@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "c83985bc01919f76",
-    "NOW.md": "4ba54588a2c9a50a",
+    "NOW.md": "9db2337564d7cbe4",
     "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
     "docs/07-marketing.md": "e5e183e7188600fe",
@@ -21,9 +21,34 @@
   ],
   "commits": [
     {
-      "date": "2026-12-18T23:45:39Z",
-      "sha": "7d589131a7",
-      "subject": "docs(steward): 2026-12-18 re-stamp as_of, refresh waiting-on-Krish dates"
+      "date": "2026-12-19T23:11:25Z",
+      "sha": "46740276d4",
+      "subject": "docs(steward): 2026-12-19 re-stamp head, correct merged-PR wording"
+    },
+    {
+      "date": "2026-12-19T22:53:59Z",
+      "sha": "141a268049",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-19T22:50:38Z",
+      "sha": "b3b86ed488",
+      "subject": "Merge pull request #145 from krishanraja/claude/false-green-sweep"
+    },
+    {
+      "date": "2026-12-19T21:44:01Z",
+      "sha": "f46c3d68d2",
+      "subject": "docs(closeout): 2026-12-19 scheduled-job sweep note"
+    },
+    {
+      "date": "2026-12-19T21:43:43Z",
+      "sha": "12acf27bfe",
+      "subject": "Deps: patch vite and semver so the prod audit stops failing every PR"
+    },
+    {
+      "date": "2026-12-19T21:42:25Z",
+      "sha": "99386235ca",
+      "subject": "Evidence intake: record why API-Football refused, not a fixed string"
     }
   ],
   "decisions": [
@@ -55,8 +80,15 @@
     }
   ],
   "notes": [],
-  "open_pulls": [],
-  "previous_sha": "728d1e35a4bdbd442cb2ed1ddd8890c6d600119f",
+  "open_pulls": [
+    {
+      "branch": "harness/repository-administration-e0054ead260d",
+      "number": 146,
+      "title": "Maintain the repository operating guide from the brain",
+      "updated": "2026-12-20T00:54:19Z"
+    }
+  ],
+  "previous_sha": "7d589131a78ae49f2cd3d23f03e45423f3d1a07d",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -181,6 +213,6 @@
       "status": "pending"
     }
   },
-  "sha": "7d589131a78ae49f2cd3d23f03e45423f3d1a07d",
-  "synced_at": "2026-12-19T02:16:56+00:00"
+  "sha": "46740276d40e1c09d396de817be4951965eb4a27",
+  "synced_at": "2026-12-20T01:03:55+00:00"
 }
