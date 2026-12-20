@@ -5,7 +5,7 @@
     "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
     "docs/07-marketing.md": "e5e183e7188600fe",
-    "docs/09-growth.md": "69fbad02fd6d2f24",
+    "docs/09-growth.md": "912f7e48050635bc",
     "docs/11-legal.md": "3d91c8e4d5991731",
     "docs/12-roadmap.md": "b576b3485a36de55",
     "docs/19-release-state.md": "34041a668b216d8b",
@@ -16,12 +16,14 @@
   "canon_added": [],
   "canon_from_index": true,
   "canon_removed": [],
-  "changed_since_last_sync": [],
+  "changed_since_last_sync": [
+    "docs/09-growth.md"
+  ],
   "commits": [
     {
-      "date": "2026-12-20T02:18:22Z",
-      "sha": "bb69bb46c8",
-      "subject": "docs(harness): maintain repository administration (#146)"
+      "date": "2026-12-20T13:29:42Z",
+      "sha": "7e34b3f8d9",
+      "subject": "Resume daily shows and measure signed-in return listening when storage is ready (#148)"
     }
   ],
   "decisions": [
@@ -54,7 +56,7 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "46740276d40e1c09d396de817be4951965eb4a27",
+  "previous_sha": "bb69bb46c8b203f3bbc61d972b75564a342e9f96",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -179,6 +181,6 @@
       "status": "pending"
     }
   },
-  "sha": "bb69bb46c8b203f3bbc61d972b75564a342e9f96",
-  "synced_at": "2026-12-20T06:32:40+00:00"
+  "sha": "7e34b3f8d97421359f69b5aa1aa822fbbe047aa7",
+  "synced_at": "2026-12-20T13:29:51+00:00"
 }
