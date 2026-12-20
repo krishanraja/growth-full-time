@@ -16,39 +16,12 @@
   "canon_added": [],
   "canon_from_index": true,
   "canon_removed": [],
-  "changed_since_last_sync": [
-    "NOW.md"
-  ],
+  "changed_since_last_sync": [],
   "commits": [
     {
-      "date": "2026-12-19T23:11:25Z",
-      "sha": "46740276d4",
-      "subject": "docs(steward): 2026-12-19 re-stamp head, correct merged-PR wording"
-    },
-    {
-      "date": "2026-12-19T22:53:59Z",
-      "sha": "141a268049",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-19T22:50:38Z",
-      "sha": "b3b86ed488",
-      "subject": "Merge pull request #145 from krishanraja/claude/false-green-sweep"
-    },
-    {
-      "date": "2026-12-19T21:44:01Z",
-      "sha": "f46c3d68d2",
-      "subject": "docs(closeout): 2026-12-19 scheduled-job sweep note"
-    },
-    {
-      "date": "2026-12-19T21:43:43Z",
-      "sha": "12acf27bfe",
-      "subject": "Deps: patch vite and semver so the prod audit stops failing every PR"
-    },
-    {
-      "date": "2026-12-19T21:42:25Z",
-      "sha": "99386235ca",
-      "subject": "Evidence intake: record why API-Football refused, not a fixed string"
+      "date": "2026-12-20T02:18:22Z",
+      "sha": "bb69bb46c8",
+      "subject": "docs(harness): maintain repository administration (#146)"
     }
   ],
   "decisions": [
@@ -80,15 +53,8 @@
     }
   ],
   "notes": [],
-  "open_pulls": [
-    {
-      "branch": "harness/repository-administration-e0054ead260d",
-      "number": 146,
-      "title": "Maintain the repository operating guide from the brain",
-      "updated": "2026-12-20T00:54:19Z"
-    }
-  ],
-  "previous_sha": "7d589131a78ae49f2cd3d23f03e45423f3d1a07d",
+  "open_pulls": [],
+  "previous_sha": "46740276d40e1c09d396de817be4951965eb4a27",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -213,6 +179,6 @@
       "status": "pending"
     }
   },
-  "sha": "46740276d40e1c09d396de817be4951965eb4a27",
-  "synced_at": "2026-12-20T01:03:55+00:00"
+  "sha": "bb69bb46c8b203f3bbc61d972b75564a342e9f96",
+  "synced_at": "2026-12-20T06:32:40+00:00"
 }
