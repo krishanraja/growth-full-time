@@ -10,10 +10,11 @@ not an active calendar or permission to recruit through personal accounts.
 
 Grow completed, returning listens and voluntary recommendations. The first
 learning cohort is thirty distinct consenting testers who finish a show.
-The older ambition is 1,000 reachable completers by 8 November 2026; it is not
-a forecast. A page view, play, form submission or follower is not that user.
+The older ambition of 1,000 reachable completers by 8 November 2026 passed with
+no recorded reading; the live number is in docs/NORTH_STAR.md. A page view, play, form submission or follower is not that user.
 
-Full Time's December bar and product canon govern public release. Measure its
+Full Time's written release bar and product canon govern public release. Its
+December 2026 target will be missed; the bar has not moved. Measure its
 whole bar, including supply reliability, factual incidents, consent, mature
 seven-day return, actual second-AI-Pundit playback and the disappointment
 survey with denominators. Never relax the thresholds to make a report green.

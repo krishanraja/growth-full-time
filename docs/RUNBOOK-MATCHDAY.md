@@ -1,6 +1,8 @@
 # Matchday runbook: from a published show to Krish's G2 ask
 
-Status: current, 27 October 2026. One matchday, step by step, on Krish's machine
+Status: current, not yet run. The engine is held, and no new show has published
+since the one for 19 October 2026 (read 21 December). First run: the first show
+after Krish releases the hold (NOW.md). One matchday, step by step, on Krish's machine
 (ruling 6). Nothing here posts, sends, schedules or spends: the last step is an
 ask on Krish's list, and he posts by hand in Buffer (ruling 3).
 
