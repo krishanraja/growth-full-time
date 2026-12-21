@@ -2,9 +2,8 @@
 
 **The outcome: most new Full Time listeners arrive because a fan shared an AI
 Pundit's take.** The number is new listeners a week through a fan's shared link
-or clip: 1,250 by 25 January 2027 ([docs/NORTH_STAR.md](docs/NORTH_STAR.md)).
-It is not measured yet. This week's target, the gap and the one next step are
-in [NOW.md](NOW.md).
+or clip; its target and deadline are in [docs/NORTH_STAR.md](docs/NORTH_STAR.md).
+The reading, the gap and the one next step are in [NOW.md](NOW.md).
 
 **Status: held by Krish since 29 October 2026.** The engine sends, posts and
 spends nothing. Two things turn it from held to useful, and both start in

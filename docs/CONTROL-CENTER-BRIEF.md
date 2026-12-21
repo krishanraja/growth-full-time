@@ -20,7 +20,7 @@ Written 2026-10-18 by Control Center. This brief **supersedes `briefs/CONTROL-CE
 | `engine_id` | `growth-fulltime` |
 | `product_slug` | `full-time` (your `engine_product: fulltime` and `venture: full_time` are not used here) |
 | Aim | Most new Full Time listeners arrive because a fan shared an AI Pundit's take, not because anyone was invited. By 2027-01-31 |
-| Objectives | `attributed_new_completers`: 1,250 a week by 25 January 2027, on the weekly ladder in [NORTH_STAR.md](NORTH_STAR.md) (set 23 October 2026; whether Control Center's registry row carries the target was not checked on 2026-12-21), per week (Europe/London); `marketing_cash_gbp`: target 0 |
+| Objectives | `attributed_new_completers`: target, deadline and weekly ladder in [NORTH_STAR.md](NORTH_STAR.md) (set 23 October 2026; whether Control Center's registry row carries the target was not checked on 2026-12-21), per week (Europe/London); `marketing_cash_gbp`: target 0 |
 | Cadence | daily |
 | State | Switched on 2026-10-18 with dispatch on; held since 2026-10-29 (Control Center's `activation_state` is `held`, and so is `activation.json`). Held means no wake, nothing of yours on his list and no growth council move; the bearer stays valid. The bearer is this repository's secret `CONTROL_CENTER_ENGINE_TOKEN`, with `CONTROL_CENTER_URL` as a variable. Autonomy in the registry: `autonomous` |
 
