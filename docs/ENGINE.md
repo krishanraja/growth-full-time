@@ -8,7 +8,7 @@ Full Time's growth engine: a public repository, Python 3.9+ standard library onl
 
 ## North Star
 
-By 31 January 2027, most new Full Time listeners arrive because a fan shared an AI Pundit's take. The number is new listeners a week who arrived through a fan's shared link or clip: 1,250 by 25 January 2027. Its value and urgency (U1 to U5) are on the first line under "Where it is right now" in [NOW.md](../NOW.md) (unmeasured until full-time wires share attribution). Held since 29 October.
+By 31 January 2027, most new Full Time listeners arrive because a fan shared an AI Pundit's take. The number is new listeners a week who arrived through a fan's shared link or clip; its target and deadline are in [NORTH_STAR.md](NORTH_STAR.md). Its value and urgency (U1 to U5) are on the first line under "Where it is right now" in [NOW.md](../NOW.md) (unmeasured until full-time wires share attribution). Held since 29 October.
 
 ## Rulings of 27 October (Krish), numbered as in AGENTS.md and ENGINE-V2
 

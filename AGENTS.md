@@ -12,7 +12,7 @@ This repository's North Star is [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md): an a
 - Only Krish changes it.
 <!-- north-star:end -->
 
-**The outcome:** 1,250 new listeners a week through a fan's shared link or clip, by 25 January 2027 (`docs/NORTH_STAR.md`). It is unmeasured, and the engine is held. Until Krish releases it, the work that moves the number is in full-time: publish a show again, then count a share. `NOW.md`, "What is next", names the step and its proof. Do not polish a held engine while that step is open.
+**The outcome:** new listeners a week through a fan's shared link or clip (target and deadline: `docs/NORTH_STAR.md`; reading: `NOW.md`). The engine is held. Until Krish releases it, the work that moves the number is in full-time: publish a show again, then count a share. `NOW.md`, "What is next", names the step and its proof. Do not polish a held engine while that step is open.
 
 ## "Get going"
 
