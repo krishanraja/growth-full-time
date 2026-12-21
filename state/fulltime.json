@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "c83985bc01919f76",
-    "NOW.md": "511d749081107df5",
+    "NOW.md": "ba15360e0489e6a2",
     "docs/00-product.md": "46beed6b2c22ed7a",
     "docs/01-brand.md": "f35e85845d0cfe4c",
     "docs/07-marketing.md": "e5e183e7188600fe",
@@ -21,29 +21,9 @@
   ],
   "commits": [
     {
-      "date": "2026-12-20T17:16:10Z",
-      "sha": "4838f4f141",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-20T17:15:57Z",
-      "sha": "6403a19861",
-      "subject": "Verify season-restricted scores against the official league calendar and live match details (#150)"
-    },
-    {
-      "date": "2026-12-20T13:34:51Z",
-      "sha": "cd5e971c86",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-20T13:34:39Z",
-      "sha": "0e56b97e7e",
-      "subject": "Require independent public fixture proof after an explicit season plan denial (#149)"
-    },
-    {
-      "date": "2026-12-20T13:30:04Z",
-      "sha": "e73ec55fa0",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
+      "date": "2026-12-20T23:42:06Z",
+      "sha": "68bbb30bc6",
+      "subject": "docs(steward): 2026-12-20 re-stamp head, add 2026-12-20 bullet"
     }
   ],
   "decisions": [
@@ -76,7 +56,7 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "7e34b3f8d97421359f69b5aa1aa822fbbe047aa7",
+  "previous_sha": "4838f4f141deb7f52ffc93b61019b9993659951f",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -201,6 +181,6 @@
       "status": "pending"
     }
   },
-  "sha": "4838f4f141deb7f52ffc93b61019b9993659951f",
-  "synced_at": "2026-12-20T18:32:50+00:00"
+  "sha": "68bbb30bc693eaa57a99692585f5bb04c3cf2faa",
+  "synced_at": "2026-12-21T02:17:19+00:00"
 }
