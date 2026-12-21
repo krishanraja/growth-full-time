@@ -20,7 +20,7 @@ product email. Target zero incremental marketing cash outside a paid test Krish
 approves. Existing agent/hosting
 costs remain real; unknown usage is reported as unknown.
 
-All code changes stay in growth-fulltime. Full-time and Control Centre receive
+All code changes stay in growth-full-time. Full-time and Control Centre receive
 briefs. No production release, product ruling or publication is approved by
 this implementation. The old eight-job inventory and excluded channel banks
 are retired from execution.
@@ -51,8 +51,8 @@ newest HANDOVER file for exact completion evidence and schedule status.
 | P1 | full-time | Exact-edition sharing/metadata, readable share-image fonts, recipient behaviour and optional permitted way back |
 | P1 | Product owner | Verify an eligible opt-in/inbound tester pool, product inbox coverage and an actual brand identity; record product decisions in their source of truth |
 
-The live rail is in state/FULLTIME-NOW.md, read hourly. On 12 November it had
-four matches with one AI Pundit each, the newest from 19 October. Promotion
+The live rail is in state/FULLTIME-NOW.md, read hourly. On 21 December it had
+four matches with one AI Pundit each, the newest still from 19 October. Promotion
 stays HOLD until a destination meets the four-of-six rail gate and
 all other product, release, identity and consent gates pass. A ready pipeline
 preflight is not the complete December release bar.
@@ -67,7 +67,7 @@ of held promotion and no broad model-driven recurring research.
 The first field milestone is thirty distinct consenting testers who finish a
 show, followed through a complete seven-day window. The product's release bar
 retains its actual thresholds. The 1,000 reachable-completer ambition for
-8 November is not a forecast. Do not sum daily uniques, assume private forwards
+8 November passed with no recorded reading; it was never a forecast. Do not sum daily uniques, assume private forwards
 or infer publication from a copied draft.
 
 After release, begin with one branded YouTube format: two real arguments from

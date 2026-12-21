@@ -1,6 +1,6 @@
 # Engine index
 
-Status: current, 27 October 2026. The map a fresh session starts from (6 KB at most). Read only the long document your task needs; where it and the code disagree, the code and its tests are right.
+Status: current, 21 December 2026. The map a fresh session starts from (6 KB at most). Read only the long document your task needs; where it and the code disagree, the code and its tests are right.
 
 ## What the engine is
 
@@ -8,7 +8,7 @@ Full Time's growth engine: a public repository, Python 3.9+ standard library onl
 
 ## North Star
 
-By 31 January 2027, most new Full Time listeners arrive because a fan shared an AI Pundit's take. The number is new listeners a week who arrived through a fan's shared link or clip: 1,250 by 25 January 2027, 49 by 16 November. Its value and urgency (U1 to U5) are on the first line under "Where it is right now" in [NOW.md](../NOW.md): U4 on 27 October, unmeasured until share attribution is wired.
+By 31 January 2027, most new Full Time listeners arrive because a fan shared an AI Pundit's take. The number is new listeners a week who arrived through a fan's shared link or clip: 1,250 by 25 January 2027. Its value and urgency (U1 to U5) are on the first line under "Where it is right now" in [NOW.md](../NOW.md) (unmeasured until full-time wires share attribution). Held since 29 October.
 
 ## Rulings of 27 October (Krish), numbered as in AGENTS.md and ENGINE-V2
 

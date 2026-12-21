@@ -12,6 +12,8 @@ This repository's North Star is [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md): an a
 - Only Krish changes it.
 <!-- north-star:end -->
 
+**The outcome:** 1,250 new listeners a week through a fan's shared link or clip, by 25 January 2027 (`docs/NORTH_STAR.md`). It is unmeasured, and the engine is held. Until Krish releases it, the work that moves the number is in full-time: publish a show again, then count a share. `NOW.md`, "What is next", names the step and its proof. Do not polish a held engine while that step is open.
+
 ## "Get going"
 
 When Krish says "Get going", or opens a session with no more specific task, follow `docs/GET-GOING.md`: do the next unticked step of its build to its checks, in one pull request, and tick it there. Keep that file current as the plan changes. Never ask him to paste a prompt or repeat a brief: everything needed is in this repository.

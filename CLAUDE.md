@@ -1,4 +1,4 @@
-# growth-fulltime
+# growth-full-time
 
 <!-- north-star:start -->
 ## North Star: read it first, every session

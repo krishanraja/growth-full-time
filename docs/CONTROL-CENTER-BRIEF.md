@@ -1,6 +1,8 @@
 > **Status, 2026-11-12: adopted, and held since 2026-10-29.** `python3 growth.py cc` runs the protocol loop at the end of both workspace tasks and on every `cc-growth-directive` dispatch (`.github/workflows/control-center.yml`); see README, "The Control Center loop". The first live run on 2026-10-19 succeeded, and the dispatch ran live from 2026-10-19 to 2026-10-29; Control Center has not woken the engine since Krish held it. A hand-started run on 2026-11-14 proved the held report live (`held`, 1.20.0, one NOT_READY hold, no proposals). No workspace run has reached Control Center.
 
-# Control Center brief: growth-fulltime
+# Control Center brief: growth-full-time
+
+This engine reports so that one number moves: new listeners a week through a fan's shared link or clip ([NORTH_STAR.md](NORTH_STAR.md)). Every report says where it stands or exactly why it is unknown. Still held on 2026-12-21; the current state is in [NOW.md](../NOW.md).
 
 Written 2026-10-18 by Control Center. This brief **supersedes `briefs/CONTROL-CENTRE-HANDOFF.md`** as the reporting contract. Krish ruled that every growth engine reports through one protocol (ADR-038 in Control Center). Your reporting v2 bundle becomes a protocol report. Product isolation of packs remains a Control Center follow-up for media review only.
 
@@ -18,7 +20,7 @@ Written 2026-10-18 by Control Center. This brief **supersedes `briefs/CONTROL-CE
 | `engine_id` | `growth-fulltime` |
 | `product_slug` | `full-time` (your `engine_product: fulltime` and `venture: full_time` are not used here) |
 | Aim | Most new Full Time listeners arrive because a fan shared an AI Pundit's take, not because anyone was invited. By 2027-01-31 |
-| Objectives | `attributed_new_completers`: no target set yet, per week (Europe/London); `marketing_cash_gbp`: target 0 |
+| Objectives | `attributed_new_completers`: 1,250 a week by 25 January 2027, on the weekly ladder in [NORTH_STAR.md](NORTH_STAR.md) (set 23 October 2026; whether Control Center's registry row carries the target was not checked on 2026-12-21), per week (Europe/London); `marketing_cash_gbp`: target 0 |
 | Cadence | daily |
 | State | Switched on 2026-10-18 with dispatch on; held since 2026-10-29 (Control Center's `activation_state` is `held`, and so is `activation.json`). Held means no wake, nothing of yours on his list and no growth council move; the bearer stays valid. The bearer is this repository's secret `CONTROL_CENTER_ENGINE_TOKEN`, with `CONTROL_CENTER_URL` as a variable. Autonomy in the registry: `autonomous` |
 

@@ -1,4 +1,18 @@
-# growth-fulltime
+# growth-full-time
+
+**The outcome: most new Full Time listeners arrive because a fan shared an AI
+Pundit's take.** The number is new listeners a week through a fan's shared link
+or clip: 1,250 by 25 January 2027 ([docs/NORTH_STAR.md](docs/NORTH_STAR.md)).
+It is not measured yet. This week's target, the gap and the one next step are
+in [NOW.md](NOW.md).
+
+**Status: held by Krish since 29 October 2026.** The engine sends, posts and
+spends nothing. Two things turn it from held to useful, and both start in
+[full-time](https://github.com/krishanraja/full-time): a new show to share, and
+a way to count the share. Work on those first. Only Krish releases the hold.
+
+(The repository was renamed; its engine_id in Control Center is still
+`growth-fulltime`.)
 
 Full Time's growth engine: enforce the owner's channel limits, read live
 product truth, keep creative and experiment history, reuse approved media and
@@ -15,12 +29,12 @@ Center changes are handoff briefs. Nothing here sends or publishes marketing.
   and urgency on the first line under "Where it is right now" in [NOW.md](NOW.md).
 - **How it works now (engine v2):** [docs/ENGINE.md](docs/ENGINE.md), the 6 KB map a
   fresh session starts from. The approved plan is [docs/ENGINE-V2.md](docs/ENGINE-V2.md).
-- **What happened last:** the newest `HANDOVER-*.md`.
+- **What happened last:** [NOW.md](NOW.md), then the two `HANDOVER-2026-10-27-*.md` files.
 - **What waits on Krish today:** `python3 growth.py actions` (`--all` for every step).
 - **Everything open, with its holder:** [docs/OPEN.md](docs/OPEN.md).
 - **One matchday, step by step:** [docs/RUNBOOK-MATCHDAY.md](docs/RUNBOOK-MATCHDAY.md).
 
-The daily shape of v2: each morning the engine reads the product and the week's
+The daily shape of v2, once released: each morning the engine reads the product and the week's
 fixtures, prepares one matchday pack (G2) when a show is published, and reports
 to Control Center with Krish's actions as plain lines. Each Monday it proposes the
 week's plan (G1). Krish answers in Control Center and posts by hand in Buffer;
