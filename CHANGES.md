@@ -5,6 +5,11 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2026-12-22: the launch-date rule reads who is launching.
+  No ruling changed. The rule added earlier the same day refused football copy such as "City launch a
+  title charge this season" and let "The AI Pundits launch on 3 February" through. It now lives in
+  `engine/launch_copy.py`, with its examples in `tests/test_launch_copy.py`.
+
 - 2026-11-24: the insight desk is wired.
   Ruling (Krish, 2026-11-24): the insight desk is the ai-harness insight-desk skill with a thin adapter
   in each growth engine, all five wired now; no separate repository until the graduation trigger fires.

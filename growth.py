@@ -85,7 +85,7 @@ import urllib.parse
 import urllib.request
 import math
 from pathlib import Path
-from engine import policy
+from engine import launch_copy, policy
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = 'krishanraja/full-time'
@@ -185,13 +185,6 @@ AVOID = [  # 07 Copy bank, "Avoid"
      'claims prediction performance or a guarantee (07 promise boundaries, product-state notAvailable)'),
     (re.compile(r'\bdecember\b|launch date|launching (?:on|in|this|next)|release date|coming soon', re.I),
      'names a launch or release time (07 promise boundaries: no guaranteed date)'),
-    # December was the target until 21 December 2026 and nothing has replaced it, so a launch in any other
-    # month, season or year is just as much a promise.
-    (re.compile(r'\b(?:launch(?:es|ing)?|(?:public|full|open|official) release|go(?:es|ing)? live|opens? to every(?:one|body))\b'
-                r'[^.!?\n]{0,40}?\b(?:in|by|for|from|this|next|early|late)\s+(?:the\s+)?(?:early\s+|late\s+|new\s+)?'
-                r'(?:january|february|march|april|may|june|july|august|september|october|november|'
-                r'spring|summer|autumn|winter|year|season|20\d\d)\b', re.I),
-     'names a launch or release time (22 release bar: no new date is set)'),
     (re.compile(r'subscri(?:be|ption) (?:for|to pro)|\bpro plan\b|free forever|\bpaid plan\b', re.I),
      'promises a paid plan or a price (07 promise boundaries)'),
 ]
@@ -744,6 +737,8 @@ def problems(item, state=None):
     for rx, why in AVOID + FAKE_PROOF:
         if rx.search(text):
             out.append(why)
+    if launch_copy.names_a_date(text):
+        out.append('names a launch or release time (22 release bar: no new date is set)')
     if BETTING.search(text):
         out.append('it uses betting language (Full Time is not a betting product: 01-brand checklist, 12-roadmap)')
     for name in LIVING_PUNDITS:
@@ -1090,10 +1085,13 @@ def self_test():
     t('launch timing is refused', bad('AI Pundits launching in December', 'launch'))
     t('a launch in any other month is refused', all(bad(x, 'no new date is set') for x in (
         'The AI Pundits launch in January', 'The full release of the AI Pundits is planned for spring',
-        'The AI Pundits go live to all fans in 2027', 'The AI Pundits launch early next year')))
+        'The AI Pundits go live to all fans in 2027', 'The AI Pundits launch early next year',
+        'The AI Pundits launch on 3 February', 'The AI Pundits arrive in January')))
     t('a football month is not a launch date', not any(bad(x, 'launch') for x in (
         'Arsenal lost in January, says an AI Pundit', 'He may launch it long again, says an AI Pundit',
-        'An AI Pundit on the winger they released in January')))
+        'An AI Pundit on the winger they released in January',
+        'City launch a title charge this season, says an AI Pundit',
+        'An AI Pundit on the launch of the new kit this season')))
     t('a price is refused on a fan channel', bad('AI Pundit shows for £2', 'price'))
     t('the build story may state the cost', not bad('About $2 of model spend per run of six AI Pundit shows', 'price', platform='hn', needs='D4'))
     t('betting language is refused', bad('AI Pundit acca tips', 'betting'))
