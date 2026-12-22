@@ -28,12 +28,11 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 **Held since October, with no new show to share.** Krish held the engine on 29 October 2026 (Ruling, Krish, 2026-10-29: Not ready means a held activation state). `activation.json` and Control Center both say held, so nothing wakes it, posts, spends or asks. Two things must happen before a release can move the number: Full Time publishes again, and a share can be counted.
 
-- **Nothing new to promote.** The newest show covers 19 October 2026 and has one AI Pundit of six; a whole-match post needs four. Read by the hourly sync (`state/FULLTIME-NOW.md`). (2026-12-21)
-- **Why, probably:** full-time records that the free API-Football plan refuses this season and that its daily ingest treats a refusal as an empty day. Not yet confirmed in its production logs. (2026-12-21)
+- **Nothing new to promote.** The newest show covers 19 October 2026 and has one AI Pundit of six; a whole-match post needs four. Read by the GitHub sync (`state/FULLTIME-NOW.md`). (2026-12-21)
+- **Why, probably:** full-time records that the free API-Football plan refuses this season. Its daily ingest took a refusal for an empty day until 22 December, when it began to report one as a failure. Not yet confirmed in its production logs. (2026-12-22)
 - **The count does not exist yet.** Share tokens, the first-touch join and the weekly export are specified in `briefs/2026-10-27-share-attribution.md`; no code in full-time mints or reads a share token. (2026-12-21)
 - **The held loop works.** A hand-started run on 14 November reached Control Center as `held`, with one NOT_READY hold and no proposals. No workspace run has ever reached it.
 - **The engine side is built and tested:** specs, gates, format locks, the take_clip renderer, attribution's reader, the insight and revenue desks, and humour and divergent checks that stay dormant until Control Center serves them. Render steps for the other three formats are not built (`docs/OPEN.md`).
-- **The protocol copy is behind.** `docs/control-center/` holds 1.38.0; Control Center's repository is at 1.60.0. Refresh it before the first run after release (`docs/GET-GOING.md`, "Before release"). (2026-12-21)
 
 ## What changed recently
 

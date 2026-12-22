@@ -93,6 +93,7 @@ class StandIn:
         self.instruction = None   # 1.20.0: the directive's krish_instruction
         self.acks = []            # 1.20.0: the acks applied to self.instruction from live reports
         self.ack_counts = {'applied': 0, 'unknown': 0, 'stale': 0}
+        self.bundle = None        # the protocol_bundle capabilities serve, when they serve one
         self.refuse = {}          # (method, route) -> status
         self.force_conflict = False
         outer = self
@@ -151,6 +152,9 @@ class StandIn:
             return h._send(400, {'error': 'finished_at'})
         self.attempts[body['attempt_id']] = body
         return h._send(200, {'ok': True, 'attempt': body})
+
+    def get_capabilities(self, h, route, query, body):
+        return h._send(200, {'ok': True, 'features': {}, **({'protocol_bundle': self.bundle} if self.bundle else {})})
 
     def get_directive(self, h, route, query, body):
         payload = self._directive()
@@ -829,7 +833,7 @@ class InstructionTests(unittest.TestCase):
 
     def test_present_on_a_clean_runner_comes_first_and_is_acked_received_by_id(self):
         self.server.features, self.server.instruction = True, instruction()
-        report = self.dispatch({'GITHUB_RUN_ID': '4242', 'GITHUB_REPOSITORY': 'krishanraja/growth-fulltime'})
+        report = self.dispatch({'GITHUB_RUN_ID': '4242', 'GITHUB_REPOSITORY': 'krishanraja/growth-full-time'})
         self.assert_state(report)
         first = report['activity'][0]['line']
         self.assertTrue(first.startswith(f"Received Krish's instruction {INSTRUCTION_ID}."), first)
@@ -844,6 +848,20 @@ class InstructionTests(unittest.TestCase):
         # The printed summary (a public Actions log) names the id and digest only.
         self.assertEqual(self.summary['instruction'],
                          {'id': INSTRUCTION_ID, 'words_sha256': hashlib.sha256(WORDS.encode()).hexdigest()})
+
+    def test_every_report_says_whether_the_protocol_copy_is_the_served_one(self):
+        copy = json.loads(Path(growth.HERE, 'docs/control-center/bundle.json').read_text(encoding='utf-8'))
+
+        def said():
+            return [a['line'] for a in self.dispatch()['activity'] if a['line'].startswith('protocol_copy: ')]
+        self.assertEqual(said(), ['protocol_copy: unknown'])
+        self.server.bundle = {'version': copy['version'], 'bundle_sha256': copy['bundle_sha256']}
+        self.assertEqual(said(), ['protocol_copy: current'])
+        self.server.bundle = {'version': '1.99.0', 'bundle_sha256': 'f' * 64}
+        self.assertEqual(said(), ['protocol_copy: behind 1.99.0'])
+        # An unread capability never fails or holds the run (self.dispatch asserts exit 0).
+        self.server.refuse[('GET', 'capabilities')] = 503
+        self.assertEqual(said(), ['protocol_copy: unknown'])
 
     def test_absent_still_reports_the_state_with_no_acks(self):
         self.server.features = True

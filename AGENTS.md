@@ -336,7 +336,7 @@ from a validated backup; never silently reset it.
 `automations.json` is the sole task manifest. Use one persistent project so
 private history survives. Hosted tasks must verify the existing workspace
 before running; never silently start a fresh ledger. No duplicate eight-job
-setup. The hourly GitHub source-sync workflow is infrastructure, not an agent
+setup. The GitHub source-sync workflow is infrastructure, not an agent
 job; its commits are named `chore(heartbeat): sync full-time <sha>` so the
 NOW.md audit and the closeout rule read them as automation. So is
 `.github/workflows/control-center.yml`, which runs

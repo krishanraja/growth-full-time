@@ -8,7 +8,7 @@ import unittest
 from engine import closeout
 
 NOW = """---
-repo: krishanraja/growth-fulltime
+repo: krishanraja/growth-full-time
 as_of: 2026-11-01
 head: aaaaaaa
 ---

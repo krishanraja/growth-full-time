@@ -70,8 +70,8 @@ def adapter_errors(adapter):
         out.append('config/insight-desk.json: schema must be insight-desk-adapter/1')
     if (adapter.get('skill') or {}).get('name') != 'insight-desk':
         out.append('config/insight-desk.json: skill.name must be insight-desk')
-    if adapter['venture'] != 'fulltime' or adapter['repo'] != 'krishanraja/growth-fulltime':
-        out.append('config/insight-desk.json: venture and repo must be this engine (fulltime, krishanraja/growth-fulltime)')
+    if adapter['venture'] != 'fulltime' or adapter['repo'] != 'krishanraja/growth-full-time':
+        out.append('config/insight-desk.json: venture and repo must be this engine (fulltime, krishanraja/growth-full-time)')
     humour = adapter.get('humour') or {}
     if humour.get('allowed') is not True or humour.get('route') != 'control-center':
         out.append('config/insight-desk.json: humour runs through Control Center\'s humour route (engine/humour.py)')

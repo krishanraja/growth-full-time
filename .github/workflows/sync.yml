@@ -6,12 +6,16 @@
 # the rail, the feed or the open pull requests changed. It never touches
 # full-time.
 #
+# It is scheduled hourly, but GitHub drops many scheduled runs: 39 ran in the
+# 14 days to 21 December 2026, about three a day. Never count on it to keep the
+# 26 hour gate open; run `python3 growth.py sync` before a take goes.
+#
 # If Full Time's rules changed, the run still commits the STOP notice, then
 # fails, so GitHub's failed-run email reaches the repository owner.
 #
 # Its commits are named chore(heartbeat): they touch only state/, and the
 # harness's NOW.md audit and closeout rule count that subject as automation.
-# Named anything else, every hourly reading would mark NOW.md unreconciled.
+# Named anything else, every reading would mark NOW.md unreconciled.
 name: sync with full-time
 on:
   schedule:
@@ -44,13 +48,21 @@ jobs:
           python3 growth.py sync --publish --quiet
           echo "code=$?" >> "$GITHUB_OUTPUT"
       - name: Commit the reading if it changed
+        env:
+          MAIN: ${{ github.event.repository.default_branch }}
         run: |
           if [ -n "$(git status --porcelain state/)" ]; then
             git config user.name "growth-fulltime sync"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add state/
             git commit -m "chore(heartbeat): sync full-time $(python3 -c "import json; print(json.load(open('state/fulltime.json'))['sha'][:10])")"
-            git push
+            for attempt in 1 2 3; do
+              if git push --quiet origin "HEAD:$MAIN"; then exit 0; fi
+              sleep $((attempt * 5))
+              git fetch --quiet origin "$MAIN" && git rebase --quiet "origin/$MAIN" || exit 1
+            done
+            echo "::error::Main kept moving; the next scheduled reading tries again."
+            exit 1
           else
             echo "no change"
           fi

@@ -19,6 +19,24 @@ class FakeCC:
         self.error, self.answer, self.held, self.cap_error = error, answer, held, cap_error
         self.calls = []
 
+    @classmethod
+    def with_humour(cls, extra=None):
+        """A client whose humour route answers one good reading, with any extra keys the model added."""
+        cc = cls()
+
+        def answer(body):
+            cc.calls.append(body)
+            seen = [{'segment_id': 'l1', 'quote': 'interest'}]
+            return {'ok': True, 'payload': {
+                'comic_reading': 'supported', 'missing_context': [],
+                'humour_attempt': {'status': 'supported_inference', 'evidence': seen},
+                'interpretations': [{'id': 'i1', 'is_main': True, 'literal_reading': 'a bank rate',
+                                     'supported_reading': 'comic', 'connecting_logic': 'two senses of interest',
+                                     'labels_by_axis': {'mechanism': ['ambiguity']}, 'evidence': seen,
+                                     'model_score': 0.8, **(extra or {})}], **(extra or {})}}
+        cc.humour = answer
+        return cc
+
     def capabilities(self):
         self.calls.append('capabilities')
         if self.error:
@@ -166,6 +184,14 @@ class Humour(unittest.TestCase):
         self.assertEqual(req['budget']['max_model_calls'], 1)
         self.assertEqual(req['provider_policy']['allowed_provider_ids'], ['controlcenter'])
         self.assertEqual(len(req['segments']), 2)
+
+    @unittest.skipUnless(humour.reader(FakeCC.with_humour()), 'optional package: requirements-humour-engine.txt')
+    def test_an_extra_key_from_the_model_never_throws_the_one_paid_call_away(self):
+        # The pin before 22 December 2026 (97e67c0) refused the whole answer over one unknown key, and with
+        # one call per request there is no second try: the check said unavailable after the call was paid for.
+        cc = FakeCC.with_humour(extra={'confidence': 'high'})
+        out = humour.consult(['The bank promised interest. I am bored.'], read=humour.reader(cc))
+        self.assertEqual((out['status'], out.get('reading'), len(cc.calls)), ('pass', 'supported', 1))
 
     def test_the_transport_keeps_control_centers_refusal_code(self):
         class Capped(FakeCC):

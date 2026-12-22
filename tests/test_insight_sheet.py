@@ -58,7 +58,7 @@ def idea(idea_id, level='measurement', method='instrument-first'):
 
 
 def sheet(**change):
-    value = {'schema': 'insight-sheet/1', 'venture': 'fulltime', 'repo': 'krishanraja/growth-fulltime',
+    value = {'schema': 'insight-sheet/1', 'venture': 'fulltime', 'repo': 'krishanraja/growth-full-time',
              'harness_skill_sha': '0' * 40, 'made_at': '2026-11-24T09:00:00Z',
              'north_star': {'metric': 'attributed_new_completers', 'urgency': 4, 'current': None, 'as_of': None},
              'stall_check': {'diagnosis': 'measurement', 'evidence': 'Synthetic: NOW.md says the number is unmeasured.'},

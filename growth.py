@@ -95,7 +95,7 @@ TODAY_API = SITE + '/api/public/drops/today'
 FEED = SITE + '/api/public/feed.rss'
 RAW = 'https://raw.githubusercontent.com/' + REPO
 API = 'https://api.github.com/repos/' + REPO
-UA = {'User-Agent': 'growth-fulltime (+https://github.com/krishanraja/growth-fulltime)'}
+UA = {'User-Agent': 'growth-fulltime (+https://github.com/krishanraja/growth-full-time)'}
 LOCAL = os.path.join(HERE, 'local')
 
 KINDS = ('daily', 'radar', 'numbers', 'conversion', 'report')

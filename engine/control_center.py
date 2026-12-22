@@ -147,7 +147,7 @@ class Client:
     def _call(self, method, path, body=None, headers=None, timeout=None):
         data = None
         head = {'Authorization': 'Bearer ' + self._token, 'Accept': 'application/json',
-                'User-Agent': 'growth-fulltime (+https://github.com/krishanraja/growth-fulltime)'}
+                'User-Agent': 'growth-fulltime (+https://github.com/krishanraja/growth-full-time)'}
         if body is not None:
             data = json.dumps(body, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
             head['Content-Type'] = 'application/json'
@@ -604,6 +604,20 @@ def directive_line(directive, dispatched=None, held=False):
     return lines
 
 
+def protocol_line(client):
+    """`protocol_copy: current`, `behind <version>` or `unknown`: is docs/control-center/ the copy Control
+    Center serves? (ENGINE-PROTOCOL.md, "Keep one copy of this protocol"). It never holds a run."""
+    try:
+        served = client.capabilities().get('protocol_bundle')
+        copy = json.loads((Path(__file__).resolve().parents[1] / 'docs' / 'control-center' / 'bundle.json')
+                          .read_text(encoding='utf-8'))
+        if served['bundle_sha256'] == copy['bundle_sha256']:
+            return 'protocol_copy: current'
+        return 'protocol_copy: behind ' + str(served['version'])[:20]
+    except (ControlCenterError, OSError, ValueError, KeyError, TypeError, AttributeError):
+        return 'protocol_copy: unknown'
+
+
 def held_line(sources):
     named = ' and '.join({'control_center': 'Control Center', 'activation.json': 'activation.json'}[x] for x in sources)
     return (f'Held by Krish ({named} says held): no proposals and no asks on his list; one NOT_READY hold '
@@ -698,6 +712,8 @@ def workspace_work(growth, mode, report_mode, offline, observations, require_exi
         activity += credits.lines(pools, is_held)
         # AI answers are AEO-Engine's (protocol 1.22.0; Ruling, Krish, 2026-11-12): Full Time's standing in one line.
         activity += ai_answers.lines(directive)
+        if client is not None:
+            activity.append(protocol_line(client))
         guard = credits.Guard(pools, is_held)
         if is_held:
             activity.append(held_line(sources))
@@ -719,7 +735,7 @@ def workspace_work(growth, mode, report_mode, offline, observations, require_exi
     return work
 
 
-def runner_work(growth, report_mode, dispatched=None, run_id=None):
+def runner_work(growth, report_mode, dispatched=None, run_id=None, client=None):
     """What a clean runner can see: the checks, the committed rulings and contracts,
     and the public sources the hourly sync reads. No private history. It has no model
     and no workspace, so Krish's instruction is acked received here and acted on by the
@@ -795,6 +811,8 @@ def runner_work(growth, report_mode, dispatched=None, run_id=None):
         activity += credits.lines(pools, is_held)
         # AI answers are AEO-Engine's (protocol 1.22.0; Ruling, Krish, 2026-11-12): Full Time's standing in one line.
         activity += ai_answers.lines(directive)
+        if client is not None:
+            activity.append(protocol_line(client))
         guard = credits.Guard(pools, is_held)
         if is_held:
             activity.append(held_line(sources))
@@ -884,7 +902,7 @@ def main(args, growth):
     if args.target == 'dispatch':
         dispatched = os.environ.get('CC_DIRECTIVE_ID', '').strip()[:120] or None
         run_id = reporting.run_id_for(today, 'dispatch') + wake_suffix()
-        summary = execute(client, 'dispatch', run_id, runner_work(growth, report_mode, dispatched, run_id), since)
+        summary = execute(client, 'dispatch', run_id, runner_work(growth, report_mode, dispatched, run_id, client), since)
     else:
         kind = 'report' if args.target == 'weekly' else 'daily'
         summary = execute(client, args.target, reporting.run_id_for(today, kind),

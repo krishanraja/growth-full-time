@@ -40,7 +40,7 @@ MAX_HOPS = 5
 LIMIT = 512 * 1024
 TIMEOUT = 20
 REDIRECTS = (301, 302, 303, 307, 308)
-USER_AGENT = 'growth-fulltime link audit (+https://github.com/krishanraja/growth-fulltime)'
+USER_AGENT = 'growth-fulltime link audit (+https://github.com/krishanraja/growth-full-time)'
 TRAILING = '.,;:!?'
 INTERNAL = ('site', 'other')   # notes for Krish, where a bare fulltime.fm is not a link anyone clicks
 # A backslash, a space or a control character in a URL: browsers read some of them as a path
