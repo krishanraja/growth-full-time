@@ -1,29 +1,48 @@
 {
   "canon": {
-    "AGENTS.md": "c83985bc01919f76",
-    "NOW.md": "ba15360e0489e6a2",
-    "docs/00-product.md": "46beed6b2c22ed7a",
+    "AGENTS.md": "e64af6608e93da03",
+    "NOW.md": "6317120cb707b6c9",
+    "docs/00-product.md": "86ae76f507b3bf68",
     "docs/01-brand.md": "f35e85845d0cfe4c",
-    "docs/07-marketing.md": "e5e183e7188600fe",
-    "docs/09-growth.md": "912f7e48050635bc",
-    "docs/11-legal.md": "3d91c8e4d5991731",
-    "docs/12-roadmap.md": "b576b3485a36de55",
-    "docs/19-release-state.md": "34041a668b216d8b",
-    "docs/21-go-to-market-agent.md": "6f0328fbfd58bf1a",
-    "docs/22-vision-and-beta.md": "d12a9746f02d9fd9",
+    "docs/07-marketing.md": "9fdffd71650aa466",
+    "docs/09-growth.md": "08c7e407aac987d0",
+    "docs/11-legal.md": "2f1be33ab83c05cd",
+    "docs/12-roadmap.md": "370a3f99e1b00150",
+    "docs/19-release-state.md": "003a53659fdb8f05",
+    "docs/21-go-to-market-agent.md": "9c2f236d902a0e87",
+    "docs/22-vision-and-beta.md": "c13b2c970f887239",
     "docs/product-state.json": "620736b0821bd2f6"
   },
   "canon_added": [],
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
-    "NOW.md"
+    "AGENTS.md",
+    "NOW.md",
+    "docs/00-product.md",
+    "docs/07-marketing.md",
+    "docs/09-growth.md",
+    "docs/11-legal.md",
+    "docs/12-roadmap.md",
+    "docs/19-release-state.md",
+    "docs/21-go-to-market-agent.md",
+    "docs/22-vision-and-beta.md"
   ],
   "commits": [
     {
-      "date": "2026-12-20T23:42:06Z",
-      "sha": "68bbb30bc6",
-      "subject": "docs(steward): 2026-12-20 re-stamp head, add 2026-12-20 bullet"
+      "date": "2026-12-22T00:29:20Z",
+      "sha": "a543e97df2",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-22T00:29:07Z",
+      "sha": "dd763e52cc",
+      "subject": "Make a day without a match, or without a show, impossible to miss (#153)"
+    },
+    {
+      "date": "2026-12-21T21:55:13Z",
+      "sha": "26e24ab5e0",
+      "subject": "Docs: no show since October, December will be missed, and the one step that restores the daily show (#152)"
     }
   ],
   "decisions": [
@@ -56,7 +75,7 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "4838f4f141deb7f52ffc93b61019b9993659951f",
+  "previous_sha": "68bbb30bc693eaa57a99692585f5bb04c3cf2faa",
   "push": {
     "open": false,
     "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
@@ -124,16 +143,16 @@
     "docs/01-brand.md ## Review checklist": "ba12511d5958b8b4",
     "docs/01-brand.md ## Voice": "b918bf0fa1f8c81f",
     "docs/07-marketing.md ## Copy bank": "188f71fba7053425",
-    "docs/07-marketing.md ## Current promise boundaries": "65189ede4031b54e",
+    "docs/07-marketing.md ## Current promise boundaries": "fde08f8ed8224c03",
     "docs/07-marketing.md ## Release gate": "a031d5892eb1c5c1",
     "docs/21-go-to-market-agent.md ## Autonomy boundary": "caceb8bda193b0e3",
     "docs/21-go-to-market-agent.md ## Final gate": "2a29c238153db173",
-    "docs/22-vision-and-beta.md ## The December release bar": "4c4f0672a14407bd",
+    "docs/22-vision-and-beta.md ## The December release bar": "d66cb4f3684f7e42",
     "docs/22-vision-and-beta.md ## The pilot beta": "dca94cccd872cc16",
     "docs/product-state.json claims": "7cedc8282c3b45eb",
     "docs/product-state.json commercialState": "93b4389fcdd995a9"
   },
-  "rules_ok": true,
+  "rules_ok": false,
   "rulings": {
     "D1": {
       "in_force": false,
@@ -181,6 +200,6 @@
       "status": "pending"
     }
   },
-  "sha": "68bbb30bc693eaa57a99692585f5bb04c3cf2faa",
-  "synced_at": "2026-12-21T02:17:19+00:00"
+  "sha": "a543e97df25e1d322009fb9d4be58366ea719822",
+  "synced_at": "2026-12-22T01:34:08+00:00"
 }
