@@ -33,7 +33,7 @@ LEVELS = ('execution', 'campaign', 'platform', 'business', 'measurement')
 TEST_KEYS = ('specificity', 'share', 'analogue', 'floor', 'kill_the_favourite')
 RESULTS = ('pass', 'fail', 'unavailable')
 CONSULT_RESULTS = ('pass', 'flagged', 'unavailable')
-ENGINES = ('divergent-thinker', 'humour-engine')
+ENGINES = ('divergence-engine', 'divergent-thinker', 'humour-engine')
 IDEA_KEYS = ('id', 'claim', 'mechanic', 'idea_level', 'method', 'channel_role', 'conversion_path',
              'kill_condition', 'tests')
 ADAPTER_KEYS = ('schema', 'skill', 'venture', 'repo', 'north_star', 'humour', 'divergent', 'reads',
@@ -95,9 +95,16 @@ def adapter_errors(adapter):
 
 
 def methods_from(skill_dir):
-    """The method slugs the skill's references/methods-by-category.md names, when a checkout is at hand."""
+    """Return the category of each method in the local Insight Desk reference."""
     text = (Path(skill_dir) / 'references' / 'methods-by-category.md').read_text(encoding='utf-8')
-    return set(re.findall(r'(?m)^### `([a-z0-9-]+)`', text))
+    methods, category = {}, None
+    for line in text.splitlines():
+        if line.startswith('## '):
+            category = line[3:].strip()
+        match = re.match(r'^### `([a-z0-9-]+)`', line)
+        if match and category:
+            methods[match.group(1)] = category
+    return methods
 
 
 def skill_methods(environ=None):
@@ -275,8 +282,10 @@ def skill_errors(sheet, methods=None):
     missing = [k for k in TOP_KEYS if k not in sheet]
     if missing:
         out.append(f'missing {", ".join(missing)}')
-    if set(sheet) - set(TOP_KEYS):
-        out.append(f'unexpected fields {", ".join(sorted(set(sheet) - set(TOP_KEYS)))}')
+    # The earlier insight-sheet/1 fixtures predate the methods_used field.
+    extra = set(sheet) - set(TOP_KEYS) - {'methods_used'}
+    if extra:
+        out.append(f'unexpected fields {", ".join(sorted(extra))}')
     if sheet.get('schema') != SCHEMA:
         out.append(f'schema must be {SCHEMA}')
     if not _filled(sheet.get('venture')):
@@ -335,6 +344,19 @@ def skill_errors(sheet, methods=None):
         ideas = ideas if isinstance(ideas, list) else []
     for i, idea in enumerate(ideas):
         _idea(i, idea, methods, out)
+    if 'methods_used' in sheet:
+        used = sheet['methods_used']
+        if (not isinstance(used, list) or not 3 <= len(used) <= 5
+                or not all(isinstance(m, str) and METHOD_RE.fullmatch(m) for m in used)
+                or len(set(used)) != len(used)):
+            out.append('methods_used must name three to five distinct methods')
+        else:
+            if methods is not None and any(m not in methods for m in used):
+                out.append('methods_used includes a method missing from methods-by-category.md')
+            elif isinstance(methods, dict) and len({methods[m] for m in used}) < 3:
+                out.append('methods_used needs at least three categories')
+            if any(isinstance(idea, dict) and idea.get('method') not in used for idea in ideas):
+                out.append('methods_used must include the method of every idea')
     by_id = {idea.get('id'): idea for idea in ideas if isinstance(idea, dict)}
     if len(by_id) != len(ideas):
         out.append('idea ids must be unique')

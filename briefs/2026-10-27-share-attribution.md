@@ -1,12 +1,16 @@
 # Brief for full-time: share links that can be counted (27 October 2026)
 
-> Note (2026-11-24): `share_arrived_new_listeners` below is the North Star's retired v2 name. The one name is `attributed_new_completers`, the key Control Center registers.
-
-For a full-time session, once Krish approves this brief. Growth does not change the product; this is the handoff. Plan: [ENGINE-V2](../docs/ENGINE-V2.md), phase 1.
+**Updated 22 December 2026. Held pending approval.** Product owns the
+player, first-touch join and aggregate export. Growth owns the
+[reader and its tests](../docs/SHARE-READINESS.md). This handoff grants
+no permission to collect data, post or launch.
 
 ## Why
 
-The growth North Star is "New listeners a week who arrived through a fan's shared link or clip", with the source "Full Time share links joined to new listens" ([NORTH_STAR](../docs/NORTH_STAR.md)). That source does not exist yet. Today a fan who forwards `?drop=&pundit=` sends an untagged link, a fan who re-shares a brand clip passes on the brand post's `utm_source`, and nothing joins a first visit to a first finished show. Until this ships the number stays unmeasured (U4), and the weekly ladder (16 by 2 November, 49 by 16 November) cannot be read at all.
+The [North Star](../docs/NORTH_STAR.md) counts new listeners who finish
+their first show after a fan shares a link or clip. A brand campaign tag
+cannot prove a fan shared it. The count stays unknown until Product can
+reconcile a fan token to that first finish without exporting any identity.
 
 ## What to build
 
@@ -21,16 +25,40 @@ The growth North Star is "New listeners a week who arrived through a fan's share
    - brand-post new listener: the same join for a first touch carrying a `utm_content` creative ID and no valid `s`;
    - untokenised new listener: a new finished listener whose first touch carried neither a valid `s` nor a creative ID;
    - a new listener whose first touch carried `s` or a creative ID but whose first finished show came more than 7 days later is in none of the three.
-5. **A weekly aggregate export**, read-only and authenticated, in the MEASUREMENT.md version 1 shape: `share_arrived_new_listeners`, `brand_post_new_listeners`, `untokenised_new_listeners` and `shares_created`, over whole London weeks, each with a versioned `query_ref` and read after the week's last London day ended. The breakdown of brand-post arrivals by `utm_content` is one more `brand_post_new_listeners` row per creative carrying `creative_id`, beside the total row that carries none. Counts only: no person IDs, devices, addresses or event payloads leave the product.
+5. **A weekly aggregate export.** Supply `attributed_new_completers`,
+   `brand_post_new_listeners`, `untokenised_new_listeners` and `shares_created`
+   in the [version 1 contract](../MEASUREMENT.md). Use whole London weeks
+   from Monday to Sunday. Capture after the week closes, include a versioned
+   `query_ref` and use an authenticated, read-only delivery. A brand creative
+   breakdown may carry `creative_id` beside the brand total. All other rows
+   omit it. No raw token, device, contact, identity or event leaves Product.
 6. **Per-edition share previews.** Open Graph title and image per edition, so a shared link shows the AI Pundit and the match, and the missing glyphs on the published share image are fixed.
 7. **Close D7 before the first public post.** PostHog and Google Analytics consent, with counsel's check as `docs/11-legal.md` requires. Ruling (Krish, 2026-10-27): organic brand posts may recruit pilot testers before release, per take, once D7 is closed.
 
-## Accept when
+## Acceptance evidence
 
-- One controlled journey works end to end: share from device A, open on device B, finish the show, and the export reports one share-arrived new listener for that week.
-- A brand link with `utm_content` and no token counts as a brand-post arrival, never as a share.
-- A visitor who first arrived without a token and opened a fan's share link two days later, then finished the show, counts as untokenised, never as a share.
-- The export contains no person-level field, and its counts match a direct query for the same window.
+Use the [synthetic cases](../tests/fixtures/share-readiness.json). Keep
+all identities and raw event checks inside Product.
+
+1. Share from device A and open on B. Play an approved published show to
+   its actual media end. Verify one `listen_completed` outcome and one
+   new listener in the London week of completion. A clip ending on its
+   own cannot qualify.
+2. Replay, resume and duplicate the completion. Add a prior completer,
+   bot, link preview, incomplete play and a paused switch. The mixed batch
+   still has one new listener. Two distinct eligible recipients of a
+   single fan token can count twice.
+3. Test competing sources, a finish exactly seven days after the first
+   visit, one second later, and a finish across London midnight on Sunday.
+   Check that a valid fan token wins over a brand tag. Never infer a join
+   across devices or collect analytics after refusal.
+4. Reconcile to a direct count for the same dates. A successful query with
+   no matches must report a measured zero. Missing or incomplete coverage
+   stays unknown. A second day of signed-in play is a separate return
+   measure and cannot increase the first-listen count.
+5. Hand off only the approved aggregate, its capture time and query version.
+   Check that Growth reads the same total and window and that the same
+   file delivered twice leaves one version.
 
 ## Not asked
 

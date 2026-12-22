@@ -4,7 +4,7 @@
   "skill": {
     "name": "insight-desk",
     "home": "krishanraja/ai-harness",
-    "read": "get_skill('insight-desk') once admitted; until then a local ai-harness checkout's candidates/insight-desk/. A failed read means no sheet, and the engine runs as it always has.",
+    "read": "Use get_skill('insight-desk') or a local ai-harness checkout at skills/insight-desk/. A failed read means no sheet. The engine runs as it always has.",
     "status": "candidate"
   },
   "venture": "fulltime",

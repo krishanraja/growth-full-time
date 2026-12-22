@@ -1,8 +1,12 @@
 """Validate aggregate observations. Never ingest people or sum unique counts."""
 import datetime as dt
-import math
+import json
+from pathlib import Path
 import re
+import sys
+from urllib.parse import unquote
 
+from . import policy
 from .clock import LONDON
 from .records import instant as rfc3339
 
@@ -27,6 +31,7 @@ FIELDS = {'metric', 'value', 'source', 'query_ref', 'window_start', 'window_end'
 LISTENER_METRICS = {'attributed_new_completers', 'brand_post_new_listeners', 'untokenised_new_listeners'}
 # The one metric the product may break down by creative ID, beside its total row.
 BY_CREATIVE = 'brand_post_new_listeners'
+STALE_AFTER = dt.timedelta(hours=48)
 DATE = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}')
 # Google Analytics in any spelling, compared after lower-casing and removing all
 # but letters and digits; GA and gtag as whole words. The last mark is Full Time's
@@ -56,13 +61,27 @@ def from_ga4(observation):
 
 
 def validate(observation):
+    if not isinstance(observation, dict):
+        raise ValueError('every observation must be an object')
     if set(observation) - FIELDS:
         raise ValueError('unsupported observation fields; only aggregate measures are accepted')
     required = {'metric', 'value', 'source', 'query_ref', 'window_start', 'window_end', 'observed_at', 'status'}
-    if not required <= set(observation) or observation['metric'] not in METRICS:
+    if (not required <= set(observation) or not isinstance(observation['metric'], str)
+            or observation['metric'] not in METRICS):
         raise ValueError('observation is missing provenance or has an unknown metric')
     if any(not isinstance(observation[k], str) or not observation[k].strip() for k in ('source', 'query_ref')):
         raise ValueError('source and query_ref must be non-empty text')
+    if 'note' in observation and not isinstance(observation['note'], str):
+        raise ValueError('an observation note must be text')
+    # A permitted field must not become a way to import contacts or the link itself.
+    for field in ('source', 'query_ref', 'note'):
+        text = unquote(observation.get(field, ''))
+        if policy.sensitive_errors(text) or re.search(
+                r'\b(?:s|share_token|user_id|listener_id|device_id|session_id)\s*=\s*\S', text, re.I):
+            raise ValueError('aggregate references must omit contacts, credentials, identities and share tokens')
+    for key in ('cohort_start', 'cohort_end', 'follow_up_through'):
+        if key in observation:
+            date(observation[key])
     if observation['metric'] in LISTENER_METRICS and from_ga4(observation):
         raise ValueError('GA4 landings are web sessions, never listeners; a listener count must come '
                          'from the product export')
@@ -82,7 +101,7 @@ def validate(observation):
         raise ValueError('status must be measured, missing or stale')
     if status == 'missing' and value is not None:
         raise ValueError('missing observations must have a null value')
-    if status != 'missing' and (type(value) not in (int, float) or not math.isfinite(value) or value < 0):
+    if status != 'missing' and (type(value) not in (int, float) or not 0 <= value <= sys.float_info.max):
         raise ValueError('measured and stale observations need a finite non-negative value')
     if value is not None and observation['metric'] in COUNTS and int(value) != value:
         raise ValueError('counts must be whole numbers')
@@ -98,19 +117,45 @@ def validate(observation):
     return observation
 
 
+def observation_key(row):
+    """One total (or one brand breakdown) per metric and exact source window."""
+    return row['metric'], row['window_start'], row['window_end'], row.get('creative_id')
+
+
 def validate_export(export):
-    if set(export) != {'schema_version', 'product', 'observations'} or export['schema_version'] != 1 or export['product'] != 'fulltime':
+    if (not isinstance(export, dict) or set(export) != {'schema_version', 'product', 'observations'}
+            or type(export['schema_version']) is not int or export['schema_version'] != 1 or export['product'] != 'fulltime'):
         raise ValueError('aggregate export must identify schema version 1 and product fulltime')
     if not isinstance(export['observations'], list):
         raise ValueError('observations must be a list')
     rows = [validate(x) for x in export['observations']]
     seen = set()
     for row in rows:
-        key = (row['metric'], row['window_start'], row['window_end'], row.get('creative_id'))
+        key = observation_key(row)
         if key in seen:
             raise ValueError('duplicate metric/window; reconcile upstream instead of adding unique counts')
         seen.add(key)
     return rows
+
+
+def read_export(path):
+    """Use the same strict JSON reader for validation and private import."""
+    def unique_fields(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError('duplicate JSON field in aggregate export')
+            result[key] = value
+        return result
+
+    return validate_export(json.loads(Path(path).read_text(encoding='utf-8'), object_pairs_hook=unique_fields))
+
+
+def status_at(row, as_of):
+    """Keep the original receipt, including its value, when it ages out of a decision."""
+    if row['status'] == 'measured' and as_of - instant(row['observed_at']) > STALE_AFTER:
+        return 'stale'
+    return row['status']
 
 
 def scorecard(rows, window_start, window_end, as_of=None):
@@ -131,10 +176,7 @@ def scorecard(rows, window_start, window_end, as_of=None):
         if not row:
             result[metric] = {'value': None, 'status': 'missing', 'note': 'no matching whole-window aggregate'}
         else:
-            status = row['status']
-            if status == 'measured' and as_of - instant(row['observed_at']) > dt.timedelta(hours=48):
-                status = 'stale'
-            result[metric] = {**row, 'status': status}
+            result[metric] = {**row, 'status': status_at(row, as_of)}
     for name, (num, den) in RATIOS.items():
         n, d = result[num], result[den]
         usable = n['status'] == d['status'] == 'measured' and d['value'] > 0

@@ -1,10 +1,9 @@
 # Open items
 
-Status: checked 21 December 2026. The one register of what is open and who holds it.
-**First in line: a new show, then a way to count a share.** Everything below waits
-on those two or is worth less without them. None of Krish's rows is filed on their
-Control Center list, because a held engine files no asks. No row recorded here on
-27 October has a recorded close since; the last sync shows Krish's steps still open.
+The [22 December checkpoint](SHARE-READINESS.md) records the first two
+dependencies. Product must restore a current show and reconcile the weekly
+fan-share total. Both holds remain in force. These rows record dependencies
+only. A held engine files no asks.
 
 Krish's own steps are also in `engine/config/owner-actions.json`, which
 `python3 growth.py actions` reads (`--all` for every one); close a `manual` one there
@@ -20,7 +19,7 @@ with the date when he confirms it, and close the row here in the same commit.
 | D1 and ORGANIC into force | The per-take gate stays shut until full-time's decision log carries the heading | Approve `briefs/2026-10-27-decision-log-rulings.md`, start a full-time session |
 | Share attribution and rail supply briefs | Without them the North Star stays U4 and there is little fresh to post | Approve both, start full-time sessions |
 | Handles and Buffer channels | Nothing can be posted or read back without them | Create YouTube, TikTok and Instagram first; connect to Buffer |
-| `ga4_landings` and two objective keys | Landings by creative ID, and the North Star keys in Control Center | Start a Control Center session with `briefs/2026-10-27-control-center-measurement.md` |
+| `ga4_landings` and any future brand objective | The fan key is already `attributed_new_completers`. Brand counts and landing traffic stay separate. | [Control Center handoff](../briefs/2026-10-27-control-center-measurement.md) |
 | Canva brand kit and six templates | Card production from the approved kit | Run `briefs/2026-10-27-cowork-canva-brand-kit.md` in Cowork |
 | Baseline from his machine | The 20x cost target needs a real baseline | Let a session run `scripts/baseline.py` over his Codex and Claude logs |
 | D2 and D3 | Coverage of every weekend match; sign-up and the morning recap | Not needed yet. The engine asks once it is released, one ruling at a time |

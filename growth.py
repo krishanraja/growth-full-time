@@ -86,6 +86,7 @@ import urllib.request
 import math
 from pathlib import Path
 from engine import launch_copy, policy
+from engine.reporting import london_today
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = 'krishanraja/full-time'
@@ -404,11 +405,18 @@ def whole_match_gate(rail):
     return {'open': False, 'why': f'no match has {RAIL_MIN} of 6 AI Pundits (newest: {top["fill"]} of 6)'}
 
 
-def push_gate(rail, state=None):
+def push_gate(rail, state=None, *, today=None):
     """'open' is the whole-match gate: four of six. With a state whose ORGANIC is in force,
     'per_take' says whether a single take may go: true when a rail match has a published show,
     since the per-take gate (policy.take_gate) asks only for that exact show."""
+    # Operational reads supply the London day. Undated archive checks keep the
+    # structural gate so past evidence can still be inspected and reproduced.
+    gap = policy.coverage_gap(rail, today) if today is not None else ''
+    if today is not None:
+        rail = policy.current_rail(rail, today)
     gate = whole_match_gate(rail)
+    if gap:
+        gate['why'] = gap
     if state is not None and policy.organic_in_force(state):
         gate['per_take'] = any(m.get('pundits') for m in rail or [])
         if gate['per_take'] and not gate['open']:
@@ -547,7 +555,7 @@ def sync(publish=False, quiet=False):
         'previous_sha': prev.get('sha'), 'canon_from_index': found, 'canon': canon, 'rules': prints,
         'rules_ok': rules_ok, 'changed_since_last_sync': changed, 'canon_added': added, 'canon_removed': removed,
         'commits': commits, 'open_pulls': pulls, 'decisions': heads,
-        'rulings': ruled, 'rail': rail, 'push': push_gate(rail, {'rulings': ruled}),
+        'rulings': ruled, 'rail': rail, 'push': push_gate(rail, {'rulings': ruled}, today=london_today()),
         'feed': feed, 'notes': notes,
     }
     release = release_evidence(rulings, heads, sha)   # every heading, so newer decisions never close RELEASE
@@ -597,7 +605,7 @@ def now_md(s):
     if 'per_take' in push:
         lines += ['## Per-take gate (ORGANIC): ' + ('OPEN' if push['per_take'] else 'HOLD'), '',
                   (f'A single take may go when the exact AI Pundit shows it names are published on this rail, read under 26 hours ago. Whole-match promotion still waits for {RAIL_MIN} of 6.'
-                   if push['per_take'] else 'No match on the rail has a published show, so no take passes the per-take gate.'), '']
+                   if push['per_take'] else 'No current show is verified, so no take passes the per-take gate.'), '']
     lines += ['## The rail at fulltime.fm', '']
     lines += rail_rows(s['rail']) if s['rail'] else ['The rail was not read.' if s['rail'] is None else 'No match has a published show.']
     if s['changed_since_last_sync'] or s['canon_added'] or s['canon_removed']:
@@ -1376,7 +1384,7 @@ def main():
     if a.cmd == 'rail':
         rail = read_rail()
         print('\n'.join(rail_rows(rail)) if rail else 'No match has a published show.')
-        gate = push_gate(rail, load_state() or {})
+        gate = push_gate(rail, load_state() or {}, today=london_today())
         print(f'\npush gate: {"OPEN" if gate["open"] else "HOLD"} ({gate["why"]})')
         return
     if a.cmd == 'link':

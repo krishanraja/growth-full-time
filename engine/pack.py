@@ -73,7 +73,7 @@ WORD_RULES = ('betting language', 'a broadcaster', 'a living pundit', 'marketing
               'promises', 'claims prediction', 'names a launch', 'claims proof', 'audience figure',
               'manufactures urgency', 'US English', 'internal term', 'AI character')
 
-_CHECKED = {}   # payload digest -> (spec mode, spec run_id) for each pack check() passed in this process
+_CHECKED = {}   # digest -> ((spec mode, spec run_id), London day for a live check)
 
 
 def _growth():
@@ -159,6 +159,11 @@ def proposal_id(pack):
     day, run = pack['matchday'], pack['run_id']
     tail = run[len(f'fulltime:{day}:'):]
     return f'fulltime-g2-{day}' if tail == 'g2' else f'fulltime-g2-{day}-{tail}'
+
+
+def _approval_payload(pack, mode):
+    """Bind live intent to the decision. Older, unmarked payloads remain proof only."""
+    return {**pack, 'mode': 'live'} if mode == 'live' else pack
 
 
 def size_errors(pack):
@@ -578,6 +583,15 @@ def check(pack, state, allowlist, today_live, campaign=None, earlier=None):
     items = pack.get('items')
     if not isinstance(items, list) or not items or not all(isinstance(x, dict) for x in items):
         return out + ['items must be a non-empty list of pack items']
+    checked_day = None
+    if campaign and campaign['mode'] == 'live':
+        from .reporting import london_today
+        checked_day = london_today()
+        current = policy.current_rail((state or {}).get('rail'), checked_day)
+        if today_live is not True or not current:
+            out.append('a live pack needs a live read with a published show for yesterday in London')
+        # The exact drop and each named AI Pundit must pass on that same edition.
+        state = {**(state or {}), 'rail': current}
     prior, unread = _earlier_items(earlier, own)
     out += unread
     used_ids = {x.get('creative_id'): pid for pid, _, x in prior if isinstance(x.get('creative_id'), str)}
@@ -616,12 +630,12 @@ def check(pack, state, allowlist, today_live, campaign=None, earlier=None):
                 assets.add((digest, channel))
     if campaign is not None and matchday:
         out += _cap_errors(items, [(day, x) for _, day, x in prior], matchday, campaign)
-    out += size_errors(pack) + policy.sensitive_errors(pack)
-    _remember(pack, out, campaign)
+    out += size_errors(_approval_payload(pack, campaign.get('mode') if campaign else None)) + policy.sensitive_errors(pack)
+    _remember(pack, out, campaign, checked_day)
     return out
 
 
-def _remember(pack, errors, campaign):
+def _remember(pack, errors, campaign, checked_day):
     """Record what the latest check of exactly this pack found, so proposal() states it truthfully."""
     from .reporting import canonical_sha256
     try:
@@ -632,15 +646,17 @@ def _remember(pack, errors, campaign):
     if not errors:
         if len(_CHECKED) >= 256:
             _CHECKED.pop(next(iter(_CHECKED)))
-        _CHECKED[digest] = (campaign['mode'], campaign['run_id']) if campaign else (None, None)
+        spec = (campaign['mode'], campaign['run_id']) if campaign else (None, None)
+        _CHECKED[digest] = spec, checked_day
 
 
 def checked(pack):
     """(spec mode, spec run_id) when check() passed on exactly this pack in this process,
     ((None, None) when it ran without a week spec), else None."""
-    from .reporting import canonical_sha256
+    from .reporting import canonical_sha256, london_today
     try:
-        return _CHECKED.get(canonical_sha256(pack))
+        spec, day = _CHECKED.get(canonical_sha256(pack), (None, None))
+        return spec if day is None or day == london_today() else None
     except (ValueError, TypeError):
         return None
 
@@ -692,7 +708,10 @@ def proposal(pack, expires_at, mode='proof'):
         raise ValueError('a checked matchday pack is needed: make it with pack.build first')
     if not isinstance(expires_at, str) or not _datetime(expires_at):
         raise ValueError('expires_at must be an ISO date and time with its UTC offset: every G2 ask expires')
-    errors = size_errors(pack)
+    if 'mode' in pack:
+        raise ValueError('the mode comes from the checked week spec, never from a draft pack')
+    payload = _approval_payload(pack, mode)
+    errors = size_errors(payload)
     if errors:
         raise ValueError('; '.join(errors))
     if len(proposal_id(pack)) > MAX_ID:
@@ -708,7 +727,7 @@ def proposal(pack, expires_at, mode='proof'):
     if mode == 'live' and ads and expires > _end_of(pack['matchday']):
         raise ValueError(f'a live pack with a match ad expires by the end of matchday {pack["matchday"]} '
                          '(Europe/London): Today is checked live at post time (ruling 11)')
-    exact = reporting.canonical(pack)
+    exact = reporting.canonical(payload)
     channels = list(dict.fromkeys(str(x.get('channel')) for x in items))
     count, plural = len(items), 's' if len(items) != 1 else ''
     answers = ('Change it first is read per item: unchanged is post it, edited is an edit, removed is a reject, '
@@ -742,7 +761,7 @@ def proposal(pack, expires_at, mode='proof'):
     evidence = [{'label': ('Review: ' + ', '.join(dict.fromkeys(uses[url])))[:500], 'url': url}
                 for url in review_urls(pack)]
     return reporting._proposal(
-        proposal_id(pack), title, why, 'prepared', 'post', pack, 'creative_published',
+        proposal_id(pack), title, why, 'prepared', 'post', payload, 'creative_published',
         pack['run_id'], objective_key=spec.PROPOSAL_OBJECTIVE,
         channel=channels[0] if len(channels) == 1 else 'multi', exact_payload=exact,
         evidence=evidence, expires_at=expires_at)

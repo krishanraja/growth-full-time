@@ -1,10 +1,12 @@
 import contextlib
+import datetime as dt
 import io
 import json
 import shutil
 import tempfile
 import types
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import growth
@@ -126,7 +128,8 @@ class CliV2(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertFalse(any(row['ready'] for row in body.values()))
 
-    def test_pack_check_reads_the_live_rail_and_offline_fails_closed(self):
+    @patch('engine.reporting.london_today', return_value=dt.date(2026, 11, 1))
+    def test_pack_check_reads_the_live_rail_and_offline_fails_closed(self, today):
         self.write('local/buffer-channels.json', brand_allowlist())
         pack = self.write('pack.json', {'run_id': 'fulltime:2026-11-01:g2', 'matchday': '2026-11-01',
                                         'items': [take()]})
@@ -137,6 +140,9 @@ class CliV2(unittest.TestCase):
         self.assertEqual((code, body['today_live'], self.rail_reads), (0, False, 1))
         code, body, _ = self.run_cli('pack', 'propose', pack, '--expires-at', '2026-11-01T20:00:00+00:00')
         self.assertEqual((code, body['sent'], body['proposal']['wall']), (0, False, 'post'))
+        today.return_value = dt.date(2026, 11, 2)
+        code, body, _ = self.run_cli('pack', 'check', pack)
+        self.assertEqual((code, body['today_live']), (0, False))
 
     def week_44(self, lock):
         """The synthetic week moved to 26 October to 1 November, with take_clip pinned."""

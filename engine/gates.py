@@ -2,8 +2,8 @@
 
 G1 (the weekly spec) and G2 (one matchday pack) are prepared by `growth.py spec
 propose --queue` and `growth.py pack propose --queue` into local/engine/gates/. Each
-daily loop report carries every undecided gate until Krish answers it on its current
-digest. His answer on a G2 becomes one verdict per item in local/engine/verdicts.jsonl
+gate stays local until a report explicitly includes it. The current loop does
+not attach queued gates. A G2 answer on its current digest becomes one verdict per item in local/engine/verdicts.jsonl
 (engine/formats.py, g2_verdicts), and readiness is counted from that ledger alone. A
 signed G1 is kept as local/specs/<run>.signed.json. Krish posts by hand; the permalinks
 read back from Buffer (engine/buffer_read.py, receipts) are kept in
@@ -95,6 +95,15 @@ def prepare(local, kind, proposal, context=None, checked=False):
     errors = _context_errors(kind, proposal, context)
     if errors:
         raise ValueError('; '.join(errors))
+    if kind == 'g2':
+        from . import pack
+        payload = json.loads(proposal['exact_payload'])
+        if reporting.canonical_sha256(payload) != proposal['payload_sha256']:
+            raise ValueError('G2 payload changed after the proposal was prepared')
+        if payload.pop('mode', None) == 'live':
+            record = pack.checked(payload)
+            if checked is not True or not record or record[0] != 'live':
+                raise ValueError('a live G2 must pass its own current live pack check')
     path = _path(local, proposal['proposal_id'])
     for other in _folder(local).glob('*.json') if _folder(local).is_dir() else ():
         if other.name.lower() == path.name.lower() and other.name != path.name:
@@ -169,6 +178,9 @@ def _settle_one(local, path, gate, decision):
                          'unit_minutes_recorded': cost['unit_minutes'] is not None,
                          'decided_at': at, 'proposal_id': pid, 'payload_sha256': gate['proposal']['payload_sha256']})
         gate['added_by_krish'] = formats.added_items(payload, decision)
+        if (decision['decision'] == 'approved' and not decision.get('amended')
+                and json.loads(payload).get('mode') == 'live'):
+            gate['approved_payload_sha256'] = gate['proposal']['payload_sha256']
         _record(local, rows)                      # the verdicts first: a crash after this never loses them
     elif decision['decision'] == 'approved':
         signed = json.loads(decision['exact_payload'])
@@ -187,10 +199,19 @@ def settle(local, decided):
     An approval on an older digest, or an unverified amendment, settles nothing."""
     written = []
     for path, gate in _gates(local):
+        pid = gate['proposal']['proposal_id']
+        answer = (decided or {}).get('answered', {}).get(pid) or {}
+        if (answer.get('verified') is not True
+                or answer.get('payload_sha256') != gate['proposal'].get('payload_sha256')):
+            continue  # A local revision may have replaced the one in the report.
         if gate.get('settled_at'):
+            if gate.get('approved_payload_sha256') and (answer.get('decision') != 'approved' or answer.get('amended')):
+                # Keep the verdict and receipts as history, withdraw the posting reminder.
+                gate.pop('approved_payload_sha256')
+                atomic_json(path, gate)
             continue
-        decision = _decision(gate['proposal']['proposal_id'], decided or {})
-        if decision is None:
+        decision = _decision(pid, decided or {})
+        if decision is None or answer.get('decision') != decision['decision']:
             continue
         try:
             written += _settle_one(local, path, gate, decision)

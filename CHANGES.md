@@ -5,6 +5,13 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2026-12-22 Growth checks the show date and the exact fan-share total before reporting.
+  No ruling changed. Both activation holds remain. A new sync cannot make archive coverage
+  current, and proof verdicts cannot authorise live posts. Stale counts stay in history
+  with null decision values. The aggregate reader ignores identical replays and refuses conflicting
+  captures. The Insight Desk reader accepts the current methods list and the former engine
+  name. See the [dated checkpoint](docs/SHARE-READINESS.md) and [Product handoff](briefs/2026-10-27-share-attribution.md).
+
 - 2026-12-22: a pull request labelled `keep` waits for Krish.
   No ruling changed. AGENTS.md already said so, but `.github/workflows/auto-merge.yml` never read labels, so a
   green one merged itself. The label now holds it in any letter case, and is read again just before the merge.

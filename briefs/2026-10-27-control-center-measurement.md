@@ -1,6 +1,8 @@
 # Brief for Control Center: Google Analytics, new objectives and handcrafted mode (27 October 2026)
 
-> Note (2026-11-24): `share_arrived_new_listeners` below is the North Star's retired v2 name. The one name is `attributed_new_completers`, the key Control Center registers.
+**Updated 22 December 2026.** Keep `attributed_new_completers` as the
+registered listener objective. See the [report contract](../MEASUREMENT.md#decision-report)
+for the current boundary between objectives and activity.
 
 For a Control Center session, once Krish approves. Growth does not implement anything in Control Center (AGENTS.md); this is the handoff. Plan: [ENGINE-V2](../docs/ENGINE-V2.md).
 
@@ -31,9 +33,13 @@ Google Analytics 4 runs on fulltime.fm (measurement ID `G-W2QL8RKFJ1`, page view
 
 These are web landings, never listeners; the engine keeps them apart from every listener number.
 
-## 2. Register two objectives for growth-fulltime
+## 2. Preserve the registered listener key
 
-`share_arrived_new_listeners` (the North Star) and `brand_post_new_listeners` (alpha testers from brand posts). The engine keeps reporting `attributed_new_completers` until these are registered, so nothing breaks.
+Keep `attributed_new_completers` and `marketing_cash_gbp` in the report.
+The brand total, `brand_post_new_listeners`, is separate activity. Any
+future registration for it needs its own decision. Fan shares, brand
+landings and untokenised completions must remain separate. A missing or
+stale listener total carries a null value and its reason.
 
 ## 3. Handcrafted mode for Full Time
 
@@ -41,4 +47,9 @@ Ruling (Krish, 2026-10-27): he publishes in Buffer himself. In protocol terms th
 
 ## 4. What the engine now sends
 
-Reports at protocol 1.1.0, with the weekly campaign spec as a `stage: "plan"` proposal behind `strategy` (gate G1) and each matchday pack as one `post` proposal (gate G2). Ruling asks that Krish has decided (D1, and the new ORGANIC entry) are no longer re-sent.
+The [current loop](../docs/CONTROL-CENTER-BRIEF.md) carries no proposals
+and exactly one `NOT_READY` hold while either activation hold applies.
+The weekly plan (G1) and matchday pack (G2) stay in a local queue. A
+separate integration would need to bind each approval to its exact
+payload and prove delivery by readback. A proof verdict grants no
+permission to post. Krish publishes by hand.

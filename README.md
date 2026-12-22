@@ -1,21 +1,31 @@
 # growth-full-time
 
-**The outcome: most new Full Time listeners arrive because a fan shared an AI
-Pundit's take.** The number is new listeners a week through a fan's shared link
-or clip; its target and deadline are in [docs/NORTH_STAR.md](docs/NORTH_STAR.md).
-The reading, the gap and the one next step are in [NOW.md](NOW.md).
+**Count new listeners who finish a show after a fan shares a link or clip.**
+The [North Star](docs/NORTH_STAR.md) sets the weekly target.
+[NOW.md](NOW.md) records the reading and the next step.
 
-**Status: held by Krish since 29 October 2026.** The engine sends, posts and
-spends nothing. Two things turn it from held to useful, and both start in
-[full-time](https://github.com/krishanraja/full-time): a new show to share, and
-a way to count the share. Work on those first. Only Krish releases the hold.
+**Held since 29 October 2026.** Repository activation and Control Center
+both remain held. The latest verified coverage is 19 October. Product still
+owes a current show and a reconciled weekly `attributed_new_completers` total.
+Only Krish can release the holds. A repository merge cannot release them.
 
-(The repository was renamed; its engine_id in Control Center is still
-`growth-fulltime`.)
+[Read the 22 December checkpoint](docs/SHARE-READINESS.md) ·
+[Measurement contract](MEASUREMENT.md) ·
+[Product handoff](briefs/2026-10-27-share-attribution.md)
 
-Full Time's growth engine: enforce the owner's channel limits, read live
-product truth, keep creative and experiment history, reuse approved media and
-report honestly to Control Center through its growth engine protocol.
+## Check readiness locally
+
+```bash
+python3 -m unittest tests.test_share_readiness -v
+```
+
+The checks use synthetic totals and temporary history. They need no token
+or live service. A verified empty result means zero. No export means unknown.
+An archive show cannot clear distribution even when the page has traffic.
+See [Verify](#verify) for the full suite.
+
+Growth keeps private evidence under ignored `local/`. Its Control Center
+engine ID remains `growth-fulltime` after the repository rename.
 
 No personal social accounts, cold outbound email or paid media generation.
 Paid ads are not banned (Krish, 2026-11-15): a paid test waits on ruling D5 and
@@ -33,18 +43,20 @@ Center changes are handoff briefs. Nothing here sends or publishes marketing.
 - **Everything open, with its holder:** [docs/OPEN.md](docs/OPEN.md).
 - **One matchday, step by step:** [docs/RUNBOOK-MATCHDAY.md](docs/RUNBOOK-MATCHDAY.md).
 
-The daily shape of v2, once released: each morning the engine reads the product and the week's
-fixtures, prepares one matchday pack (G2) when a show is published, and reports
-to Control Center with Krish's actions as plain lines. Each Monday it proposes the
-week's plan (G1). Krish answers in Control Center and posts by hand in Buffer;
-the engine reads the permalinks back and counts what worked. A format goes live
-only when its readiness, computed from Krish's own verdicts, says so. The report
-itself is main's design (Ruling, Krish, 2026-11-15: Full Time v2 lands on main
-keeping main's Control Center report): while the engine is held it carries no
-proposals and one NOT_READY hold, and G1 and G2 are queued locally until they are
-folded into it (EXECUTION-PLAN.md, "Follow-ups from the v2 merge").
+### When the engine is released
 
-## Run
+The intended cadence is a Monday plan (G1) and a matchday pack (G2).
+Both are local queues today. The report does not attach either queue.
+A held report has no proposals and a single `NOT_READY` hold. A local
+approval fixture can never supply a live decision. Krish posts by hand
+in Buffer. Growth reads publication receipts.
+
+## Operational reference
+
+The following commands describe future authorised work. While held, use
+the local checks above. Even `run --offline` writes a private checkpoint.
+A live sync, operational run, import, export or report is unnecessary for
+fixture verification.
 
 Python 3.9+, git and network access are required. Rendering additionally uses
 local FFmpeg and FFprobe. Python modules use the standard library only.
@@ -57,23 +69,15 @@ python3 growth.py run weekly
 python3 growth.py export
 ```
 
-`run` syncs product truth first, prepares at most three actions and saves a
-scorecard and a versioned handoff export. It makes no model, audio or outbound
-marketing calls. The full scorecard distinguishes missing, stale and measured
-zero. A HOLD run is successful operation, not permission to promote.
+A run prepares at most three actions and saves a scorecard. It spends no
+marketing cash and makes no model or audio calls. Its result cannot grant
+permission to distribute.
 
-Offline verification uses a current saved sync:
-
-```bash
-python3 growth.py run morning --offline
-python3 growth.py metrics examples/observations.json
-python3 growth.py run morning --observations local/approved-aggregates.json
-```
-
-The last command imports only a product-scoped aggregate export conforming to
-MEASUREMENT.md. No person-level data is accepted. Without a collector export,
-completed listeners and retention remain unknown. GA4 and coarse PostHog
-counters are not replacements for those outcomes.
+`python3 growth.py metrics FILE` validates a version 1 Product export
+without importing it. Only after release and an approved handoff, a weekly
+run can import it with `python3 growth.py run weekly --observations FILE`.
+Use the [contract](MEASUREMENT.md) for capture time, provenance, exact
+dates, replay and privacy checks. Never import examples or fixtures.
 
 ## Drafts, history and experiments
 
@@ -225,8 +229,8 @@ the GitHub run id and attempt (`:gh<run>.<attempt>`), because an instruction
 can wake the repository twice in one day.
 
 When the directive says `features.engine_state`, the report goes out at
-`schema_version: "1.20.0"` with `priorities` (the North Star number this week
-against its target, then the open gates or constraints), `obsessions`
+`schema_version: "1.20.0"` with `priorities` (the latest complete seven days
+beside the current target, then the open gates or constraints), `obsessions`
 (Krish's own quoted aims from docs/NORTH_STAR.md and AGENTS.md), `next_steps`
 (the first open step of docs/GET-GOING.md, then NOW.md's "What is next") and
 `instruction_acks` (engine/engine_state.py). Before that, nothing new is sent.
@@ -250,16 +254,16 @@ The report maps the engine's own outputs:
 | Ready actions, at most three | `proposals[]`, wall `none`; a creative that passed every gate is wall `post` with `exact_payload` and `channel` |
 | Held drafts and closed gates | `holds[]`, one per code (NOT_READY, LIBRARY, RAIL, RELEASE, CHANNEL, CONSENT, DATA, D1 to D7). While `activation.json` or Control Center holds the engine, NOT_READY is the only hold and there are no proposals. LIBRARY is the weekly Growth Build reconcile |
 | The release decision and pending rulings (D1 and ORGANIC are approved; RELEASE is the product's own) | wall `strategy` proposals, D5 (the paid test) among them since 15 November. D4 and D6 unlock only channels the owner excluded, so they are holds, not asks |
-| Krish's actions today, the North Star readings and Google Analytics landings | `activity[]` lines, never objectives (Krish's actions only while the engine is not held) |
+| Krish's actions when released, fan and brand readings, Google Analytics landings | Separate `activity[]` lines. Only the fan total also appears as a listener objective. |
 | The weekly kill list | wall `strategy` proposals |
 | Human-confirmed publication receipts | `events[]` `creative_published` with the permalink |
 | `attributed_new_completers`, `marketing_cash_gbp` | `objectives[]` over the seven complete London days ending yesterday |
 
-Objectives: `attributed_new_completers` is measured only from an approved
-aggregate export; until the collector exists it is `missing` with that reason.
-`marketing_cash_gbp` comes from an approved usage aggregate or, failing that,
-the engine ledger's recorded runs (a measured 0, since the engine has no spend
-path). On the clean runner both are `missing`: private history is not there.
+Only an approved, current aggregate for the exact requested dates can
+supply `attributed_new_completers`. A missing or stale reading has a null
+decision value. Cash comes from an approved usage aggregate or recorded
+ledger usage. Both objectives are missing on a clean runner without access
+to private history.
 
 The bearer is read at run time from `CONTROL_CENTER_ENGINE_TOKEN`, or from
 `local/control-center/token` in the persistent workspace (create it with mode
@@ -326,5 +330,14 @@ concurrent writers, damaged-history recovery, lossless reporting receipts, and
 the Control Center client against an in-process stand-in on 127.0.0.1: the
 worked-example digest, schema-valid reports, attempts, replay, readback, 409
 and 401 handling, and that the bearer never appears in any output.
-See the newest HANDOVER file for completion evidence and remaining external
-product/reporting dependencies.
+Three optional checks use the pinned reader in
+`requirements-humour-engine.txt` and an Insight Desk checkout. On Python
+3.12 with the reader installed, point `INSIGHT_DESK_SKILL` to the
+`skills/insight-desk` folder in `ai-harness` before running the suite.
+This exercises the current sample sheet and methods reference locally.
+Current sheets list three to five methods from at least three categories.
+The reader recognises both names for the divergence engine and keeps
+earlier sheet receipts readable.
+
+For completion evidence and remaining Product dependencies, see the
+[share readiness checkpoint](docs/SHARE-READINESS.md).

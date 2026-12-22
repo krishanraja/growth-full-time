@@ -651,6 +651,11 @@ class SizeTests(unittest.TestCase):
 
 
 class ProposalTests(unittest.TestCase):
+    def setUp(self):
+        clock = mock.patch.object(reporting, 'london_today', return_value=dt.date.fromisoformat(DAY))
+        clock.start()
+        self.addCleanup(clock.stop)
+
     def built(self, *items, live=True, campaign=None):
         return build(list(items), RUN, DAY, state(), allowlist(), live, campaign)
 

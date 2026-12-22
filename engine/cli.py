@@ -112,11 +112,12 @@ def _learning_errors(growth, campaign):
 def _rail(growth, offline):
     """Product Truth at pack time: the live rail unless offline, when the synced copy is
     used and Today counts as not live, so a match ad fails closed."""
+    from . import policy, reporting
     state = growth.load_state() or {}
     if offline:
         return state, False, 'synced'
     rail = growth.read_rail()
-    return {**state, 'rail': rail}, any(m.get('pundits') for m in rail), 'live'
+    return {**state, 'rail': rail}, bool(policy.current_rail(rail, reporting.london_today())), 'live'
 
 
 def _run_v2(args, growth):
@@ -207,8 +208,11 @@ def _run_v2(args, growth):
             raise ValueError('propose needs --expires-at, an ISO date and time with its UTC offset')
         mode = campaign['mode'] if campaign else 'proof'
         if mode == 'live':
+            from . import policy
             if not signed:
                 raise ValueError('a live matchday ask needs the signed spec (local/specs/<week>.signed.json)')
+            if state.get('rules_ok') is not True or policy.sync_age(state):
+                raise ValueError('a live matchday ask needs a fresh, verified Product sync')
             spec.compile(campaign, gates.verdicts(growth.LOCAL), state, state.get('brand_identities') or {})
         proposal = pack.proposal(data, args.expires_at, mode=mode)
         if not args.queue:
@@ -481,8 +485,8 @@ def main(argv, growth):
                 journal.result(args.id, _json(args.file))
             result = journal.read()['experiments']
         elif args.command == 'metrics':
-            from .measurements import validate_export
-            rows = validate_export(_json(args.file))
+            from .measurements import read_export
+            rows = read_export(args.file)
             result = {'valid': True, 'observations': len(rows), 'imported': False}
         elif args.command == 'assets':
             from .assets import fetch, render

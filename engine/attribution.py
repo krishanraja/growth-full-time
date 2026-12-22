@@ -23,7 +23,7 @@ import math
 import re
 
 from . import policy, reporting
-from .measurements import instant, validate
+from .measurements import instant, status_at, validate
 
 GA4_PROPERTY = 'G-W2QL8RKFJ1'
 GA4_EXPORT = ('product', 'source', 'property', 'query_ref', 'window_start', 'window_end', 'observed_at', 'rows')
@@ -33,7 +33,6 @@ GA4_METRICS = ('ga4_landing_new_users', 'ga4_landing_sessions')
 UNTAGGED = '(not set)'
 LISTENER_OBJECTIVES = ('attributed_new_completers', 'brand_post_new_listeners')
 UNTOKENISED = 'untokenised_new_listeners'
-STALE_AFTER = dt.timedelta(hours=48)
 DATE = re.compile(r'^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
 # Field names that identify a person, a browser or a device. Compared after
 # lower-casing and removing everything but letters and digits.
@@ -110,7 +109,7 @@ def _untokenised(found, as_of):
     if not found:
         return ''
     row = _newest(found)
-    if row['status'] == 'measured' and as_of - instant(row['observed_at']) <= STALE_AFTER:
+    if status_at(row, as_of) == 'measured':
         return f' Untokenised new listeners, reported apart and never counted here: {row["value"]}.'
     return f' Untokenised new listeners, reported apart: {"missing" if row["status"] == "missing" else "stale"}.'
 
@@ -160,7 +159,7 @@ def objectives(rows, today, as_of=None):
             out.append(reporting._objective(
                 key, 'people', None, 'missing',
                 'The product export for this week reports this count as missing; nothing was measured.', window))
-        elif row['status'] == 'stale' or as_of - instant(row['observed_at']) > STALE_AFTER:
+        elif status_at(row, as_of) == 'stale':
             out.append(reporting._objective(
                 key, 'people', None, 'stale',
                 f'Stale: the newest product export for this week was taken at {row["observed_at"]}, more than '

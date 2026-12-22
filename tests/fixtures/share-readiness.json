@@ -1,0 +1,170 @@
+{
+  "purpose": "Synthetic acceptance cases only. Never import, dispatch, publish or use as a reading.",
+  "as_of": "2026-12-22",
+  "growth_revision": "35dd0ee0aee2d89b5187cce55cd79faadcdda87c",
+  "product_revision": "1cdd41608588f3b61c1125e53cea37d927bf83a8",
+  "authority": "Local acceptance only. No case changes either activation hold.",
+  "clock": {
+    "zone": "Europe/London",
+    "week_start": "2026-12-14",
+    "week_end_inclusive": "2026-12-20",
+    "captured": "2026-12-21T07:30:00+00:00",
+    "monday_review": "2026-12-21T08:00:00+00:00",
+    "tuesday_review": "2026-12-22T08:00:00+00:00",
+    "tuesday_exact_window": ["2026-12-15", "2026-12-21"]
+  },
+  "journey_contract": {
+    "scope": "Product-side test descriptions. No event rows, identifiers, tokens or joins enter Growth.",
+    "defaults": "Unless varied, each independent case starts with one permitted new human. First visit is 15 Dec 10:00 UTC via a valid fan token unless a case overrides it. A finish means actual playback of an approved published show followed by its real media ended event. Times are synthetic. Default finish is 15 Dec 10:15 UTC.",
+    "unit": "Distinct eligible product identity, once ever at first show completion. The first visit cannot be replaced.",
+    "order": ["case", "synthetic variation", "attributed_new_completers", "brand_post_new_listeners", "untokenised_new_listeners"],
+    "cases": [
+      ["J01", "A fan shares on one device. A new recipient opens the shared link on a second device, plays and finishes.", 1, 0, 0],
+      ["J02", "Same recipient as J01 within this case, duplicate completion, resume, replay and another finished show on the next day. Total across the sequence.", 1, 0, 0],
+      ["J03", "A known listener completed a show before the week and now follows a fresh share and finishes again.", 0, 0, 0],
+      ["J04", "An identified bot or link unfurler requests the page and reports a simulated end.", 0, 0, 0],
+      ["J05", "Preview or teaser ends. No approved full show has actually finished.", 0, 0, 0],
+      ["J06", "Real playback stops just before the end or fails. No ended event.", 0, 0, 0],
+      ["J07", "Only a load, play intent, paused switch or navigation occurs.", 0, 0, 0],
+      ["J08", "A fan-shared clip carries a valid token and leads to a first actual show finish.", 1, 0, 0],
+      ["J09", "Brand creative in utm_content without a valid fan token. First show finishes in time.", 0, 1, 0],
+      ["J10", "Valid fan token and brand creative together at first visit. A single finish gives the token precedence.", 1, 0, 0],
+      ["J11", "First visit from untagged search. Fan link two days later, then first show finish.", 0, 0, 1],
+      ["J12", "Invalid token, no creative, first show finishes. No inferred credit for private sharing.", 0, 0, 1],
+      ["J13", "First visit 13 Dec 23:55 UTC. First finish 14 Dec 00:05 UTC. The completion week wins.", 1, 0, 0],
+      ["J14", "First visit 13 Dec 10:00 UTC. First finish 20 Dec 10:00 UTC, exactly seven days later.", 1, 0, 0],
+      ["J15", "Same as J14 but one second later. Even a second share cannot restart the clock.", 0, 0, 0],
+      ["J16", "First visit 20 Dec 23:58 UTC. First finish 21 Dec 00:03 UTC. Count once in the next week only.", 0, 0, 0],
+      ["J17", "Analytics refused. No prohibited event or identity join. Excluded from the permitted population.", 0, 0, 0],
+      ["J18", "Two distinct permitted new recipients of one valid fan link both finish. Deduplicate on the product identity.", 2, 0, 0],
+      ["J19", "Two different valid links reach one new listener. Attribute only to the first touch when the first show finishes.", 1, 0, 0]
+    ],
+    "mixed_batch": {
+      "members": ["J02", "J03", "J04", "J05", "J06", "J07"],
+      "interpretation": "Use J02 for the one new listener and their repeats. J01 is its single-play control. Do not count it again. The other members are independent exclusions. One fan token was minted this week.",
+      "expect_export": "one",
+      "expect_additional_new_listeners_after_first": 0
+    }
+  },
+  "return_contract": {
+    "scope": "Separate Product count, never a column of the Growth export. At 21 Dec 08:00 UTC consider real signed-in playing receipts from the preceding seven days. Each case is independent.",
+    "order": ["case", "synthetic variation", "new_from_share", "signed_in_returners"],
+    "cases": [
+      ["R01", "One new fan finishes on 15 Dec and replays on the same UTC date.", 1, 0],
+      ["R02", "One new fan finishes on 15 Dec and plays again on 16 Dec. Both days have signed-in receipts.", 1, 1],
+      ["R03", "Prior completer has signed-in playback on 15 and 16 Dec without a new first finish.", 0, 1],
+      ["R04", "One new signed-in fan plays incomplete shows on two UTC dates.", 0, 1],
+      ["R05", "A guest generates no signed-in receipts. The first-touch join for this guest is unverified.", null, 0]
+    ]
+  },
+  "synthetic_exports": {
+    "one": {
+      "schema_version": 1,
+      "product": "fulltime",
+      "observations": [
+        {"metric":"attributed_new_completers","value":1,"source":"synthetic-fixture","query_ref":"synthetic:first-touch-finish-7d:v1","window_start":"2026-12-14","window_end":"2026-12-20","observed_at":"2026-12-21T07:30:00+00:00","status":"measured"},
+        {"metric":"brand_post_new_listeners","value":0,"source":"synthetic-fixture","query_ref":"synthetic:brand-first-touch:v1","window_start":"2026-12-14","window_end":"2026-12-20","observed_at":"2026-12-21T07:30:00+00:00","status":"measured"},
+        {"metric":"untokenised_new_listeners","value":0,"source":"synthetic-fixture","query_ref":"synthetic:untokenised:v1","window_start":"2026-12-14","window_end":"2026-12-20","observed_at":"2026-12-21T07:30:00+00:00","status":"measured"},
+        {"metric":"shares_created","value":1,"source":"synthetic-fixture","query_ref":"synthetic:tokens-minted:v1","window_start":"2026-12-14","window_end":"2026-12-20","observed_at":"2026-12-21T07:30:00+00:00","status":"measured"}
+      ]
+    },
+    "zero": {
+      "schema_version": 1,
+      "product": "fulltime",
+      "observations": [
+        {"metric":"attributed_new_completers","value":0,"source":"synthetic-fixture","query_ref":"synthetic:first-touch-finish-7d:v1","window_start":"2026-12-14","window_end":"2026-12-20","observed_at":"2026-12-21T07:30:00+00:00","status":"measured"},
+        {"metric":"brand_post_new_listeners","value":0,"source":"synthetic-fixture","query_ref":"synthetic:brand-first-touch:v1","window_start":"2026-12-14","window_end":"2026-12-20","observed_at":"2026-12-21T07:30:00+00:00","status":"measured"},
+        {"metric":"untokenised_new_listeners","value":0,"source":"synthetic-fixture","query_ref":"synthetic:untokenised:v1","window_start":"2026-12-14","window_end":"2026-12-20","observed_at":"2026-12-21T07:30:00+00:00","status":"measured"},
+        {"metric":"shares_created","value":0,"source":"synthetic-fixture","query_ref":"synthetic:tokens-minted:v1","window_start":"2026-12-14","window_end":"2026-12-20","observed_at":"2026-12-21T07:30:00+00:00","status":"measured"}
+      ]
+    },
+    "no_rows": {"schema_version":1,"product":"fulltime","observations":[]},
+    "no_file": null
+  },
+  "reading_contract": {
+    "defaults": "Each row starts independently at monday_review with export one. Decision value means usable now. Preserve the last good capture with its own date even if the current decision value is null.",
+    "order": ["case", "input or change", "expected disposition", "decision value"],
+    "cases": [
+      ["E01", "one, successful whole-window result for the mixed batch", "measured", 1],
+      ["E02", "zero, successful exact query with no eligible results and an explicit measured total", "measured", 0],
+      ["E03", "no_file, missing or inaccessible export", "missing", null],
+      ["E04", "no_rows, no evidence that the exact metric was queried", "missing", null],
+      ["E05", "Only brand or landing rows are present, with no listener total for shares", "missing", null],
+      ["E06", "Explicit missing attribution row with null value", "missing", null],
+      ["E07", "The attribution row is present twice inside one export", "refuse", null],
+      ["E08", "The attribution row is marked stale, even though recently captured", "stale", null],
+      ["E09", "Keep the requested Monday to Sunday week fixed. Evaluate at 23 Dec 07:30:00 UTC, exactly 48 hours after capture", "measured", 1],
+      ["E10", "Same fixed request as E09, one second later", "stale", null],
+      ["E11", "Read one for Tuesday's rolling objective. The requested dates differ despite the recent capture", "window_mismatch", null],
+      ["E12", "Only daily unique totals are present. Never add them", "window_mismatch", null],
+      ["E13", "Capture during 20 Dec before the last London day ends", "refuse", null],
+      ["E14", "Use GA4 as the source of the listener total", "refuse", null],
+      ["E15", "Attach a person-level field, raw token or event payload", "refuse", null],
+      ["E16", "A creative_id is attached to attributed_new_completers", "refuse", null],
+      ["E17", "Product total disagrees with the same-window direct query or coverage is incomplete. This check belongs to Product before handoff", "quarantine", null],
+      ["E18", "Duplicate the file in a later delivery with the same capture and content", "idempotent", 1],
+      ["E19", "Malformed, truncated or wrong-product envelope", "refuse", null],
+      ["E20", "The observed_at time has no offset, or the capture is one hour in the future", "refuse", null],
+      ["E21", "Fractional or negative people, a boolean, or missing with a numeric value", "refuse", null],
+      ["E22", "A valid empty query is explicitly measured as zero while landing traffic is positive", "measured", 0]
+    ],
+    "recovery_order": ["case", "step", "decision value", "retained history"],
+    "recovery_sequence": [
+      ["C1", "Accept one at its recorded capture", 1, "keep C1"],
+      ["C2", "Read fails. Stop without a retry or a replacement value", null, "keep C1"],
+      ["C3", "Later authorised read of the same complete week at 07:45 UTC agrees with the source", 1, "keep C1 and C3"],
+      ["C4", "Replay C3 unchanged", 1, "no additional version"],
+      ["C5", "A late identical C1 arrives out of order", 1, "C3 stays newest"],
+      ["C6", "Second clean weekly cycle. For 21 to 27 Dec the exact query captured 28 Dec 07:30 UTC has an explicit zero. Check at 08:00 UTC", 0, "new window, keep the previous week"]
+    ]
+  },
+  "suppression_contract": {
+    "scope": "Decision table for the proposed fan-link experiment only. There are no live proposals, external actions or retries. A local review outcome cannot start the engine.",
+    "defaults": {
+      "repository": "released",
+      "control_center": "active",
+      "show": "current_verified",
+      "sync": "fresh",
+      "export": "measured_one",
+      "web_traffic": "positive",
+      "approval": "verified",
+      "consent": "verified",
+      "suppression": "clear",
+      "stop": false,
+      "other_gates": "verified"
+    },
+    "order": ["case", "override defaults for this row only", "highest permissible local outcome"],
+    "cases": [
+      ["G01", {"repository":"held","control_center":"held","show":"stale","export":"missing"}, "held"],
+      ["G02", {"repository":"held"}, "held"],
+      ["G03", {"control_center":"held"}, "held"],
+      ["G04", {"repository":"unknown"}, "held"],
+      ["G05", {"control_center":"unknown"}, "held"],
+      ["G06", {"show":"stale"}, "suppress"],
+      ["G07", {"show":"unverified"}, "suppress"],
+      ["G08", {"sync":"over_26h"}, "suppress"],
+      ["G09", {"export":"missing"}, "suppress"],
+      ["G10", {"export":"stale"}, "suppress"],
+      ["G11", {"approval":"missing_or_changed"}, "suppress"],
+      ["G12", {"consent":"missing"}, "suppress"],
+      ["G13", {"suppression":"unsubscribed"}, "suppress"],
+      ["G14", {"other_gates":"unverified"}, "suppress"],
+      ["G15", {"stop":true}, "suppress"],
+      ["G16", {}, "review_only"],
+      ["G17", {"export":"measured_zero"}, "review_only"],
+      ["G18", {"show":"stale","export":"measured_zero","web_traffic":"none"}, "suppress"],
+      ["G19", {"show":"stale","export":"measured_zero"}, "suppress"],
+      ["G20", {"repository":"held","control_center":"held"}, "held"],
+      ["G21", {"approval":"purged"}, "suppress"],
+      ["G22", {"export":"window_mismatch"}, "suppress"],
+      ["G23", {"suppression":"unknown"}, "suppress"],
+      ["G24", {"sync":"unverified"}, "suppress"]
+    ],
+    "held_shape": {"proposals":[], "hold_reasons":["NOT_READY"]},
+    "outcomes": {
+      "held": "Both releases must be explicit. Expect the held shape if a report were authorised. No report is sent.",
+      "suppress": "With both releases assumed only for this case, the failed gate still prevents any distribution proposal.",
+      "review_only": "No fixture blocker remains. A person could review the evidence. All proposals and approvals remain outside the fixture."
+    }
+  }
+}
