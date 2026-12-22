@@ -5,6 +5,12 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2026-12-22: the launch-date rule refuses when in doubt.
+  No ruling changed. The rule merged in #62 let through dated launches the rule before it refused, such as
+  "The podcast launches in January" and "AI Pundit shows for every club launch in January", because it only
+  knew a short list of names for Full Time. Now any launch beside a date is refused unless it is plainly
+  football's: a club, a kit, a stand, a fixture list, an attack or a title charge.
+
 - 2026-12-22: the launch-date rule reads who is launching.
   No ruling changed. The rule added earlier the same day refused football copy such as "City launch a
   title charge this season" and let "The AI Pundits launch on 3 February" through. It now lives in
