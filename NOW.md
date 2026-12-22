@@ -2,7 +2,7 @@
 repo: krishanraja/growth-full-time
 product: Full Time growth engine
 as_of: 2026-12-22
-head: ff5a0bd
+head: c9b2a76
 lifecycle: building
 production_url: none
 state_doc: README.md
@@ -28,6 +28,7 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 **Held since October, with no new show to share.** Krish held the engine on 29 October 2026 (Ruling, Krish, 2026-10-29: Not ready means a held activation state). `activation.json` and Control Center both say held, so nothing wakes it, posts, spends or asks. Two things must happen before a release can move the number: Full Time publishes again, and a share can be counted.
 
+- A green pull request labelled `keep` no longer merges itself here. Until today `auto-merge.yml` never read labels, so one Krish had labelled to wait would have merged as soon as its checks passed. The label counts in any letter case, and it is read again just before the merge. Nothing about the engine or its hold changed. (2026-12-22)
 - **The launch-date rule refuses when in doubt.** Any launch, full release, "go live" or "open to everyone" beside a month, season or year is refused unless it is plainly football's: a club, a kit, a stand, a fixture list, an attack or a title charge. This replaces the rule merged earlier the same day, which let "The podcast launches in January" and "AI Pundit shows for every club launch in January" through. Some football copy is refused as the price ("The sponsor launches a boot in January"); reword it. The rule is `engine/launch_copy.py`, and a person still reads every draft. (2026-12-22)
 - **The launch-date rule now reads who is launching.** Copy that puts a month, season or year on a launch of Full Time or the AI Pundits is refused, exact days and bare months included, and football copy that uses the same words ("City launch a title charge this season") passes. The rule is `engine/launch_copy.py`; it reads common wordings, not every possible one, so the human check before a post still counts. (2026-12-22)
 - **The engine reads Full Time's rules again.** Full-time's change of 21 December, that December will be missed and no new date is set, stopped the sync and every pack until the new words were read. They have been, and copy that names a launch in any other month or year is now refused too. The protocol copy was refreshed the same day; its version is in `docs/control-center/bundle.json`, and each report says whether it is still the served one. (2026-12-22)
