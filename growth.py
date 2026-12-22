@@ -127,9 +127,11 @@ ALWAYS_CANON = ('docs/product-state.json', 'docs/22-vision-and-beta.md', 'docs/2
                 'docs/11-legal.md', 'docs/12-roadmap.md', 'NOW.md', 'AGENTS.md')
 
 # The sections of full-time's canon that the RULES below were written from,
-# with their fingerprint at full-time commit 319d324 (16 Oct 2026). If any
-# changes, or stops being canon, no pack passes until a person reads the new
-# words and updates RULES and RULES_BASIS in an interactive session.
+# with their fingerprint at full-time commit 319d324 (16 Oct 2026), and at 26e24ab
+# (21 Dec 2026) for the promise boundaries and the release bar, which then began to
+# say that December will be missed and that no new date is set. If any changes,
+# or stops being canon, no pack passes until a person reads the new words and
+# updates RULES and RULES_BASIS in an interactive session.
 RULES_SOURCES = (
     ('docs/01-brand.md', '## Voice'),                           # words, filler, internal terms
     ('docs/01-brand.md', '## Review checklist'),                # marks, betting, living pundits
@@ -147,12 +149,12 @@ RULES_BASIS = {
     'docs/01-brand.md ## Voice': 'b918bf0fa1f8c81f',
     'docs/01-brand.md ## Review checklist': 'ba12511d5958b8b4',
     'docs/07-marketing.md ## Copy bank': '188f71fba7053425',
-    'docs/07-marketing.md ## Current promise boundaries': '65189ede4031b54e',
+    'docs/07-marketing.md ## Current promise boundaries': 'fde08f8ed8224c03',
     'docs/07-marketing.md ## Release gate': 'a031d5892eb1c5c1',
     'docs/21-go-to-market-agent.md ## Autonomy boundary': 'caceb8bda193b0e3',
     'docs/21-go-to-market-agent.md ## Final gate': '2a29c238153db173',
     'docs/22-vision-and-beta.md ## The pilot beta': 'dca94cccd872cc16',
-    'docs/22-vision-and-beta.md ## The December release bar': '4c4f0672a14407bd',
+    'docs/22-vision-and-beta.md ## The December release bar': 'd66cb4f3684f7e42',
     'docs/product-state.json commercialState': '93b4389fcdd995a9',
     'docs/product-state.json claims': '7cedc8282c3b45eb',
 }
@@ -183,6 +185,13 @@ AVOID = [  # 07 Copy bank, "Avoid"
      'claims prediction performance or a guarantee (07 promise boundaries, product-state notAvailable)'),
     (re.compile(r'\bdecember\b|launch date|launching (?:on|in|this|next)|release date|coming soon', re.I),
      'names a launch or release time (07 promise boundaries: no guaranteed date)'),
+    # December was the target until 21 December 2026 and nothing has replaced it, so a launch in any other
+    # month, season or year is just as much a promise.
+    (re.compile(r'\b(?:launch(?:es|ing)?|(?:public|full|open|official) release|go(?:es|ing)? live|opens? to every(?:one|body))\b'
+                r'[^.!?\n]{0,40}?\b(?:in|by|for|from|this|next|early|late)\s+(?:the\s+)?(?:early\s+|late\s+|new\s+)?'
+                r'(?:january|february|march|april|may|june|july|august|september|october|november|'
+                r'spring|summer|autumn|winter|year|season|20\d\d)\b', re.I),
+     'names a launch or release time (22 release bar: no new date is set)'),
     (re.compile(r'subscri(?:be|ption) (?:for|to pro)|\bpro plan\b|free forever|\bpaid plan\b', re.I),
      'promises a paid plan or a price (07 promise boundaries)'),
 ]
@@ -1079,6 +1088,12 @@ def self_test():
     t('every-match promises are refused', bad('AI Pundit shows for every match', 'every-match'))
     t('prediction claims are refused', bad('Our AI Pundit called it', 'prediction'))
     t('launch timing is refused', bad('AI Pundits launching in December', 'launch'))
+    t('a launch in any other month is refused', all(bad(x, 'no new date is set') for x in (
+        'The AI Pundits launch in January', 'The full release of the AI Pundits is planned for spring',
+        'The AI Pundits go live to all fans in 2027', 'The AI Pundits launch early next year')))
+    t('a football month is not a launch date', not any(bad(x, 'launch') for x in (
+        'Arsenal lost in January, says an AI Pundit', 'He may launch it long again, says an AI Pundit',
+        'An AI Pundit on the winger they released in January')))
     t('a price is refused on a fan channel', bad('AI Pundit shows for £2', 'price'))
     t('the build story may state the cost', not bad('About $2 of model spend per run of six AI Pundit shows', 'price', platform='hn', needs='D4'))
     t('betting language is refused', bad('AI Pundit acca tips', 'betting'))
