@@ -1086,7 +1086,8 @@ def self_test():
     t('a launch in any other month is refused', all(bad(x, 'no new date is set') for x in (
         'The AI Pundits launch in January', 'The full release of the AI Pundits is planned for spring',
         'The AI Pundits go live to all fans in 2027', 'The AI Pundits launch early next year',
-        'The AI Pundits launch on 3 February', 'The AI Pundits arrive in January')))
+        'The AI Pundits launch on 3 February', 'The AI Pundits arrive in January',
+        'The podcast launches in January, with six AI Pundits', 'AI Pundit shows for every club launch in January')))
     t('a football month is not a launch date', not any(bad(x, 'launch') for x in (
         'Arsenal lost in January, says an AI Pundit', 'He may launch it long again, says an AI Pundit',
         'An AI Pundit on the winger they released in January',
