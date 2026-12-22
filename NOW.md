@@ -2,7 +2,7 @@
 repo: krishanraja/growth-full-time
 product: Full Time growth engine
 as_of: 2026-12-22
-head: 31e3cb0
+head: ff5a0bd
 lifecycle: building
 production_url: none
 state_doc: README.md
@@ -28,6 +28,7 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 **Held since October, with no new show to share.** Krish held the engine on 29 October 2026 (Ruling, Krish, 2026-10-29: Not ready means a held activation state). `activation.json` and Control Center both say held, so nothing wakes it, posts, spends or asks. Two things must happen before a release can move the number: Full Time publishes again, and a share can be counted.
 
+- **The launch-date rule refuses when in doubt.** Any launch, full release, "go live" or "open to everyone" beside a month, season or year is refused unless it is plainly football's: a club, a kit, a stand, a fixture list, an attack or a title charge. This replaces the rule merged earlier the same day, which let "The podcast launches in January" and "AI Pundit shows for every club launch in January" through. Some football copy is refused as the price ("The sponsor launches a boot in January"); reword it. The rule is `engine/launch_copy.py`, and a person still reads every draft. (2026-12-22)
 - **The launch-date rule now reads who is launching.** Copy that puts a month, season or year on a launch of Full Time or the AI Pundits is refused, exact days and bare months included, and football copy that uses the same words ("City launch a title charge this season") passes. The rule is `engine/launch_copy.py`; it reads common wordings, not every possible one, so the human check before a post still counts. (2026-12-22)
 - **The engine reads Full Time's rules again.** Full-time's change of 21 December, that December will be missed and no new date is set, stopped the sync and every pack until the new words were read. They have been, and copy that names a launch in any other month or year is now refused too. The protocol copy was refreshed the same day; its version is in `docs/control-center/bundle.json`, and each report says whether it is still the served one. (2026-12-22)
 - **The humour check no longer throws away its one paid call** when the model adds an unknown key. The engine is still held, and there is still no new show and no share count. (2026-12-22)
@@ -39,6 +40,7 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 ## What changed recently
 
+- 2026-12-22 The rule from #62 only knew a short list of names for Full Time, so a launch by "our new app", "the shows" or "Full Time by Mindmaker" passed. On 3,125 launch lines the first rule refused, #62 let 2,600 through and this one lets none through. Softer wordings with an unknown subject and no launch word ("Something new arrives in January") are still not read.
 - 2026-12-22 The first version of the rule, written earlier the same day, refused any launch beside a season or year, and missed "launch on 3 February", "launches January 2027", "arrive in January" and "opens to all fans in spring". The line that said every other month and year was refused was not yet true. A pull request whose push check finishes last now merges itself too; before, it sat green and unmerged.
 - 2026-12-22 The sync with full-time failed at 01:33 UTC because two rules sections there had new words. The bar and the "do not claim" list did not change; only the date did. The earlier sweep of the same day missed this and called every copied part current, which a Control Center release then made untrue.
 - 2026-12-22 Repository sweep: the reading of full-time retries its push when main moves, and is described as about three times a day, not hourly. Links, configuration and both task prompts carry the name growth-full-time; the engine id stays growth-fulltime. The two hosted tasks keep the old prompts until Krish pastes the new ones.
@@ -53,7 +55,7 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 - Waiting on Krish, open on 2026-12-21, not yet filed: release the hold in `activation.json` and Control Center. The engine's own hold names what makes it ready: four of six AI Pundits on a match, the release decision, D7 consent, attribution, the workspace and D1. Clears when a daily report arrives as live instead of held.
 - Waiting on Krish, open on 2026-12-21, not yet filed: approve `briefs/2026-10-27-decision-log-rulings.md`, so D1 and ORGANIC come into force. Clears when full-time's `docs/12-roadmap.md` carries the heading.
 - Waiting on Krish, open on 2026-12-21, not yet filed: one verdict on Liverpool v8 (three minutes, headphones; `HANDOVER-2026-10-27-CREATIVES.md`). Clears with one word: post, change or bin. The match ad needs three no-edit "post it" verdicts, and has none.
-- North Star check (2026-12-22): recalibration proposed. With no way to count a share, no new show and under five weeks left, 1,250 by 25 January 2027 cannot be shown to be reached. Only Krish changes it.
+- North Star check (2026-12-22): recalibration proposed. Nothing here changes it: with no way to count a share, no new show and under five weeks left, 1,250 by 25 January 2027 cannot be shown to be reached. Only Krish changes it.
 
 ## Read next
 
