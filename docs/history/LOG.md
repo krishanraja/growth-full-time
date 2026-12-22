@@ -11,6 +11,14 @@ Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's l
 
 From "Where it is right now":
 
+- **Why, probably:** full-time records that the free API-Football plan refuses this season. Its daily ingest took a refusal for an empty day until 22 December, when it began to report one as a failure. Not yet confirmed in its production logs. (2026-12-22)
+
+## 2026-12-22
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "Where it is right now":
+
 - **The count does not exist yet.** Share tokens, the first-touch join and the weekly export are specified in `briefs/2026-10-27-share-attribution.md`; no code in full-time mints or reads a share token. (2026-12-21)
 
 ## 2026-12-21
