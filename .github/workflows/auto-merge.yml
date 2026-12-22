@@ -12,6 +12,12 @@ name: Auto-merge
 # .github/scripts/auto-merge-pick.jq and is tested by this repository's
 # auto-merge guard test.
 #
+# A push to a pull request's branch starts two check runs, one for push and one
+# for pull_request. The first to finish sees the other still running and leaves
+# the merge to the last green one, so both events are let in. When only
+# pull_request was, a push run that finished last merged nothing (#62). The rule
+# above still picks only our own ready pull request at exactly that commit.
+#
 # A merge made with the Actions token starts no push workflow on main, so
 # closeout-fold.yml runs when this workflow finishes and folds the closeout
 # note the merge carried.
@@ -32,7 +38,7 @@ jobs:
   merge:
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event == 'pull_request' &&
+      (github.event.workflow_run.event == 'pull_request' || github.event.workflow_run.event == 'push') &&
       github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
