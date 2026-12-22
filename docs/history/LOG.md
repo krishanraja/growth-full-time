@@ -11,6 +11,14 @@ Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's l
 
 From "Where it is right now":
 
+- **Nothing new to promote.** The newest show covers 19 October 2026 and has one AI Pundit of six; a whole-match post needs four. Read by the GitHub sync (`state/FULLTIME-NOW.md`). (2026-12-21)
+
+## 2026-12-22
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "Where it is right now":
+
 - **Why, probably:** full-time records that the free API-Football plan refuses this season. Its daily ingest took a refusal for an empty day until 22 December, when it began to report one as a failure. Not yet confirmed in its production logs. (2026-12-22)
 
 ## 2026-12-22

@@ -2,7 +2,7 @@
 repo: krishanraja/growth-full-time
 product: Full Time growth engine
 as_of: 2026-12-22
-head: 20c6e67
+head: d61f298
 lifecycle: building
 production_url: none
 state_doc: README.md
@@ -28,6 +28,7 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 **Held since October, with no new show to share.** Krish held the engine on 29 October 2026 (Ruling, Krish, 2026-10-29: Not ready means a held activation state). `activation.json` and Control Center both say held, so nothing wakes it, posts, spends or asks. Two things must happen before a release can move the number: Full Time publishes again, and a share can be counted.
 
+- The humour reads no longer lose a sound reading to how the reply cites a supplied fact. The pinned engine threw a whole reading away when the reply named the fact as `provided_facts[0]`, or put a target or an extra label where only one value fits: three of eight real replies saved from another caller. The pin is now f23129a, which keeps all eight and still refuses a fact that was not supplied or a quote that is not in the text. Not yet proven on a live read here. (2026-12-22)
 - **Held in Growth and Control Center.** The latest verified show covers 19 October. The fan-share count is still unknown. [Share readiness](https://github.com/krishanraja/growth-full-time/blob/main/docs/SHARE-READINESS.md) records the evidence, the offline check and Product's acceptance cases. (2026-12-22)
 - The humour reads install working code again. humour-engine deleted an old build folder on 22 December, and pip then packaged the old copy still sitting in the commit this repository pinned, so the reader could not load. The pin is now ec752c3, which has no build folder. The readiness check now tries the reader itself, not only the package name. (2026-12-22)
 - A green pull request labelled `keep` no longer merges itself here. Until today `auto-merge.yml` never read labels, so one Krish had labelled to wait would have merged as soon as its checks passed. The label counts in any letter case, and it is read again just before the merge. Nothing about the engine or its hold changed. (2026-12-22)
@@ -35,7 +36,6 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 - **The launch-date rule now reads who is launching.** Copy that puts a month, season or year on a launch of Full Time or the AI Pundits is refused, exact days and bare months included, and football copy that uses the same words ("City launch a title charge this season") passes. The rule is `engine/launch_copy.py`; it reads common wordings, not every possible one, so the human check before a post still counts. (2026-12-22)
 - **The engine reads Full Time's rules again.** Full-time's change of 21 December, that December will be missed and no new date is set, stopped the sync and every pack until the new words were read. They have been, and copy that names a launch in any other month or year is now refused too. The protocol copy was refreshed the same day; its version is in `docs/control-center/bundle.json`, and each report says whether it is still the served one. (2026-12-22)
 - **The humour check no longer throws away its one paid call** when the model adds an unknown key. The engine is still held, and there is still no new show and no share count. (2026-12-22)
-- **Nothing new to promote.** The newest show covers 19 October 2026 and has one AI Pundit of six; a whole-match post needs four. Read by the GitHub sync (`state/FULLTIME-NOW.md`). (2026-12-21)
 - **The held loop works.** A hand-started run on 14 November reached Control Center as `held`, with one NOT_READY hold and no proposals. No workspace run has ever reached it.
 - **The engine side is built and tested:** specs, gates, format locks, the take_clip renderer, attribution's reader, the insight and revenue desks, and humour and divergent checks that stay dormant until Control Center serves them. Render steps for the other three formats are not built (`docs/OPEN.md`).
 
