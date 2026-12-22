@@ -1,17 +1,7 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `a543e97df2` and from fulltime.fm on 2026-12-22T01:34:08+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `1cdd416085` and from fulltime.fm on 2026-12-22T02:16:19+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
-
-## STOP: Full Time's rules changed
-
-A rules section this engine checks against has changed or is no longer canon. No pack passes until
-a person reads the new words and updates RULES and RULES_BASIS in growth.py (AGENTS.md, rule 2).
-
-| Section | Now | Engine was written for |
-|---|---|---|
-| `docs/07-marketing.md ## Current promise boundaries` | fde08f8ed8224c03 | 65189ede4031b54e |
-| `docs/22-vision-and-beta.md ## The December release bar` | d66cb4f3684f7e42 | 4c4f0672a14407bd |
 
 ## Push gate: HOLD
 
@@ -30,16 +20,7 @@ No match has 4 of 6 AI Pundits (newest: 1 of 6). A push sends fans to a match on
 
 Read these again before drafting anything:
 
-- changed: `AGENTS.md`
 - changed: `NOW.md`
-- changed: `docs/00-product.md`
-- changed: `docs/07-marketing.md`
-- changed: `docs/09-growth.md`
-- changed: `docs/11-legal.md`
-- changed: `docs/12-roadmap.md`
-- changed: `docs/19-release-state.md`
-- changed: `docs/21-go-to-market-agent.md`
-- changed: `docs/22-vision-and-beta.md`
 
 ## Krish's actions
 
@@ -101,9 +82,7 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `a543e97df2` 2026-12-22 docs(closeout): fold closeout notes into NOW.md
-- `dd763e52cc` 2026-12-22 Make a day without a match, or without a show, impossible to miss (#153)
-- `26e24ab5e0` 2026-12-21 Docs: no show since October, December will be missed, and the one step that restores the daily show (#152)
+- `1cdd416085` 2026-12-22 docs(steward): 2026-12-22 re-stamp head to a543e97
 
 ## Work in flight (open pull requests)
 

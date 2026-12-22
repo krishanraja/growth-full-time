@@ -28,7 +28,7 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 **Held since October, with no new show to share.** Krish held the engine on 29 October 2026 (Ruling, Krish, 2026-10-29: Not ready means a held activation state). `activation.json` and Control Center both say held, so nothing wakes it, posts, spends or asks. Two things must happen before a release can move the number: Full Time publishes again, and a share can be counted.
 
-- **Nothing the engine copies is stale now.** The protocol copy is Control Center's 1.60.0, and every report says whether it is still the served one. The humour check no longer throws away its one paid call when the model adds an unknown key. The engine is still held, and there is still no new show and no share count. (2026-12-22)
+- **The humour check no longer throws away its one paid call** when the model adds an unknown key. The engine is still held, and there is still no new show and no share count. (2026-12-22)
 - **Nothing new to promote.** The newest show covers 19 October 2026 and has one AI Pundit of six; a whole-match post needs four. Read by the GitHub sync (`state/FULLTIME-NOW.md`). (2026-12-21)
 - **Why, probably:** full-time records that the free API-Football plan refuses this season. Its daily ingest took a refusal for an empty day until 22 December, when it began to report one as a failure. Not yet confirmed in its production logs. (2026-12-22)
 - **The count does not exist yet.** Share tokens, the first-touch join and the weekly export are specified in `briefs/2026-10-27-share-attribution.md`; no code in full-time mints or reads a share token. (2026-12-21)

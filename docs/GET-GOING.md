@@ -10,7 +10,7 @@ When Krish opens this repository and says "Get going", this is the work. AGENTS.
 
 When Krish releases the engine, and before its first run after release:
 
-1. Re-copy `docs/control-center/` from Control Center main (`docs/app/growth/ENGINE-PROTOCOL.md` and the two schemas beside it), at a named commit, as the copies at 212379e1 and 36df34bc were. The copy here is 1.60.0 (`docs/control-center/bundle.json`, copied 2026-12-22 from Control Center main at c74cdc4). Every report says whether it is still the one Control Center serves (`protocol_copy: current`, `behind <version>` or `unknown`); skip this step when it says current.
+1. Re-copy `docs/control-center/` from Control Center main (`docs/app/growth/ENGINE-PROTOCOL.md` and the two schemas beside it), at a named commit, as the copies at 212379e1 and 36df34bc were. The copy's version is in `docs/control-center/bundle.json`, and the commit it came from is in that file's git history; neither is repeated here, because Control Center can move on any day. Every report says whether it is still the one Control Center serves (`protocol_copy: current`, `behind <version>` or `unknown`); skip this step when it says current.
 2. Read in that copy every version after 1.22.0, the newest this engine's code uses, that a venture engine receives, and first `ai_answers_detail` (1.26.0): the kits from answers-engine (formerly AEO-Engine) for Full Time reach Krish through this engine. Adopt only the fields this engine uses (protocol, "Versions").
 3. Switch the daily credits task back on (docs/CREDITS-SESSION.md); never create a second one.
 
@@ -29,7 +29,7 @@ Never ask Krish to paste a prompt or repeat a brief: everything needed is in thi
 
 ## The brief
 
-Read AGENTS.md first and follow it (it records Krish's rulings), then docs/NORTH_STAR.md, docs/CONTROL-CENTER-BRIEF.md and docs/control-center/ENGINE-PROTOCOL.md (Control Center's protocol, copied here at 1.60.0 on 2026-12-22). Before you start, say which part of the North Star this work moves.
+Read AGENTS.md first and follow it (it records Krish's rulings), then docs/NORTH_STAR.md, docs/CONTROL-CENTER-BRIEF.md and docs/control-center/ENGINE-PROTOCOL.md (Control Center's protocol; the copy's version is in `bundle.json` beside it). Before you start, say which part of the North Star this work moves.
 
 Where the loop stands (written 2026-11-12, still true on 2026-12-21): the Control Center loop is built and ran live from 19 to 29 October. On each of those days Control Center wrote this engine a directive at 05:10 UTC and woke `.github/workflows/control-center.yml` (`python3 growth.py cc dispatch`) with a `cc-growth-directive` repository_dispatch; each run journaled its attempt, read the directive, sent a report, read it back by digest and read Krish's decisions. Since Krish held the engine on 29 October, Control Center does not wake it. The engine sends `schema_version: "1.0.0"`, raised to `1.16.0` when a run spent credits and to `1.20.0` when the directive asks for the engine's state. For the loop below, send `schema_version: "1.1.0"` or later with a proposal's `stage`, and read `stage`, `amended`, `exact_payload`, `amount_usd` and `amended_sha256` from decisions.
 
