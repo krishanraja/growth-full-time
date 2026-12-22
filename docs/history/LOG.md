@@ -5,6 +5,14 @@ by the docs steward (`krishanraja/ai-harness`, `docs/steward/RUNBOOK.md`) and by
 hand. Nothing in this file describes current behaviour; `NOW.md` and `README.md` do. Text moved here from
 `NOW.md` keeps its wording verbatim; only its relative links are re-pointed to work from here.
 
+## 2026-12-22
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "Where it is right now":
+
+- **The count does not exist yet.** Share tokens, the first-touch join and the weekly export are specified in `briefs/2026-10-27-share-attribution.md`; no code in full-time mints or reads a share token. (2026-12-21)
+
 ## 2026-12-21
 
 - reconciled at `48303b7`: documentation sweep, by hand. The replaced text of `NOW.md` is below, word for word, with one exception: the 6 December line about the local folder layout is summarised, because this repository is public. It said the repository's live paths, config roots and the tests that pin them follow the flattened local checkout folder.
