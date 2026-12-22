@@ -108,7 +108,7 @@ Ruling (Krish, 2026-11-11): every growth engine's priorities, obsessions, next s
 |---|---|
 | `directive.krish_instruction` (`null` or `{ id, words, given_at, given_by, supersedes }`) | Read by `engine/engine_state.py`. The first activity line names its id. The morning job pulls it with `growth.py cc instruction` (words only in ignored `local/control-center/instruction.json`), acts on it first and records `growth.py cc ack`. |
 | `instruction_acks[]` | Clean runner: `received` (the morning job acts on it). Held by `activation.json`: `received`, then `blocked` "Engine held". Workspace: `received`, then what the morning job recorded, `started`, `done` or `blocked`; since 1.21.0 the same step again with a new line updates what he sees. Never his words, never in `holds`. |
-| `priorities[]` | The North Star number this week against its target, then the open readiness gates (held) or the run's constraints. |
+| `priorities[]` | The current weekly target beside the latest complete seven-day reading, then readiness gates when held or current constraints when released. Stale listener readings have no current value. |
 | `obsessions[]` | Krish's quoted aims: the North Star line, the autonomy quote and his quoted owner instruction of 17 October in AGENTS.md. Only words inside quotation marks; an unquoted summary is left out. |
 | `next_steps[]` | The first open step of docs/GET-GOING.md (one that waits while held is skipped while held), then NOW.md's "What is next", read without the fold's `Next (YYYY-MM-DD):` label. A step naming Krish waits on him. |
 | A second wake in a day | A dispatch's `run_id` adds `:gh<run>.<attempt>`. |

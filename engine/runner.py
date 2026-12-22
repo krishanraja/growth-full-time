@@ -2,14 +2,13 @@
 import contextlib
 import datetime as dt
 import io
-import json
 from pathlib import Path
 import time
 
 from . import policy
 from .clock import LONDON
-from .measurements import scorecard, validate_export
-from .records import History, atomic_json, fingerprint, now
+from .measurements import observation_key, read_export, scorecard
+from .records import History, atomic_json, fingerprint, instant, now
 
 
 def constraints(gate, measures, state):
@@ -18,11 +17,30 @@ def constraints(gate, measures, state):
     blockers = []
     if not gate['open']:
         blockers.append(('rail', 'Read the stored editorial verdicts for the newest drop; fix the refusal in a full-time session before another paid run.'))
-    if measures['unique_completers']['status'] != 'measured':
-        blockers.append(('measurement', 'Implement the aggregate completion and mature return queries in the existing source path; counts remain unknown.'))
+    if measures['attributed_new_completers']['status'] != 'measured':
+        blockers.append(('measurement', 'Reconcile the Product fan-share total for the exact seven London days. '
+                         'Keep repeat listening separate.'))
     if policy.release_needed(state):
         blockers.append(('release', 'Public acquisition stays held until Krish makes the product release decision and a full-time session records it in its decision log.'))
     return blockers[:3]
+
+
+def import_observations(history, path):
+    """Read once, then append atomically. A correction needs a new capture time."""
+    incoming = read_export(path)
+    if not incoming:
+        raise ValueError('no observations in this export, the read is unknown')
+    pending = {observation_key(row): row for row in incoming}
+    with history.transaction() as journal:
+        for old in journal['observations']:
+            key = observation_key(old)
+            row = pending.get(key)
+            if row is None or instant(old['observed_at']) != instant(row['observed_at']):
+                continue
+            if dict(old, observed_at=row['observed_at']) != row:
+                raise ValueError('conflicting aggregate for the same capture, reconcile upstream')
+            del pending[key]  # Replay of an existing receipt, possibly with another offset.
+        journal['observations'].extend(pending.values())
 
 
 def run(growth, mode, offline=False, observation_file=None, run_date=None):
@@ -34,25 +52,24 @@ def run(growth, mode, offline=False, observation_file=None, run_date=None):
     state = growth.load_state() if offline else growth.sync(quiet=True)
     if not state or not state.get('rules_ok'):
         raise ValueError('no verified source sync; run stops before producing a pack')
-    age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(state['synced_at'])
+    age = dt.datetime.now(dt.timezone.utc) - instant(state['synced_at'])
     if age < dt.timedelta(minutes=-5) or age > dt.timedelta(hours=26):
         raise ValueError('source sync is stale or future-dated; refresh it before running')
     history = History(Path(growth.LOCAL) / 'engine')
-    rows = history.read()['observations']
     if observation_file:
-        incoming = validate_export(json.loads(Path(observation_file).read_text(encoding='utf-8')))
-        with history.transaction() as journal:
-            known = {fingerprint(x) for x in journal['observations']}
-            journal['observations'] += [x for x in incoming if fingerprint(x) not in known]
-        rows = history.read()['observations']
+        import_observations(history, observation_file)
+    rows = history.read()['observations']
     end = today - dt.timedelta(days=1)
     start = end - dt.timedelta(days=6) if mode == 'weekly' else end
     measures = scorecard(rows, start.isoformat(), end.isoformat())
+    # Morning activity is daily. Its acquisition constraint still needs the
+    # exact rolling week, including on days when no weekly export matches.
+    week = measures if mode == 'weekly' else scorecard(rows, (end - dt.timedelta(days=6)).isoformat(), end.isoformat())
     rail = state.get('rail')
-    gate = growth.push_gate(rail, state)
+    gate = growth.push_gate(rail, state, today=today)
     source = 'full-time ' + state['sha'][:10] + ', read ' + state['synced_at']
     items = [{'item_id': 'fulltime-' + key, 'platform': 'other', 'why': key,
-              'text': text, 'estimated_minutes': 5} for key, text in constraints(gate, measures, state)]
+              'text': text, 'estimated_minutes': 5} for key, text in constraints(gate, week, state)]
     capture = now()
     run_key = f'fulltime:{today}:{mode}'
     usage = {'marketing_cash_gbp': 0, 'model_calls': 0, 'audio_generation_calls': 0,
@@ -73,8 +90,9 @@ def run(growth, mode, offline=False, observation_file=None, run_date=None):
     native_review = {'product_slug': 'full-time', 'week_start': week_start.isoformat(),
                      'findings': {'headline': pack['headline'], 'source': source,
                                   'rail': gate['why'],
-                                  'measurement': 'Completed and reachable listeners remain unknown.' if measures['reachable_completers']['status'] != 'measured'
-                                  else 'Use the sourced scorecard and its complete observation window.',
+                                  'measurement': ('First finishes from fan shares are '
+                                                  f'{week["attributed_new_completers"]["status"]}. '
+                                                  f'Seven-day retention is {week["return_rate_7d"]["status"]}.'),
                                   'delivery': 'Packs stay local; the run report reaches Control Center only through growth.py cc.'},
                      'kill_list': ['Keep personal social accounts and cold email excluded; a paid test waits on D5 and D7.'],
                      'double_down': [item['text'] for item in items]}

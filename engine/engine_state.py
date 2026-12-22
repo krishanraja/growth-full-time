@@ -370,9 +370,9 @@ def priorities(today, objectives_list, gate_lines, root=ROOT):
         reading = next((o for o in objectives_list or [] if o.get('key') == NS_KEY), None) or {}
         value = reading.get('value')
         if reading.get('availability') == 'measured' and type(value) in (int, float):
-            status = f'{value:g} last week'
-        elif reading.get('availability') == 'stale' and type(value) in (int, float):
-            status = f'{value:g} at the last reading, now stale'
+            status = f'{value:g} in the seven days to {_day(today - dt.timedelta(days=1))}'
+        elif reading.get('availability') == 'stale':
+            status = 'latest reading stale'
         else:
             status = 'not measured yet'
         line = clause(f'{star["metric"]}: {week_target(star["ladder"], today):,} this week, '

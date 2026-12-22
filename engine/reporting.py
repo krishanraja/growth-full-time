@@ -13,7 +13,7 @@ import re
 from . import policy
 from .clock import LONDON
 from .policy import VERSION, holds
-from .records import fingerprint
+from .records import fingerprint, instant
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_PATH = ROOT / 'docs' / 'control-center' / 'engine-report.schema.json'
@@ -211,28 +211,23 @@ def objectives(today, rows=None, runs=None, workspace=True):
                'engine ledger; this clean runner cannot see them.')
         return [_objective('attributed_new_completers', 'people', None, 'missing', why, window),
                 _objective('marketing_cash_gbp', 'GBP', None, 'missing', why, window)]
+    from . import attribution
     from .measurements import scorecard
     rows = list(rows or [])
     # A Google Analytics row is landings on fulltime.fm, never completers (rulings 8 and 15 of 27 October),
     # so it never enters this count, whatever its label; the product's own row still counts.
     landings = [r for r in rows if isinstance(r, dict) and r.get('metric') == 'attributed_new_completers'
                 and _from_ga4(r)]
-    card = scorecard([r for r in rows if not any(r is x for x in landings)], start, end, as_of=utc_now())
-    completers = card['attributed_new_completers']
+    clean = [r for r in rows if not any(r is x for x in landings)]
+    moment = utc_now()
+    # Use the same listener reading and timestamp as the analyst. A historical
+    # scorecard may retain a stale count, but a decision must never carry it.
+    first = attribution.objectives(clean, today, as_of=moment)[0]
     in_window = any((r.get('window_start'), r.get('window_end')) == (start, end) and 'creative_id' not in r
                     for r in landings)
-    if completers['status'] == 'missing' and in_window:
+    if first['availability'] == 'missing' and in_window:
         first = _objective('attributed_new_completers', 'people', None, 'missing', GA4_COMPLETERS, window)
-    elif completers['status'] == 'measured':
-        first = _objective('attributed_new_completers', 'people', completers['value'], 'measured', None, window)
-    elif completers['status'] == 'stale':
-        first = _objective('attributed_new_completers', 'people', completers['value'], 'stale',
-                           'The newest approved aggregate for this window is older than 48 hours.', window)
-    else:
-        first = _objective('attributed_new_completers', 'people', None, 'missing',
-                           'No approved whole-week aggregate exists; the attribution collector is not built '
-                           'yet (briefs/GROWTH-FOUNDATIONS.md, MEASUREMENT.md).', window)
-    cash = card['marketing_cash_gbp']
+    cash = scorecard(clean, start, end, as_of=moment)['marketing_cash_gbp']
     if cash['status'] in ('measured', 'stale'):
         second = _objective('marketing_cash_gbp', 'GBP', cash['value'], cash['status'],
                             None if cash['status'] == 'measured' else 'The newest recorded usage is older than 48 hours.',
@@ -284,10 +279,10 @@ def action_proposal(item):
                          'prepared', 'send', {'channel': 'email', 'exact_payload': item['text'], 'target': target},
                          'message_sent', target, channel='email', exact_payload=item['text'])
     events = {'rail': ('rail_gate_open', 'newest match with 4 of 6 AI Pundits'),
-              'measurement': ('aggregate_measured', 'unique_completers')}
+              'measurement': ('aggregate_measured', 'attributed_new_completers')}
     event, reference = events.get(key, ('constraint_closed', key))
     title = {'rail': 'Diagnose the thin rail from stored verdicts',
-             'measurement': 'Build the completion and return queries'}.get(key, item['text'][:160])
+             'measurement': 'Verify first finishes from fan shares'}.get(key, item['text'][:160])
     return _proposal(f'{SLUG}:action:{key}', title, item['text'], 'advice', 'none',
                      {'proposal_id': f'{SLUG}:action:{key}', 'instruction': item['text']}, event, reference)
 
@@ -319,13 +314,14 @@ def kill_proposal(line):
                      {'proposal_id': pid, 'kill': line}, 'ruling_recorded', pid)
 
 
-def gate_holds(state, rulings_file, identity_known):
+def gate_holds(state, rulings_file, identity_known, at=None):
     """Holds that apply to all public work, before any single draft."""
     state = state or {}
     gate = (state.get('push') or {})
     out = []
-    if not gate.get('open'):
-        out.append(('RAIL', gate.get('why') or 'the rail was not read'))
+    gap = policy.coverage_gap(state.get('rail'), london_today(at))
+    if gap or not gate.get('open'):
+        out.append(('RAIL', gap or gate.get('why') or 'the rail was not read'))
     if policy.release_needed(state):
         out.append(('RELEASE', 'No product release decision is recorded in full-time docs/12-roadmap.md, and the '
                                'ORGANIC per-take exception is not in force there yet.'))
@@ -368,16 +364,17 @@ def merge_holds(entries, held_items):
     return out[:40]
 
 
-def not_ready_parts(state, objectives_list, identity_known):
+def not_ready_parts(state, objectives_list, identity_known, at=None):
     """The readiness gates still shut, in order, one sentence each. It reads gates only; it never
     marks a ruling approved or a gate open. A held report's priorities (1.20.0) are these too."""
     state = state or {}
     gate = state.get('push') or {}
     rulings = state.get('rulings') or {}
     parts = []
-    if not gate.get('open'):
-        parts.append(f'Rail: {gate.get("why") or "the rail was not read"}; it needs a match with 4 of 6 '
-                     'published AI Pundits.')
+    gap = policy.coverage_gap(state.get('rail'), london_today(at))
+    if gap or not gate.get('open'):
+        why = gap or gate.get('why') or 'the rail was not read'
+        parts.append(f'Rail: {why}. A whole match needs 4 of 6 published AI Pundits.')
     if policy.release_needed(state):
         parts.append('Release: no product release decision is recorded in full-time docs/12-roadmap.md, and the '
                      'ORGANIC per-take exception is not in force there yet.')
@@ -385,7 +382,8 @@ def not_ready_parts(state, objectives_list, identity_known):
         parts.append('D7: the analytics consent ruling is not in force.')
     attribution = next((o for o in objectives_list if o.get('key') == 'attributed_new_completers'), None)
     if not attribution or attribution.get('availability') != 'measured':
-        parts.append('Attribution: new listeners who arrived through a shared link are not measured yet.')
+        status = 'stale' if attribution and attribution.get('availability') == 'stale' else 'missing'
+        parts.append(f'Attribution: the Product count of first finishes from fan shares is {status} for this window.')
     if identity_known is None:
         parts.append('Workspace: private history and brand identity proof live only in the persistent '
                      'workspace, which this run cannot see.')
@@ -398,9 +396,9 @@ def not_ready_parts(state, objectives_list, identity_known):
     return parts
 
 
-def not_ready_detail(state, objectives_list, identity_known, degraded=()):
+def not_ready_detail(state, objectives_list, identity_known, degraded=(), at=None):
     """What would make a held engine ready: the readiness gates still shut, in order."""
-    parts = not_ready_parts(state, objectives_list, identity_known)
+    parts = not_ready_parts(state, objectives_list, identity_known, at)
     if degraded:
         parts.append('Sources: ' + ' '.join(degraded))
     if not parts:
@@ -436,8 +434,36 @@ def held_build(run_id, mode, observed_at, state, objectives_list, activity, even
                            else {'line': a[:500], 'evidence_url': None} for a in activity][:40],
               'proposals': [], 'events': list(events)[:40],
               'holds': [{'reason': 'NOT_READY',
-                         'detail': not_ready_detail(state, objectives_list, identity_known, degraded)}]}
+                         'detail': not_ready_detail(state, objectives_list, identity_known, degraded, instant(observed_at))}]}
     return seal(with_engine_state(report, engine_state))
+
+
+def _review_items(items, state, at, degraded):
+    """A saved 'ready' verdict cannot stand in for today's publication checks."""
+    ready, blocked = [], []
+    current = policy.current_rail(state.get('rail'), london_today(at))
+    trusted = not degraded and state.get('rules_ok') is True and not policy.sync_age(state, at)
+    for item in items:
+        platform = item.get('platform')
+        if holds(item):
+            blocked.append(item)
+            continue
+        if platform in POSTABLE or platform == 'email':
+            drop = item.get('drop_id')
+            matches = [m for m in current if m['drop'] == drop] if drop is not None else current
+            if not trusted or not matches:
+                blocked.append({**item, 'holds': ['RAIL']})
+                continue
+            checked = {**state, 'rail': matches}
+            if (platform in policy.BRAND_CHANNELS and not policy.organic_in_force(checked)
+                    and policy.take_gate({**item, 'whole_match': True}, checked, at)):
+                blocked.append({**item, 'holds': ['RAIL']})
+                continue
+            if policy.errors(item, checked, at) or policy.sensitive_errors(item):
+                blocked.append({**item, 'holds': ['APPROVAL']})
+                continue
+        ready.append(item)
+    return ready, blocked
 
 
 def build(run_id, mode, observed_at, state, items, rulings_file, objectives_list, activity,
@@ -449,7 +475,9 @@ def build(run_id, mode, observed_at, state, items, rulings_file, objectives_list
     `extra_holds` are (code, detail) pairs such as the weekly LIBRARY reconcile (engine/control_center.py)."""
     state = state or {}
     proposals, release_done = [], False
-    for item in [x for x in items if not holds(x)][:max(0, min(3, max_actions))]:
+    at = instant(observed_at)
+    ready, blocked = _review_items(items, state, at, degraded)
+    for item in ready[:max(0, min(3, max_actions))]:
         if item.get('why') == 'release':
             proposals.append(release_proposal()); release_done = True
         else:
@@ -461,10 +489,10 @@ def build(run_id, mode, observed_at, state, items, rulings_file, objectives_list
         if ruling.get('status') == 'pending' and not (unlocks and unlocks <= policy.EXCLUDED):
             proposals.append(ruling_proposal(rid, ruling))
     proposals += [kill_proposal(line) for line in kill_list]
-    entries = gate_holds(state, rulings_file, identity_known)
+    entries = gate_holds(state, rulings_file, identity_known, at)
     entries += [('DATA', reason) for reason in degraded]
     entries += list(extra_holds)
-    hold_list = merge_holds(entries, list(held_items) + [x for x in items if holds(x)])
+    hold_list = merge_holds(entries, list(held_items) + blocked)
     status = 'degraded' if degraded else ('held' if hold_list else 'ready')
     source = {'revision': str(state.get('sha') or 'unknown')[:128],
               'captured_at': state.get('synced_at') or observed_at}
@@ -510,7 +538,8 @@ def ready_creatives(creatives):
     published: proposed behind its wall with the exact words, never sent from here."""
     out = []
     for cid, creative in sorted((creatives or {}).items()):
-        if creative.get('latest_version_status') != 'ready' or not creative.get('versions'):
+        if (creative.get('status') in ('published', 'skipped')
+                or creative.get('latest_version_status') != 'ready' or not creative.get('versions')):
             continue
         item = creative['versions'][-1]['item']
         if not holds(item) and item.get('text'):

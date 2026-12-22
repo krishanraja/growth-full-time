@@ -379,6 +379,10 @@ def classify(decisions, proposals):
                     'sha256': decision['amended_sha256'] if amended else proposal['payload_sha256']}
         out['approved_amended' if amended else 'approved_current'].append(pid)
         out['approved'][pid] = approved
+        # A G2 answer can be a rehearsal verdict. Only actions.compute has the
+        # current show, live mode, expiry and receipt needed for a post reminder.
+        if pid.startswith('fulltime-g2-'):
+            continue
         if approved['stage'] == 'go_live' or proposal.get('wall') in reporting.GO_LIVE_WALLS:
             out['instructions'].append(handcrafted_instruction(proposal, approved))
     return out
@@ -515,7 +519,7 @@ def measurement_lines(local, today, rows=None, directive=None):
     lines = []
     try:
         for row in attribution.objectives(rows or [], today):
-            value = 'missing' if row['value'] is None else f'{row["value"]} people'
+            value = row['availability'] if row['value'] is None else f'{row["value"]} people'
             lines.append(f'North Star reading, {row["key"]}: {value}. {row["reason"] or ""}'.strip())
     except ValueError as error:
         lines.append(f'North Star reading refused: {error}')
@@ -784,8 +788,8 @@ def runner_work(growth, report_mode, dispatched=None, run_id=None, client=None):
                 degraded.append('The source snapshot has no valid capture time.')
             if state.get('rail') is None:
                 degraded.append('The live rail was not read; fulltime.fm did not answer.')
-        state['push'] = state.get('push') or growth.push_gate(state.get('rail'), state)
         today = reporting.london_today()
+        state['push'] = growth.push_gate(state.get('rail'), state, today=today)
         start, end = reporting.week_window(today)[:2]
         measures = scorecard([], start.isoformat(), end.isoformat())
         items = [{'item_id': 'fulltime-' + key, 'platform': 'other', 'why': key, 'text': text}

@@ -15,7 +15,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
-from . import gates, policy
+from . import activation, gates, policy, reporting, spec
 from .clock import LONDON
 from .records import instant
 
@@ -75,18 +75,41 @@ def _next_ruling(rulings):
     return ordered[0] if ordered else None
 
 
-def _unposted(local):
-    """Items of approved G2 asks Krish kept and has not yet posted (no permalink read back)."""
-    ledger, out = gates.verdicts(local), []
+def _unposted(local, today, state, directive, now):
+    """Only unexpired, exact live approvals can become manual posting reminders."""
+    if (not activation.explicitly_active(directive) or activation.local_state() != 'released'
+            or not state or state.get('rules_ok') is not True
+            or policy.sync_age(state, now) or not policy.organic_in_force(state)
+            or (state.get('rulings', {}).get('D7') or {}).get('in_force') is not True):
+        return []
+    rail = policy.current_rail(state.get('rail'), today)
+    if not rail:
+        return []
+    identities = (state.get('brand_identities') or {}).values()
+    out = []
     for _, gate in gates._gates(local):
-        if gate.get('kind') != 'g2' or gate.get('decision') != 'approved':
+        if gate.get('kind') != 'g2' or gate.get('decision') != 'approved' or gate.get('checked') is not True:
             continue
-        pid, sha = gate['proposal']['proposal_id'], gate['proposal']['payload_sha256']
-        rejected = {r.get('creative_id') for r in ledger if r.get('proposal_id') == pid
-                    and r.get('payload_sha256') == sha and r.get('verdict') == 'reject'}
-        held = gate.get('receipts') or {}
-        out += [(pid, cid, channel) for cid, channel in gates._pack_items(gate)
-                if cid not in rejected and cid not in held]
+        proposal = gate['proposal']
+        try:
+            payload = json.loads(proposal['exact_payload'])
+            if (not isinstance(payload, dict) or payload.get('mode') != 'live'
+                    or instant(proposal.get('expires_at')) <= now
+                    or gate.get('approved_payload_sha256') != proposal['payload_sha256']
+                    or reporting.canonical_sha256(payload) != proposal['payload_sha256']):
+                continue
+        except (ValueError, KeyError, TypeError):
+            continue
+        for item in payload['items']:
+            cid, channel = item['creative_id'], item['channel']
+            if cid in (gate.get('receipts') or {}) or not any(
+                    policy.identity_verified(x, spec.CHANNEL_PLATFORM.get(channel), now) for x in identities):
+                continue
+            if item['format_id'] != 'match_ad':
+                take = {**item, 'pundits': item.get('pundits') or [item.get('pundit')]}
+                if policy.take_gate(take, {**state, 'rail': rail}, now):
+                    continue
+            out.append((proposal['proposal_id'], cid, channel))
     return out
 
 
@@ -103,8 +126,8 @@ def compute(local, today, state=None, rulings=None, directive=None, now=None, ow
     krish, engine = [], []
     open_gates = [g for _, g in gates._gates(local) if not g.get('settled_at')]
     for kind, minutes, text in (
-            ('g2', 10, "Answer today's matchday pack in Control Center: Clear posts every item, Change it first "
-                       'gives each item a verdict, Purge rejects them all.'),
+            ('g2', 10, 'Review the matchday pack in Control Center. Clear records a verdict for each item. '
+                       'Proof packs are for review only.'),
             ('g1', 5, "Sign this week's plan (G1) in Control Center, then its credits ask if one follows.")):
         asks = sorted(g['proposal']['proposal_id'] for g in open_gates if g.get('kind') == kind)
         if asks:
@@ -115,7 +138,7 @@ def compute(local, today, state=None, rulings=None, directive=None, now=None, ow
         advice = (rulings[ruling].get('recommendation') or '').strip()
         krish.append({'id': f'ruling-{ruling}', 'kind': 'decision', 'minutes': 2,
                       'text': f'Rule on {ruling} in Control Center: {title}.' + (f' {advice}' if advice else '')})
-    unposted = _unposted(local)
+    unposted = _unposted(local, today, state, directive, now)
     if unposted:
         channels = sorted({c for _, _, c in unposted if c})
         krish.append({'id': 'post-approved', 'kind': 'post', 'minutes': 2 * len(unposted),

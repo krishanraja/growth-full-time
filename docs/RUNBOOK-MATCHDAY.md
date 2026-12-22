@@ -1,10 +1,9 @@
 # Matchday runbook: from a published show to Krish's G2 ask
 
-Status: current, not yet run. The engine is held, and no new show has published
-since the one for 19 October 2026 (read 21 December). First run: the first show
-after Krish releases the hold (NOW.md). One matchday, step by step, on Krish's machine
-(ruling 6). Nothing here posts, sends, schedules or spends: the last step is an
-ask on Krish's list, and he posts by hand in Buffer (ruling 3).
+**Held on 22 December 2026.** Use the [offline check](SHARE-READINESS.md#check-locally-while-held).
+The following steps describe a future authorised session on Krish's machine.
+Neither a saved pack nor a merge can release either hold. G1 and G2 stay
+local today. The current report does not attach those queues.
 
 ## Before the first matchday (once)
 
@@ -27,14 +26,19 @@ ask on Krish's list, and he posts by hand in Buffer (ruling 3).
 3. Write the spec from `specs/examples/synthetic-week.json`, then
    `python3 growth.py spec check FILE` and
    `python3 growth.py spec propose FILE --expires-at <Sunday 23:59 London> --queue`.
-   Krish signs it as G1; the signed copy lands in `local/specs/<week>.signed.json`.
+   Stop at the local queue until the decision route is available. A verified
+   G1 signature is required for the live spec in `local/specs/<week>.signed.json`.
 
 ## The matchday
 
-1. **A show is published.** `python3 growth.py sync`, then
-   `python3 growth.py assets fetch --drop <drop> --pundit <id>`. This writes
-   `local/assets/<drop>/<pundit>/source.json` with the audio, cover and the
-   **published transcript**: every quote and caption comes from it, word for word.
+1. **Verify the show.** For live work, a verified sync must be at most 26 hours
+   old. The match's coverage date must equal yesterday in Europe/London.
+   The Today page can show an archive even after a successful sync. Check
+   the exact drop and every named AI Pundit. Require four of six for
+   whole-match copy. Stop on a failed read or missing current coverage.
+   After these checks, `python3 growth.py assets fetch --drop <drop> --pundit <id>`
+   writes the audio, cover and published transcript to
+   `local/assets/<drop>/<pundit>/source.json`. Quote it word for word.
 2. **Choose the take** (crew/take_writer): one line a fan would send to one named
    mate, 90 characters at most, exact from the transcript, passing COPY.md's take
    test. Note its start and end seconds in the audio.
@@ -81,9 +85,13 @@ ask on Krish's list, and he posts by hand in Buffer (ruling 3).
    the item's own render receipt. A verdict counts toward readiness only when every
    check in `formats/<format_id>/recipe.json` is true and cost and minutes are measured,
    never null.
-10. **The ask:** the next `python3 growth.py cc morning` carries it as G2. Krish
-    answers: Clear posts every item, Change it first gives each item a verdict,
-    Purge rejects them all, Bump keeps it off his list until his next day.
+10. **Stop at review.** A queued pack is local. It has no Control Center
+    delivery receipt. A future live decision needs a verified signature,
+    a fresh rail read, the exact payload digest and an unexpired approval.
+    Live proposals bind `mode: live` in the payload. Leave that field out
+    of the draft. Unmarked packs and proof verdicts carry no permission
+    to post. A change, purge, failed consent check or stale show stops
+    the reminder. Check suppression and opt-outs again before any post.
 11. **After he posts:** `python3 growth.py buffer query --channels FILE` gives the
     read-only `list_posts` query for the Full Time allowlist; run it with the Buffer
     connector, save the reply, then

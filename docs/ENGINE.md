@@ -1,6 +1,6 @@
 # Engine index
 
-Status: current, 21 December 2026. The map a fresh session starts from (6 KB at most). Read only the long document your task needs; where it and the code disagree, the code and its tests are right.
+22 December 2026. Start with [share readiness](SHARE-READINESS.md). The engine is held.
 
 ## What the engine is
 
@@ -12,7 +12,7 @@ By 31 January 2027, most new Full Time listeners arrive because a fan shared an 
 
 ## Rulings of 27 October (Krish), numbered as in AGENTS.md and ENGINE-V2
 
-1. Per take: a post may go once the exact show it links to is published and checked; 4 of 6 only for whole-match posts; D7 first.
+1. Per take: check the exact show for yesterday in London. Whole-match posts need 4 of 6. D7 first.
 2. Reserve every handle; push TikTok, Reels and Shorts daily from one vertical master.
 3. Handcrafted: Krish posts in Buffer. The engine never posts, schedules or writes to Buffer.
 4. Claude plans and orchestrates; Codex makes, never touches network or accounts, never certifies itself.
@@ -49,7 +49,7 @@ Each has `crew/<name>/card.md` (3 KB at most) and a reviewer's `lens.md` (1 KB).
 Built and queued locally (`engine/gates.py`); main's report does not carry them yet, and the engine is held (EXECUTION-PLAN.md, "Follow-ups from the v2 merge").
 
 - G1, each Monday: the weekly spec as a `plan` behind `strategy`, with last week's check-in folded in, then that week's `spend`.
-- G2, each matchday: one handcrafted `post` ask listing every item. Clear is "post it" for all, Purge rejects all, Change it first gives a verdict per item by diff, Bump waits a day.
+- G2, each matchday: a proof verdict never authorises a post. A live item needs current evidence and approval of that exact payload. Krish posts by hand.
 - No questions mid-turn: they go in `open_questions[]` and the session ends at the gate.
 
 ## Sessions

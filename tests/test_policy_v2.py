@@ -428,10 +428,17 @@ class ReleaseEvidenceTests(unittest.TestCase):
             'verified': True, 'fulltime_sha': 'c' * 40, 'decision_heading': heading, 'source_path': 'docs/12-roadmap.md'}}))
 
     def test_sync_records_the_per_take_gate_under_organic(self):
-        returned, saved, md = self.synced(growth.load_rulings(), HEADING, with_md=True)
+        with patch.object(growth, 'london_today', return_value=dt.date(2026, 10, 27)):
+            returned, saved, md = self.synced(growth.load_rulings(), HEADING, with_md=True)
         self.assertTrue(policy.organic_in_force(saved))
         self.assertTrue(saved['push']['per_take'])
         self.assertIn('## Per-take gate (ORGANIC): OPEN', md)
+        with patch.object(growth, 'london_today', return_value=dt.date(2026, 10, 28)):
+            _, later, md = self.synced(growth.load_rulings(), HEADING, with_md=True)
+        self.assertFalse(later['push']['per_take'])
+        self.assertFalse(later['push']['open'])
+        self.assertIn('## Per-take gate (ORGANIC): HOLD', md)
+        self.assertIn('latest listed coverage 2026-10-26', md)
 
     def test_sync_writes_marketing_release_from_the_decision_heading(self):
         heading = '2026-12-01 - Full Time releases'

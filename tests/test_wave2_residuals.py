@@ -12,7 +12,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from engine import audience, control_center, gates, reporting  # noqa: E402
+from engine import audience, control_center, gates  # noqa: E402
 import test_integration_v2 as v2  # noqa: E402
 
 
@@ -86,8 +86,8 @@ class UnknownActionKindsAreRefused(unittest.TestCase):
 class GateReadsOrganicEverywhere(unittest.TestCase):
     def test_runner_and_loop_pass_the_state_to_the_push_gate(self):
         root = Path(__file__).resolve().parents[1]
-        self.assertIn('growth.push_gate(rail, state)', (root / 'engine' / 'runner.py').read_text(encoding='utf-8'))
-        self.assertIn("growth.push_gate(state.get('rail'), state)",
+        self.assertIn('growth.push_gate(rail, state, today=today)', (root / 'engine' / 'runner.py').read_text(encoding='utf-8'))
+        self.assertIn("growth.push_gate(state.get('rail'), state, today=today)",
                       (root / 'engine' / 'control_center.py').read_text(encoding='utf-8'))
 
 

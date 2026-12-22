@@ -112,6 +112,41 @@ def sync_age(state, at=None):
     return ''
 
 
+def current_rail(rail, today):
+    """Published shows for Product's currentCoverageDate, yesterday in London.
+
+    Today can also return its archive. A recent HTTP response says nothing
+    about the age of those matches. Count only distinct, known AI Pundits.
+    """
+    from growth import PUNDITS
+    coverage = (today - dt.timedelta(days=1)).isoformat()
+    current = []
+    for match in rail if isinstance(rail, list) else []:
+        if not isinstance(match, dict) or match.get('date') != coverage:
+            continue
+        drop, shows = match.get('drop'), match.get('pundits')
+        if not isinstance(drop, str) or not drop.strip() or not isinstance(shows, list):
+            continue
+        published = list(dict.fromkeys(p for p in shows if isinstance(p, str) and p in PUNDITS))
+        if published:
+            current.append({**match, 'pundits': published, 'fill': len(published)})
+    return current
+
+
+def coverage_gap(rail, today):
+    """Name both dates so that a recent sync cannot hide old coverage."""
+    if current_rail(rail, today):
+        return ''
+    expected = today - dt.timedelta(days=1)
+    dates = []
+    for match in rail if isinstance(rail, list) else []:
+        stamp = match.get('date') if isinstance(match, dict) else None
+        if isinstance(stamp, str) and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', stamp):
+            dates.append(stamp)
+    latest = f' (latest listed coverage {max(dates)})' if dates else ''
+    return f'no published show verified for {expected}, yesterday in London{latest}'
+
+
 def claims_whole_match(item):
     """The words in the item's text that claim the whole match, or ''."""
     text = item.get('text')
@@ -119,7 +154,7 @@ def claims_whole_match(item):
     return found.group(0) if found else ''
 
 
-def take_gate(item, state):
+def take_gate(item, state, at=None):
     """Why an item fails the per-take gate, or '' when it passes. The sync must be under 26
     hours old. whole_match must say true or false: a missing flag is never read as a per-take
     post, and words that claim the whole match need it true. Its drop_id must be a match on the
@@ -129,7 +164,7 @@ def take_gate(item, state):
     rail = state.get('rail')
     if not isinstance(rail, list):
         return 'the rail was not read, so nothing is promoted blind'
-    stale = sync_age(state)
+    stale = sync_age(state, at)
     if stale:
         return stale
     whole = item.get('whole_match')
@@ -155,12 +190,12 @@ def take_gate(item, state):
     return ''
 
 
-def identity_verified(identity, platform):
+def identity_verified(identity, platform, at=None):
     if not isinstance(identity, dict):
         return False
     try:
         checked = dt.datetime.fromisoformat(identity.get('verified_at', '').replace('Z', '+00:00'))
-        age = dt.datetime.now(dt.timezone.utc) - checked
+        age = (at or dt.datetime.now(dt.timezone.utc)) - checked
         host = urlsplit(identity.get('source_url', '')).hostname or ''
         expected = IDENTITY_HOSTS[platform]
         source_ok = (identity['source_url'].startswith('https://')
@@ -182,7 +217,7 @@ def load_identities(local):
     return data['identities']
 
 
-def errors(item, state=None):
+def errors(item, state=None, at=None):
     state = state or {}
     out = []
     platform = str(item.get('platform', '')).lower()
@@ -201,13 +236,13 @@ def errors(item, state=None):
         if item.get('account_scope') != 'brand':
             out.append('social work requires account_scope brand')
         identity = (state.get('brand_identities') or {}).get(item.get('identity_ref')) or {}
-        verified = identity_verified(identity, platform)
+        verified = identity_verified(identity, platform, at)
         if not verified and 'CHANNEL' not in pending:
             out.append('unverified brand identity must be held for CHANNEL')
         if release_needed(state) and 'RELEASE' not in pending:
             out.append('public acquisition must be held for RELEASE until separately verified')
         if organic_in_force(state):
-            why = take_gate(item, state)
+            why = take_gate(item, state, at)
             if why and 'RAIL' not in pending:
                 out.append(f'public work must be held for RAIL until it passes the per-take gate: {why}')
         elif not any(m.get('fill', 0) >= RAIL_MIN for m in state.get('rail') or []) and 'RAIL' not in pending:
@@ -220,7 +255,7 @@ def errors(item, state=None):
         if not release_open(state) and 'RELEASE' not in pending:
             out.append('a paid test is public acquisition: hold it for RELEASE (ORGANIC opens no paid channel)')
         # The whole-match bar on the ad's own match, from a fresh sync: paid reach onto a thin rail buys churn.
-        why = take_gate({**item, 'whole_match': True}, state)
+        why = take_gate({**item, 'whole_match': True}, state, at)
         if why and 'RAIL' not in pending:
             out.append(f'a paid test must be held for RAIL until its own match has {RAIL_MIN} of 6 AI Pundits '
                        f'on a fresh rail: {why}')

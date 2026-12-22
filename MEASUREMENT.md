@@ -6,7 +6,30 @@ IDs, addresses, contact records, event payloads or transcripts into a metric.
 
 ## The North Star number
 
-What the product must provide for this engine to measure the North Star: one weekly aggregate observation, metric `attributed_new_completers`, in the version 1 export `growth.py metrics` reads (product `fulltime`; fields `metric`, `value`, `source`, `query_ref`, `window_start`, `window_end`, `observed_at` with its timezone, `status`; Monday to Sunday, Europe/London), counting distinct new identities whose first completed show came through a shared link or clip, joined inside full-time from the link's own tags (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content` carrying the creative id, as `growth.py` `tracked()` writes them) to that identity's first actual playback and completion.
+Product supplies one weekly **`attributed_new_completers`** total for Monday
+through Sunday in Europe/London. Count each permitted new listener once in
+the week of their first completed show. Their first visit must carry a
+valid fan token `s`, and the finish must be within seven days of that visit.
+A brand creative in `utm_content` alone belongs to `brand_post_new_listeners`.
+A valid fan token takes precedence when both are present.
+
+[Product owns the join](briefs/2026-10-27-share-attribution.md). Growth reads
+the aggregate. Use the [readiness checkpoint](docs/SHARE-READINESS.md) for
+the dated baseline, ownership and local acceptance checks.
+
+| Input for the requested window | Decision value | How to handle it |
+|---|---|---|
+| Completed query with an explicit measured total of 0 | 0 | A real zero counts even with positive web traffic. |
+| Missing file, empty array, missing total or explicit missing row | `null` | No supported count. Never infer a zero. |
+| Another window, including a set of daily rows | `null` | Report the mismatch. Never add uniques. |
+| Marked stale or older than 48 hours | `null` | Retain the dated receipt in history only. Exactly 48 hours is still current unless marked stale. |
+| Invalid provenance, duplicate row or conflicting version of one capture | Refuse | Keep the last verified history intact and reconcile at source. |
+
+Control Center reads the seven complete London days ending yesterday. Its
+Monday window coincides with the weekly export. For example, on Monday
+21 December 2026 both cover 14–20 December. On Tuesday 22 December the
+rolling window covers 15–21 December. A weekly total cannot fill Tuesday's
+different window even if its capture is less than a day old.
 
 ## Input and observation windows
 
@@ -14,20 +37,23 @@ What the product must provide for this engine to measure the North Star: one wee
 and an observations array. `run --observations FILE` imports it into private
 history. Each observation contains metric, value, source, query_ref,
 window_start, window_end, observed_at and status. Dates are inclusive London
-days written YYYY-MM-DD. A capture is an RFC 3339 time with its offset, such as
-2026-10-26T07:30:00+00:00, read the same way on every Python from 3.9. It comes
-after the window's last London day ended: a reading taken during that day is not
-a whole window and is refused. An optional note explains limitations without
-identifying anyone.
+days written YYYY-MM-DD. Capture `observed_at` after the final day ends in
+London. Include the UTC offset, for example `2026-12-21T07:30:00+00:00`.
+The optional `note` is text. Omit all identifiers, raw fan links, contact
+details and credentials. Use a versioned query reference.
 
-Statuses are measured, missing and stale. Missing values are null. Measured
-zero means the exact query ran successfully and returned zero. Old samples
-retain their dates and become stale after 48 hours. No matching whole-window
-query means missing. Daily or rolling uniques are never added into a week.
-Duplicate metric/window rows within one export are refused; a per-creative
-breakdown row is told apart by its `creative_id`. A subsequent capture updates the
-reading while preserving source history. A reading checks only the rows for its
-own window, so an old row that today's rules refuse never blocks a later window.
+Statuses are `measured`, `missing` and `stale`. A missing observation has
+a null value. A stale source receipt may contain its historical number.
+Only a current measured total can supply a listener decision value.
+The ledger key is metric, start date, end date and optional brand creative ID.
+One export may carry each key once. A later capture adds a version. Repeating
+the same capture adds nothing, including with an equivalent time offset.
+An older receipt cannot supersede a newer capture. Only matching windows
+supply a reading.
+
+Validation and import both refuse duplicate JSON fields. An empty observation
+array has no reading. An explicit import of it stops before touching history
+so the previous count cannot masquerade as a successful new delivery.
 
 For retention measures, include cohort_start, cohort_end and follow_up_through.
 The cohort interval identifies first completions; the observation window and
@@ -56,17 +82,26 @@ journey before calling its output measured.
 | survey_respondents | Distinct eligible respondents to the disappointment question |
 | very_disappointed | Respondents selecting that exact answer; retain denominator and response rate |
 | shares_attempted | Observed share intents; never label this delivered private messages |
-| attributed_new_completers | New completers with supported creative/source attribution; not all private forwards |
+| attributed_new_completers | Distinct first completions within seven days of a first visit with a valid fan token |
+| brand_post_new_listeners | The same completion rule with a brand creative ID and no valid fan token |
+| untokenised_new_listeners | First completions with neither a valid token nor a creative ID on the first visit |
+| shares_created | Fan tokens minted in the window, independent of the number of recipients |
 | wrong_fact_reports | Verified inbound reports in the exact window; absent inbox access is missing |
 | ga4_users, ga4_sessions | GA4's stated users/sessions in its source window, separate from listening outcomes |
 | posthog_active_users, pageviews, events | Coarse source counters, never substitutes for completers |
 | marketing_cash_gbp, model_spend_usd, founder_minutes | Recorded actual usage in the window; missing usage stays unknown |
 
-The source needs edition, drop, AI Pundit, playback-session and coverage-date
-context on actual starts and completions. The existing switch event also fires
-on paused loading and match navigation. It cannot establish comparison.
-Beta membership and initial/current attribution need explicit definitions:
-preserve source and creative tags; do not silently count unrelated traffic.
+Require actual playback of an approved published show ending in the
+player's `listen_completed` event. Exclude bots, unfurlers, previews,
+loads, play intent, failed or incomplete playback and paused switches.
+Replays, duplicate events and further completions by an existing listener
+add no new listener. Two new people can both qualify from one link.
+Resolve edition, drop, AI Pundit and playback context inside Product.
+
+**Same-week return is separate.** Product counts distinct signed-in accounts
+with playback on at least two UTC dates in its trailing seven-day window.
+That can happen without a completion. This figure is neither the acquisition
+count nor the mature-cohort return ratio. Keep it out of the Growth export.
 
 Use `COUNT(DISTINCT identity)` over the requested complete interval, a
 source-local existence join for reachable consent, and cohort-based existence
@@ -109,8 +144,8 @@ two documents say the same thing:
 
 A later share link never changes the first touch: someone who first arrived from
 search and opened a fan's link two days later counts as untokenised, not
-share-arrived. A first finished show means actual playback completion, never a
-switch or a load. The product mints the token, stores the first touch and runs the
+share-arrived. The seven-day boundary is inclusive. A finish one second later does not
+qualify. A first finished show requires actual playback completion. The product mints the token, stores the first touch and runs the
 join inside its own source; the export carries only the weekly count. Until the
 product builds the token and the join, this objective is reported as missing with
 the reason "no product export yet". A new listener whose first touch carried
@@ -150,8 +185,9 @@ first session, and each session, has exactly one source, medium, campaign and
 content within the one window.
 
 **Export shapes.** The product export is a version 1 observation export, as above,
-with these four metrics, and the optional per-creative brand-post rows, for the
-seven complete London days ending yesterday
+with these four metrics and the optional per-creative brand-post rows for
+a complete Monday–Sunday London week. A rolling request needs its own exact
+seven-day query
 (`examples/attribution-export.example.json`, synthetic):
 
 ```json
@@ -192,21 +228,24 @@ it folded rows into `(other)`, is not sent at all, as `engine/ga4.py` refuses it
 sent, it would report hidden creatives as untagged or as zero. The shape has no
 field to carry that limitation, and a file that adds one is refused.
 
-**Objectives.** Control Center receives `attributed_new_completers` and
-`brand_post_new_listeners` for the seven complete London days ending yesterday. A
-measured total row for exactly that week gives the value, with its interval in the
-reason. Otherwise the value is null and the reason says which: no product export
-yet; stale (taken more than 48 hours ago, or marked stale); or window mismatch (an
-export exists, but not for that exact week; other windows are never added into a
-week). Only the listener rows are read. An invalid row for exactly that week
-refuses the reading; an invalid row for another week is left out, so an old row
-never blocks a clean week. Beside the North Star, the reason quotes the week's
-newest untokenised count only when it is measured and no more than 48 hours old;
-otherwise it says missing or stale. `attributed_new_completers` is the one name of
-the North Star in code, objectives, NOW.md and Control Center (2026-11-24); the
-v2 name `share_arrived_new_listeners` was never registered and is retired.
+## Decision report
 
-**The interval rule.** Weekly counts are treated as Poisson. A measured count is
+`engine/attribution.py` computes the fan and brand readings. The protocol
+report registers `attributed_new_completers` and `marketing_cash_gbp`.
+The brand reading travels in activity, alongside the fan reading and separate
+web landings. The fan total is the only listener objective in that report.
+The former key `share_arrived_new_listeners` is retired.
+
+For a measured fan total the reason gives the rough interval. It includes
+the newest untokenised total for that window only when current and measured.
+Other windows, per-creative rows and GA4 never supply the fan total.
+An invalid listener row for the exact window fails validation. A bad row
+from a different week cannot block the current one. A clean runner without
+private history reports missing readings.
+
+## The interval rule
+
+Weekly counts are treated as Poisson. A measured count is
 reported with a rough 95% interval: the count plus or minus twice its square root,
 the low end floored at zero, both to one decimal (0.5 to 9.5 at 5; 35.0 to 63.0 at
 49). Each arm's exposure (what it had to earn its count, such as its number of

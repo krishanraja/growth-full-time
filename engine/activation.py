@@ -32,10 +32,26 @@ def local_state(path=None):
     return value if value in STATES else 'held'
 
 
-def _says_held(value):
-    if value == 'held' or value is True:
-        return True
-    return isinstance(value, dict) and value.get('state') == 'held'
+def _blocks_activation(section):
+    """Older directives omit activation. An explicit, unreadable state cannot grant it."""
+    if 'activation' not in section:
+        return False
+    value = section['activation']
+    state = value.get('state') if isinstance(value, dict) else value
+    return state != 'active'
+
+
+def explicitly_active(payload):
+    """Require affirmative evidence before a saved approval can prompt a post."""
+    if not isinstance(payload, dict) or directive_held(payload):
+        return False
+    body = payload.get('directive')
+    if not isinstance(body, dict):
+        return False
+    constraints = body.get('constraints')
+    return (body.get('held') is False or body.get('status') == 'active'
+            or any(isinstance(section, dict) and 'activation' in section
+                   for section in (payload, body, constraints)))
 
 
 def directive_held(payload):
@@ -46,9 +62,9 @@ def directive_held(payload):
     constraints = body.get('constraints') if isinstance(body.get('constraints'), dict) else {}
     action = body.get('next_action') if isinstance(body.get('next_action'), dict) else {}
     instruction = action.get('instruction')
-    return (_says_held(payload.get('activation')) or _says_held(body.get('activation'))
-            or _says_held(constraints.get('activation')) or body.get('held') is True
-            or body.get('status') == 'held'
+    return (any(_blocks_activation(section) for section in (payload, body, constraints))
+            or payload.get('held') is True or body.get('held') is True
+            or body.get('status') in ('held', 'inactive', 'paused')
             or (action.get('proposal_id') is None and isinstance(instruction, str)
                 and instruction.startswith(HELD_PREFIX)))
 

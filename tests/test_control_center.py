@@ -331,14 +331,22 @@ class DigestAndReportTests(unittest.TestCase):
             {'channel': 'youtube', 'exact_payload': 'Two AI Pundits.', 'target': item['creative_id']}))
 
     def test_ready_creatives_in_history_are_post_proposals_within_the_cap(self):
+        observed = '2026-10-19T05:12:00Z'
+        state = sample_state(synced_at=observed,
+                             rulings={r: {'in_force': True} for r in ('D1', 'D7', 'ORGANIC')},
+                             brand_identities={'yt': {'platform': 'youtube', 'account_scope': 'brand',
+                                                      'verified': True, 'verified_at': observed,
+                                                      'source_url': 'https://www.youtube.com/'}})
+        state['rail'][0].update(date='2026-10-18', pundits=['zen', 'stats'], fill=2)
         ready = {'platform': 'youtube', 'creative_id': 'YT_CLASH_SHORT_C01_H01_V1_20261019',
+                 'drop_id': 'drop1', 'pundits': ['zen', 'stats'], 'whole_match': False, 'identity_ref': 'yt',
                  'account_scope': 'brand', 'text': 'Two AI Pundits, one match.'}
         creatives = {ready['creative_id']: {'latest_version_status': 'ready', 'versions': [{'item': ready}]},
                      'YT_HELD': {'latest_version_status': 'held', 'versions': [{'item': {'text': 'x', 'holds': ['RAIL']}}]}}
         items = reporting.ready_creatives(creatives) + [
             {'item_id': f'fulltime-{k}', 'platform': 'other', 'why': k, 'text': 'An instruction.'}
             for k in ('rail', 'measurement', 'release')]
-        report = reporting.build('fulltime:2026-10-19:daily', 'synthetic', '2026-10-19T05:12:00Z', sample_state(),
+        report = reporting.build('fulltime:2026-10-19:daily', 'synthetic', observed, state,
                                  items, {}, reporting.objectives(dt.date(2026, 10, 19), [], {}), ['A line.'],
                                  held_items=reporting.held_creatives(creatives), identity_known=True)
         self.assertEqual(reporting.schema_errors(report), [])

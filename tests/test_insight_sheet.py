@@ -22,7 +22,7 @@ GOLDEN = ROOT / 'tests' / 'golden' / 'propose-without-insight.json'   # made by 
 # A local checkout of the skill, only from the environment; without it the two tests that read the
 # skill's own files skip, and the synthetic methods tests below still run everywhere.
 SKILL = Path(os.environ['INSIGHT_DESK_SKILL']) if os.environ.get('INSIGHT_DESK_SKILL') else None
-NO_SKILL = 'set INSIGHT_DESK_SKILL to a checkout of ai-harness candidates/insight-desk to run this'
+NO_SKILL = 'set INSIGHT_DESK_SKILL to a checkout of ai-harness skills/insight-desk to run this'
 
 
 def _skill_has(relative):
@@ -167,10 +167,22 @@ class Sheet(unittest.TestCase):
     def test_methods_are_checked_against_a_methods_list(self):
         with tempfile.TemporaryDirectory() as folder:
             methods = insight_sheet.methods_from(synthetic_skill(folder))
-        self.assertEqual(methods, {'instrument-first', 'one-variable-test'})
+        self.assertEqual(methods, {'instrument-first': 'Measurement', 'one-variable-test': 'Measurement'})
         self.assertEqual(insight_sheet.validate(sheet(), state=U4, methods=methods), [])
         value = sheet(ideas=[idea('named-sender', method='made-up-method'), idea('first-listen-join')])
         self.assertTrue(any('made-up-method' in e for e in insight_sheet.validate(value, state=U4, methods=methods)))
+
+    def test_current_methods_and_consult_name_keep_their_checks(self):
+        methods = {'instrument-first': 'Measurement', 'one-variable-test': 'Experiment',
+                   'third': 'Reframe', 'fourth': 'Experiment', 'fifth': 'Borrow'}
+        consult = dict(sheet()['consults'][0], engine='divergence-engine')
+        valid = list(methods)[:3]
+        self.assertEqual(insight_sheet.skill_errors(sheet(consults=[consult], methods_used=valid), methods), [])
+        for used in (None, valid[:2], valid[:2] + [{}], valid + ['third'], valid + ['unknown'],
+                     valid[:2] + ['fourth'], ['third', 'fourth', 'fifth']):
+            with self.subTest(used=used):
+                violations = insight_sheet.skill_errors(sheet(methods_used=used), methods)
+                self.assertTrue(any('methods_used' in e for e in violations))
 
     def test_skill_methods_reads_only_the_environment(self):
         self.assertIsNone(insight_sheet.skill_methods({}))
@@ -178,7 +190,7 @@ class Sheet(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'methods-by-category.md'):
                 insight_sheet.skill_methods({'INSIGHT_DESK_SKILL': folder})
             self.assertEqual(insight_sheet.skill_methods({'INSIGHT_DESK_SKILL': synthetic_skill(folder)}),
-                             {'instrument-first', 'one-variable-test'})
+                             {'instrument-first': 'Measurement', 'one-variable-test': 'Measurement'})
 
     @unittest.skipUnless(_skill_has('references/methods-by-category.md'), NO_SKILL)
     def test_methods_are_checked_against_the_skill_when_a_checkout_is_at_hand(self):
