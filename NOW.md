@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/growth-full-time
 product: Full Time growth engine
-as_of: 2026-12-21
-head: 957a175
+as_of: 2026-12-22
+head: efe9e9c
 lifecycle: building
 production_url: none
 state_doc: README.md
@@ -22,12 +22,13 @@ Full Time's growth engine: it drafts the moves that bring football fans to Full 
 
 Football fans who become Full Time's returning listeners. It proves Mindmake can grow a product with drafted, approved moves at close to no cost.
 
-## Where it is right now (as of 2026-12-21)
+## Where it is right now (as of 2026-12-22)
 
 <!-- north-star-state {"week_of": "2026-12-21", "week_target": 310, "current": null, "current_as_of": "2026-12-21", "current_source": "Not measured: Full Time share links are not yet joined to new listens", "urgency": 4, "urgency_reason": "current number unmeasured"} --> **North Star number: U4, unmeasured.** New listeners this week who arrived through a fan's shared link or clip: unknown, against 310 this week, on the way to 1,250 by 25 January 2027. The 14 December checkpoint (225) passed with no reading. Five weeks are left and nothing counts it yet: full-time must first export one weekly aggregate, `attributed_new_completers` (exact fields in MEASUREMENT.md, "The North Star number").
 
 **Held since October, with no new show to share.** Krish held the engine on 29 October 2026 (Ruling, Krish, 2026-10-29: Not ready means a held activation state). `activation.json` and Control Center both say held, so nothing wakes it, posts, spends or asks. Two things must happen before a release can move the number: Full Time publishes again, and a share can be counted.
 
+- **Nothing the engine copies is stale now.** The protocol copy is Control Center's 1.60.0, and every report says whether it is still the served one. The humour check no longer throws away its one paid call when the model adds an unknown key. The engine is still held, and there is still no new show and no share count. (2026-12-22)
 - **Nothing new to promote.** The newest show covers 19 October 2026 and has one AI Pundit of six; a whole-match post needs four. Read by the GitHub sync (`state/FULLTIME-NOW.md`). (2026-12-21)
 - **Why, probably:** full-time records that the free API-Football plan refuses this season. Its daily ingest took a refusal for an empty day until 22 December, when it began to report one as a failure. Not yet confirmed in its production logs. (2026-12-22)
 - **The count does not exist yet.** Share tokens, the first-touch join and the weekly export are specified in `briefs/2026-10-27-share-attribution.md`; no code in full-time mints or reads a share token. (2026-12-21)
@@ -36,18 +37,19 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 ## What changed recently
 
+- 2026-12-22 Repository sweep: the reading of full-time retries its push when main moves, and is described as about three times a day, not hourly. Links, configuration and both task prompts carry the name growth-full-time; the engine id stays growth-fulltime. The two hosted tasks keep the old prompts until Krish pastes the new ones.
 - 2026-12-21 Documentation sweep: the North Star line moved from the week of 9 November to this week, the README opens with the outcome and the hold, and every open item names whose move it is. The protocol copy's real version (1.38.0, not 1.22.0) is recorded.
 - 2026-12-19 The repository was renamed from growth-fulltime; scripts/ga4-github-setup.sh still limited Google's trust to the old name, and because the workflow's Analytics step may fail without stopping the loop, that read would have failed silently.
 - 2026-12-09 engine/records.py (History.transaction retries on a Windows access-denied error from the lock folder).
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-21): a full-time session restores the daily show. Proof: `state/FULLTIME-NOW.md` lists a match later than 19 October 2026. The step is in full-time's `NOW.md`, "What is next".
+- Next (2026-12-22): a full-time session restores the daily show. Proof: `state/FULLTIME-NOW.md` lists a match later than 19 October 2026. The match data plan refuses this season, so the step waits on Krish choosing a plan or another source; full-time's `NOW.md`, "What is next", has it.
 - Waiting on Krish, not yet filed (a held engine files no asks), open on 2026-12-21: approve `briefs/2026-10-27-share-attribution.md`. A full-time session can then build the count. Clears when the first weekly export gives a number, even zero.
 - Waiting on Krish, open on 2026-12-21, not yet filed: release the hold in `activation.json` and Control Center. The engine's own hold names what makes it ready: four of six AI Pundits on a match, the release decision, D7 consent, attribution, the workspace and D1. Clears when a daily report arrives as live instead of held.
 - Waiting on Krish, open on 2026-12-21, not yet filed: approve `briefs/2026-10-27-decision-log-rulings.md`, so D1 and ORGANIC come into force. Clears when full-time's `docs/12-roadmap.md` carries the heading.
 - Waiting on Krish, open on 2026-12-21, not yet filed: one verdict on Liverpool v8 (three minutes, headphones; `HANDOVER-2026-10-27-CREATIVES.md`). Clears with one word: post, change or bin. The match ad needs three no-edit "post it" verdicts, and has none.
-- North Star check (2026-12-21): recalibration proposed. With no way to count a share, no new show and five weeks left, 1,250 by 25 January 2027 cannot be shown to be reached. Only Krish changes it.
+- North Star check (2026-12-22): recalibration proposed. With no way to count a share, no new show and under five weeks left, 1,250 by 25 January 2027 cannot be shown to be reached. Only Krish changes it.
 
 ## Read next
 
