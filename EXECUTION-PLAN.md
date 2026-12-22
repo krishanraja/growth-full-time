@@ -51,7 +51,7 @@ newest HANDOVER file for exact completion evidence and schedule status.
 | P1 | full-time | Exact-edition sharing/metadata, readable share-image fonts, recipient behaviour and optional permitted way back |
 | P1 | Product owner | Verify an eligible opt-in/inbound tester pool, product inbox coverage and an actual brand identity; record product decisions in their source of truth |
 
-The live rail is in state/FULLTIME-NOW.md, read hourly. On 21 December it had
+The live rail is in state/FULLTIME-NOW.md, read several times a day. On 21 December it had
 four matches with one AI Pundit each, the newest still from 19 October. Promotion
 stays HOLD until a destination meets the four-of-six rail gate and
 all other product, release, identity and consent gates pass. A ready pipeline

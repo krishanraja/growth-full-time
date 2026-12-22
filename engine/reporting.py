@@ -20,7 +20,7 @@ SCHEMA_PATH = ROOT / 'docs' / 'control-center' / 'engine-report.schema.json'
 ENGINE_ID = 'growth-fulltime'
 PRODUCT_SLUG = 'full-time'
 SLUG = 'fulltime'
-REPO_URL = 'https://github.com/krishanraja/growth-fulltime'
+REPO_URL = 'https://github.com/krishanraja/growth-full-time'
 HOLD_ORDER = ['NOT_READY', 'LIBRARY', 'RAIL', 'RELEASE', 'CHANNEL', 'CONSENT', 'DATA', 'ASSETS', 'APPROVAL',
               'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7']
 POSTABLE = policy.BRAND_CHANNELS | {'whatsapp'}

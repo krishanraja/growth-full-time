@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://github.com/krishanraja/growth-fulltime/blob/main/specs/campaign.schema.json",
+  "$id": "https://github.com/krishanraja/growth-full-time/blob/main/specs/campaign.schema.json",
   "title": "Full Time weekly campaign spec 2.0.0",
   "description": "The one artefact Krish signs each matchweek (docs/ENGINE-V2.md, section 1). It carries judgment only. This file describes the shape for people and tooling; engine/spec.py validate() is the enforcement and also refuses what JSON Schema cannot say well: a window start outside the run_id's week, a window of more than 7 days, a channel a format names but the channels list leaves out, a channel the format's recipe has no cut for, an unregistered format, duplicate keys or ranks, and any key at any depth containing do_not, avoid or never (rules belong in invariants/registry.json, not the spec).",
   "type": "object",

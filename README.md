@@ -142,8 +142,8 @@ needs review. Existing renders are reused. Nothing is uploaded.
 private history. Scheduled commands use --require-existing-history. Never silently reset the ledger if a scheduled execution
 cannot access it. Each task ends with the Control Center loop below. No
 workspace run has reached Control Center yet: every report it holds for this
-engine is a GitHub dispatch (checked 12 November 2026). The separate hourly
-GitHub sync only keeps public source state current; its commits are named
+engine is a GitHub dispatch (checked 12 November 2026). The separate
+GitHub sync, scheduled hourly but run by GitHub about three times a day, only keeps public source state current; its commits are named
 `chore(heartbeat): sync full-time <sha>` so the harness reads them as
 automation. Schedule status and task IDs are recorded in the final handover.
 

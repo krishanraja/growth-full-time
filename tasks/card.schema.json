@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://github.com/krishanraja/growth-fulltime/blob/main/tasks/card.schema.json",
+  "$id": "https://github.com/krishanraja/growth-full-time/blob/main/tasks/card.schema.json",
   "title": "Full Time task card",
   "description": "One build or production job for Codex or a fresh Claude session (docs/ENGINE-V2.md, section 6). Saved as tasks/<card_id>.json, at most 6 KB as canonical JSON. This file describes the shape for people and tooling; engine/dispatch.py validate_card() is the enforcement and also refuses what JSON Schema cannot say well: a worktree that is not ../growth-fulltime-wt/<card_id>, a write_allow glob that would match anything under .git (in any letter case, as NTFS reads it), duplicate paths, and a card over 6 KB. guard() then refuses a Codex card when the allowance reading is unknown, more than one hour old, in the future or above 80%, unless Krish approved the spend proposal fulltime-codex-<card_id> (dispatch.spend_proposal) on this exact card and amount.",
   "type": "object",

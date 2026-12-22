@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/KrishanRaja/growth-fulltime/contracts/reporting-v2.schema.json",
+  "$id": "https://github.com/KrishanRaja/growth-full-time/contracts/reporting-v2.schema.json",
   "title": "Full Time growth handoff report, version 2",
   "type": "object",
   "additionalProperties": false,

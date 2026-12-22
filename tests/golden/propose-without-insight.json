@@ -15,7 +15,7 @@
     "evidence": [
       {
         "label": "Campaign spec schema",
-        "url": "https://github.com/krishanraja/growth-fulltime/blob/main/specs/campaign.schema.json"
+        "url": "https://github.com/krishanraja/growth-full-time/blob/main/specs/campaign.schema.json"
       }
     ],
     "close_condition": {

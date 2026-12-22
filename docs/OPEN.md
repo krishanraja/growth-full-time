@@ -51,7 +51,7 @@ with the date when he confirms it, and close the row here in the same commit.
 | Canva fields and the morning_card slots | The Cowork templates name quote, pundit, home, away, score, date, cta; the recipe's slots are fixture_ref, pundits, headline, kicker, caption, link. Map them when `canva_autofill` is built (headline from quote, kicker from the match line) |
 | Kit frames into Drive | `node brand/social-kit/render.js`, then the Librarian files `local/brand-kit/frames/` into `05_Brand-Kit` |
 | Prepaid credits (GET-GOING Step 6) | Switch the paused daily task back on after release (`docs/CREDITS-SESSION.md`); stills first |
-| The protocol copy | Refresh `docs/control-center/` from 1.38.0 before the first run after release (GET-GOING, "Before release") |
+| The protocol copy | Refreshed to 1.60.0 on 22 December. Before the first run after release, read what 1.23.0 to 1.60.0 give a venture engine and adopt only what this engine uses (GET-GOING, "Before release", item 2) |
 
 ## The Librarian (weekly)
 

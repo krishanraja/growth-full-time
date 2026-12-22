@@ -64,7 +64,7 @@ METRICS = {'newUsers': 'new_users', 'sessions': 'sessions', 'engagedSessions': '
 PRINTABLE = re.compile(r'[\x21-\x7e]{8,4096}')
 PROPERTY = re.compile(r'[0-9]{1,20}')
 COUNT = re.compile(r'[0-9]{1,15}')
-USER_AGENT = 'growth-fulltime (+https://github.com/krishanraja/growth-fulltime)'
+USER_AGENT = 'growth-fulltime (+https://github.com/krishanraja/growth-full-time)'
 MESSAGES = {
     'missing_ga4_credentials': 'Google Analytics credentials unavailable: set GA4_CLIENT_ID, GA4_CLIENT_SECRET, '
                                'GA4_REFRESH_TOKEN and GA4_PROPERTY_ID, or run growth.py ga4 authorize '

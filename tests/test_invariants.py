@@ -476,6 +476,10 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(adds, ['state/'])
         self.assertNotIn('git add -A', sync)
         self.assertNotIn('git add .', sync)
+        # Another push to main during a reading never loses it: fetch, replay on top, push again.
+        self.assertRegex(sync, r'for attempt in 1 2 3; do\s+if git push')
+        self.assertIn('git rebase --quiet "origin/$MAIN" || exit 1', sync)
+        self.assertNotIn('--force', sync)
         control = (WORKFLOWS / 'control-center.yml').read_text(encoding='utf-8')
         self.assertNotIn('git push', control)
         self.assertNotIn('contents: write', control)
@@ -492,6 +496,17 @@ class RuleTests(unittest.TestCase):
         self.assertIn('workflows: ["Auto-merge"]', fold)
         self.assertIn("github.event.workflow_run.conclusion == 'success'", fold)
         self.assertEqual(re.findall(r'git add\s+(.+)', fold), ['-A -- NOW.md now-notes docs/history/LOG.md'])
+
+    def test_nothing_that_runs_names_the_repository_by_its_old_name(self):
+        # Renamed on 19 December 2026. engine_id and the growth-fulltime:* namespaces are Control Center's
+        # identifiers and stay; the repository's own address does not.
+        for folder in ('engine', 'config', 'scripts', 'specs', 'tasks', 'contracts', 'creative-system', 'jobs', '.github'):
+            for path in sorted((ROOT / folder).rglob('*')):
+                if path.suffix in ('.py', '.json', '.yml', '.md', '.sh'):
+                    with self.subTest(path=str(path.relative_to(ROOT))):
+                        self.assertNotIn('krishanraja/growth-fulltime', path.read_text(encoding='utf-8').lower())
+        for name in ('growth.py', 'automations.json'):
+            self.assertNotIn('krishanraja/growth-fulltime', (ROOT / name).read_text(encoding='utf-8').lower())
 
     def test_doc20_no_workflow_uploads_an_artifact(self):
         for path in sorted(WORKFLOWS.glob('*.yml')):
