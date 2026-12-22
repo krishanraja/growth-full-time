@@ -5,6 +5,10 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2026-12-22: a pull request labelled `keep` waits for Krish.
+  No ruling changed. AGENTS.md already said so, but `.github/workflows/auto-merge.yml` never read labels, so a
+  green one merged itself. The label now holds it in any letter case, and is read again just before the merge.
+
 - 2026-12-22: the launch-date rule refuses when in doubt.
   No ruling changed. The rule merged in #62 let through dated launches the rule before it refused, such as
   "The podcast launches in January" and "AI Pundit shows for every club launch in January", because it only
