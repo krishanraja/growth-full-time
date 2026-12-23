@@ -1,29 +1,181 @@
 {
   "canon": {
     "AGENTS.md": "e64af6608e93da03",
-    "NOW.md": "593dc10199f362a3",
-    "docs/00-product.md": "86ae76f507b3bf68",
-    "docs/01-brand.md": "f35e85845d0cfe4c",
+    "NOW.md": "5b6abc2a40485b15",
+    "docs/00-product.md": "451d2f512e7a9e4e",
+    "docs/01-brand.md": "3744cc9d7021ccd9",
     "docs/07-marketing.md": "9fdffd71650aa466",
-    "docs/09-growth.md": "08c7e407aac987d0",
-    "docs/11-legal.md": "2f1be33ab83c05cd",
-    "docs/12-roadmap.md": "370a3f99e1b00150",
-    "docs/19-release-state.md": "003a53659fdb8f05",
+    "docs/09-growth.md": "1393e9a1c58797f5",
+    "docs/11-legal.md": "c35fbb274303d9e4",
+    "docs/12-roadmap.md": "cdb5629552708668",
+    "docs/19-release-state.md": "13e6458213ffed61",
     "docs/21-go-to-market-agent.md": "9c2f236d902a0e87",
     "docs/22-vision-and-beta.md": "c13b2c970f887239",
-    "docs/product-state.json": "620736b0821bd2f6"
+    "docs/product-state.json": "ce42929dd1753852"
   },
   "canon_added": [],
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
-    "NOW.md"
+    "NOW.md",
+    "docs/00-product.md",
+    "docs/01-brand.md",
+    "docs/09-growth.md",
+    "docs/11-legal.md",
+    "docs/12-roadmap.md",
+    "docs/19-release-state.md",
+    "docs/product-state.json"
   ],
   "commits": [
     {
-      "date": "2026-12-22T02:13:42Z",
-      "sha": "1cdd416085",
-      "subject": "docs(steward): 2026-12-22 re-stamp head to a543e97"
+      "date": "2026-12-23T22:18:16Z",
+      "sha": "f89bddeb0a",
+      "subject": "Fail a pull request that adds a font Krish banned (#155)"
+    },
+    {
+      "date": "2026-12-23T21:40:20Z",
+      "sha": "63bda8d6b6",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-23T21:40:02Z",
+      "sha": "109b1d4b53",
+      "subject": "Merge Full Time match morning recovery and release documentation (#154)"
+    },
+    {
+      "date": "2026-12-23T21:38:29Z",
+      "sha": "4c47e123e3",
+      "subject": "Record the public coverage check and validate both dated closeout notes"
+    },
+    {
+      "date": "2026-12-23T21:37:07Z",
+      "sha": "4dce6ad639",
+      "subject": "Document match morning verification, release holds and recovery ownership"
+    },
+    {
+      "date": "2026-12-23T05:57:05Z",
+      "sha": "72ceed9c85",
+      "subject": "Keep short-screen scores legible while the player loads"
+    },
+    {
+      "date": "2026-12-23T05:31:43Z",
+      "sha": "032adf046b",
+      "subject": "Keep keyboard focus visible at the edges of the player and tabs"
+    },
+    {
+      "date": "2026-12-23T05:06:22Z",
+      "sha": "6afaa631d5",
+      "subject": "Keep match scores and header tabs legible under both club lights"
+    },
+    {
+      "date": "2026-12-23T04:57:35Z",
+      "sha": "13e76ff446",
+      "subject": "Match spoken club and AI Pundit controls to their visible labels"
+    },
+    {
+      "date": "2026-12-23T04:26:59Z",
+      "sha": "1b4da7c799",
+      "subject": "Recover the same show when a script preload fails in WebKit"
+    },
+    {
+      "date": "2026-12-23T04:15:44Z",
+      "sha": "35fc930820",
+      "subject": "Keep the scoreboard still on Play and send one pulse per press"
+    },
+    {
+      "date": "2026-12-23T03:54:40Z",
+      "sha": "464197fd5d",
+      "subject": "Keep evidence references off public database requests"
+    },
+    {
+      "date": "2026-12-23T03:48:39Z",
+      "sha": "b548c46388",
+      "subject": "Keep raw transcripts, delivery notes and writer metadata out of listener responses"
+    },
+    {
+      "date": "2026-12-23T03:42:29Z",
+      "sha": "407ba25f16",
+      "subject": "Use verified dates and exact tester denominators for the launch decision"
+    },
+    {
+      "date": "2026-12-23T03:42:29Z",
+      "sha": "a85c015367",
+      "subject": "Recheck source permissions and match evidence across editorial steps"
+    },
+    {
+      "date": "2026-12-23T03:38:04Z",
+      "sha": "1709b90433",
+      "subject": "Stop a disputed evaluation before reserving a writer"
+    },
+    {
+      "date": "2026-12-23T03:36:50Z",
+      "sha": "c73bb3fdbe",
+      "subject": "Count only checkable calls, current voices and eligible recordings"
+    },
+    {
+      "date": "2026-12-23T03:26:20Z",
+      "sha": "d86d157cef",
+      "subject": "Document the release hold and checks for two match mornings"
+    },
+    {
+      "date": "2026-12-23T03:18:48Z",
+      "sha": "805c6c56ca",
+      "subject": "Refuse direct daily starts on invalid release dates or unusable media"
+    },
+    {
+      "date": "2026-12-23T03:16:06Z",
+      "sha": "cb1d1601de",
+      "subject": "Retire the recording reservation when the reviewed take becomes public"
+    },
+    {
+      "date": "2026-12-23T03:10:49Z",
+      "sha": "d5053e54aa",
+      "subject": "Verify current originality rights without queuing source text"
+    },
+    {
+      "date": "2026-12-23T02:58:45Z",
+      "sha": "1c7129ff25",
+      "subject": "Reserve missing evaluation scripts once and preserve completed reviews"
+    },
+    {
+      "date": "2026-12-23T02:50:50Z",
+      "sha": "0f03e8e387",
+      "subject": "Keep a private readiness save from replacing a live or paused release"
+    },
+    {
+      "date": "2026-12-23T02:46:47Z",
+      "sha": "ff5690e438",
+      "subject": "Read all evidence pages before counting a launch gate"
+    },
+    {
+      "date": "2026-12-23T02:42:16Z",
+      "sha": "e0443b0374",
+      "subject": "Count current scripts and check the evidence behind a passing rehearsal"
+    },
+    {
+      "date": "2026-12-23T02:31:46Z",
+      "sha": "0e68b327e5",
+      "subject": "Tie the audio readiness report to complete reviews of the current take"
+    },
+    {
+      "date": "2026-12-23T02:17:49Z",
+      "sha": "cbd11df4e3",
+      "subject": "Include the final partial second in the private listening handoff"
+    },
+    {
+      "date": "2026-12-23T02:02:48Z",
+      "sha": "5409c1ca4d",
+      "subject": "Cross-check weekly returns without counting future or guest receipts"
+    },
+    {
+      "date": "2026-12-23T02:00:57Z",
+      "sha": "8f464f10aa",
+      "subject": "Check ten match mornings against an independent calendar in one snapshot"
+    },
+    {
+      "date": "2026-12-23T01:55:28Z",
+      "sha": "cb6ecf8e6b",
+      "subject": "Restore the requested shared link after a paused or unplayed selection"
     }
   ],
   "decisions": [
@@ -56,10 +208,10 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "a543e97df25e1d322009fb9d4be58366ea719822",
+  "previous_sha": "1cdd41608588f3b61c1125e53cea37d927bf83a8",
   "push": {
     "open": false,
-    "why": "no match has 4 of 6 AI Pundits (newest: 1 of 6)"
+    "why": "no published show verified for 2026-12-22, yesterday in London (latest listed coverage 2026-10-19)"
   },
   "rail": [
     {
@@ -131,9 +283,9 @@
     "docs/22-vision-and-beta.md ## The December release bar": "d66cb4f3684f7e42",
     "docs/22-vision-and-beta.md ## The pilot beta": "dca94cccd872cc16",
     "docs/product-state.json claims": "7cedc8282c3b45eb",
-    "docs/product-state.json commercialState": "93b4389fcdd995a9"
+    "docs/product-state.json commercialState": "a54c8da4f66121ea"
   },
-  "rules_ok": true,
+  "rules_ok": false,
   "rulings": {
     "D1": {
       "in_force": false,
@@ -181,6 +333,6 @@
       "status": "pending"
     }
   },
-  "sha": "1cdd41608588f3b61c1125e53cea37d927bf83a8",
-  "synced_at": "2026-12-22T02:16:19+00:00"
+  "sha": "f89bddeb0a86f078cbda7730fc2f17a3b1fcba15",
+  "synced_at": "2026-12-23T23:10:35+00:00"
 }

@@ -1,11 +1,20 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `1cdd416085` and from fulltime.fm on 2026-12-22T02:16:19+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `f89bddeb0a` and from fulltime.fm on 2026-12-23T23:10:35+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
+
+## STOP: Full Time's rules changed
+
+A rules section this engine checks against has changed or is no longer canon. No pack passes until
+a person reads the new words and updates RULES and RULES_BASIS in growth.py (AGENTS.md, rule 2).
+
+| Section | Now | Engine was written for |
+|---|---|---|
+| `docs/product-state.json commercialState` | a54c8da4f66121ea | 93b4389fcdd995a9 |
 
 ## Push gate: HOLD
 
-No match has 4 of 6 AI Pundits (newest: 1 of 6). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
+No published show verified for 2026-12-22, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
 
 ## The rail at fulltime.fm
 
@@ -21,6 +30,13 @@ No match has 4 of 6 AI Pundits (newest: 1 of 6). A push sends fans to a match on
 Read these again before drafting anything:
 
 - changed: `NOW.md`
+- changed: `docs/00-product.md`
+- changed: `docs/01-brand.md`
+- changed: `docs/09-growth.md`
+- changed: `docs/11-legal.md`
+- changed: `docs/12-roadmap.md`
+- changed: `docs/19-release-state.md`
+- changed: `docs/product-state.json`
 
 ## Krish's actions
 
@@ -82,7 +98,36 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `1cdd416085` 2026-12-22 docs(steward): 2026-12-22 re-stamp head to a543e97
+- `f89bddeb0a` 2026-12-23 Fail a pull request that adds a font Krish banned (#155)
+- `63bda8d6b6` 2026-12-23 docs(closeout): fold closeout notes into NOW.md
+- `109b1d4b53` 2026-12-23 Merge Full Time match morning recovery and release documentation (#154)
+- `4c47e123e3` 2026-12-23 Record the public coverage check and validate both dated closeout notes
+- `4dce6ad639` 2026-12-23 Document match morning verification, release holds and recovery ownership
+- `72ceed9c85` 2026-12-23 Keep short-screen scores legible while the player loads
+- `032adf046b` 2026-12-23 Keep keyboard focus visible at the edges of the player and tabs
+- `6afaa631d5` 2026-12-23 Keep match scores and header tabs legible under both club lights
+- `13e76ff446` 2026-12-23 Match spoken club and AI Pundit controls to their visible labels
+- `1b4da7c799` 2026-12-23 Recover the same show when a script preload fails in WebKit
+- `35fc930820` 2026-12-23 Keep the scoreboard still on Play and send one pulse per press
+- `464197fd5d` 2026-12-23 Keep evidence references off public database requests
+- `b548c46388` 2026-12-23 Keep raw transcripts, delivery notes and writer metadata out of listener responses
+- `407ba25f16` 2026-12-23 Use verified dates and exact tester denominators for the launch decision
+- `a85c015367` 2026-12-23 Recheck source permissions and match evidence across editorial steps
+- `1709b90433` 2026-12-23 Stop a disputed evaluation before reserving a writer
+- `c73bb3fdbe` 2026-12-23 Count only checkable calls, current voices and eligible recordings
+- `d86d157cef` 2026-12-23 Document the release hold and checks for two match mornings
+- `805c6c56ca` 2026-12-23 Refuse direct daily starts on invalid release dates or unusable media
+- `cb1d1601de` 2026-12-23 Retire the recording reservation when the reviewed take becomes public
+- `d5053e54aa` 2026-12-23 Verify current originality rights without queuing source text
+- `1c7129ff25` 2026-12-23 Reserve missing evaluation scripts once and preserve completed reviews
+- `0f03e8e387` 2026-12-23 Keep a private readiness save from replacing a live or paused release
+- `ff5690e438` 2026-12-23 Read all evidence pages before counting a launch gate
+- `e0443b0374` 2026-12-23 Count current scripts and check the evidence behind a passing rehearsal
+- `0e68b327e5` 2026-12-23 Tie the audio readiness report to complete reviews of the current take
+- `cbd11df4e3` 2026-12-23 Include the final partial second in the private listening handoff
+- `5409c1ca4d` 2026-12-23 Cross-check weekly returns without counting future or guest receipts
+- `8f464f10aa` 2026-12-23 Check ten match mornings against an independent calendar in one snapshot
+- `cb6ecf8e6b` 2026-12-23 Restore the requested shared link after a paused or unplayed selection
 
 ## Work in flight (open pull requests)
 
