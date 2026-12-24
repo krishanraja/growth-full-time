@@ -18,6 +18,6 @@
   "slots": ["fixture_ref", "pundit_a", "pundit_b", "quote_a", "quote_b", "hook", "caption", "link"],
   "render_steps": ["ffmpeg_row_render", "ffmpeg_cut"],
   "prelive_checks": ["show_published", "two_pundits_published", "link_live", "exact_quote", "copy_checks",
-                     "ai_label", "captions_aligned", "media_hashes", "dimensions"],
+                     "ai_label", "listening_verdict", "captions_aligned", "media_hashes", "dimensions"],
   "cost_class": "zero_generation"
 }

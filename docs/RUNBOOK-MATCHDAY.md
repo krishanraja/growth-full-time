@@ -64,6 +64,9 @@ local today. The current report does not attach those queues.
    `python3 growth.py assets render local/takes/<name>.manifest.json`.
    Output: `local/renders/<creative_id>/<hash>/` (the MP4, SRT, thumbnail and a
    receipt with every hash).
+   A person must have heard the whole source edition. Record what they said in
+   `local/listening/` ([the record](LISTENING-STANDARD.md#the-listening-record));
+   without it Krish's G2 verdict on the clip does not count toward ready.
 7. **Review:** a fresh session that made nothing scores it with the crew lenses and
    COPY.md's rubric (38 of 48 or more, Ethics and Action at 4). Below the bar it is
    held with its reason, never asked.
@@ -81,8 +84,9 @@ local today. The current report does not attach those queues.
    `--context` is `{"<creative_id>": {"unit_cost_gbp": 0.0, "unit_minutes": 12, "checks": {}}}`:
    the measured cost and minutes for each item, and any pre-live check the engine
    cannot see itself. The engine fills the rest: copy and AI label from the pack check,
-   the live-rail checks, and exact quote, dimensions, media hashes and captions from
-   the item's own render receipt. A verdict counts toward readiness only when every
+   the live-rail checks, exact quote, dimensions, media hashes and captions from
+   the item's own render receipt, and the listening verdict from the person's record.
+   A listening verdict typed into `checks` with no record is refused. A verdict counts toward readiness only when every
    check in `formats/<format_id>/recipe.json` is true and cost and minutes are measured,
    never null.
 10. **Stop at review.** A queued pack is local. It has no Control Center

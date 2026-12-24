@@ -221,6 +221,13 @@ class PackShapeTests(unittest.TestCase):
         self.assertTrue(has(errors(take(), second), 'the same asset'))
 
 
+class RulesStopTests(unittest.TestCase):
+    def test_no_matchday_pack_passes_while_full_times_rules_have_changed(self):
+        """growth.check_pack always stopped here; until 24 December 2026 a proof matchday pack did not."""
+        self.assertEqual(errors(take(), st={**state(), 'rules_ok': True}), [])
+        self.assertTrue(has(errors(take(), st={**state(), 'rules_ok': False}), "Full Time's rules changed"))
+
+
 class EarlierAskTests(unittest.TestCase):
     """Never the same asset twice on one channel, and never one creative ID twice, across matchdays."""
 

@@ -18,7 +18,7 @@ import re
 
 from urllib.parse import urlsplit
 
-from . import formats, policy, reporting
+from . import formats, listening, policy, reporting
 from .clock import LONDON
 from .records import atomic_json, instant, now
 
@@ -29,8 +29,9 @@ RECEIPT_FIELDS = ('creative_id', 'channel', 'permalink', 'published_at')
 KINDS = ('g1', 'g2')
 CONTEXT = ('unit_cost_gbp', 'unit_minutes', 'checks')   # measured per item; null while unknown, never guessed
 # The pre-live checks pack.check itself performs. The rest of a recipe's checks (exact
-# quote, captions, dimensions, media hashes, glyphs, listening, realism, spend) are
-# recorded by the production run that did them; a check nobody recorded has not passed.
+# quote, captions, dimensions, media hashes, glyphs, realism, spend) are recorded by the
+# production run that did them; a check nobody recorded has not passed. Listening is read
+# from a person's own record (engine/listening.py), never from what a run typed.
 PACK_CHECKS = {'always': ('copy_checks', 'ai_label'),
                'live_rail': ('show_published', 'link_live', 'today_live', 'no_show_claim', 'two_pundits_published')}
 BOUND = ('format_id', 'lock_version', 'fixture_ref')  # carried in each pack item, so in what Krish decides
@@ -56,7 +57,7 @@ def _number(value):
     return value is None or (type(value) in (int, float) and value >= 0)
 
 
-def _context_errors(kind, proposal, context):
+def _context_errors(kind, proposal, context, local):
     if kind == 'g1':
         return [] if context in (None, {}) else ['a G1 gate carries no item context']
     items = json.loads(proposal['exact_payload'])['items']
@@ -79,6 +80,10 @@ def _context_errors(kind, proposal, context):
         elif not isinstance(row['checks'], dict) or not all(
                 isinstance(k, str) and isinstance(v, bool) for k, v in row['checks'].items()):
             out.append(f'{cid}: checks maps each pre-live check that ran to true or false')
+        elif row['checks'].get(listening.CHECK) is True:
+            # Typed as passed is not enough: a person's record of hearing these bytes must exist.
+            item = next(i for i in items if i['creative_id'] == cid)
+            out += [f'{cid}: {listening.CHECK} is claimed but {why}' for why in listening.missing(local, item)]
     return out
 
 
@@ -92,7 +97,7 @@ def prepare(local, kind, proposal, context=None, checked=False):
     wanted = ('strategy', 'plan') if kind == 'g1' else ('post', None)
     if (proposal.get('wall'), proposal.get('stage')) != wanted:
         raise ValueError(f'a {kind.upper()} gate is a {"plan behind strategy" if kind == "g1" else "post ask"}')
-    errors = _context_errors(kind, proposal, context)
+    errors = _context_errors(kind, proposal, context, local)
     if errors:
         raise ValueError('; '.join(errors))
     if kind == 'g2':

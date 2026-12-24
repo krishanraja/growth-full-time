@@ -11,7 +11,7 @@ Crew card (docs/ENGINE-V2.md, section 3), loaded when a piece carries a voice: `
 - Audible AI disclosure within the first 5 seconds.
 - The listening record: source edition, audio version, exact quote, in and out times, the human verdict and any open hold.
 
-**Lint before acting: `engine.creative_system.System.load_release()`.** The pinned release, its module hashes and its locked audio are verified before anything is composed. A tampered lock is refused, and a missing private baseline refuses to fall back to a chat summary. A human listening verdict must exist for the source audio: `listening_verdict` is a named pre-live check in `formats/match_ad/recipe.json`, but no code reads the verdict yet, so the session holds the piece by hand when it is missing.
+**Lint before acting: `engine.creative_system.System.load_release()`.** The pinned release, its module hashes and its locked audio are verified before anything is composed. A tampered lock is refused, and a missing private baseline refuses to fall back to a chat summary. A human listening verdict must exist for the source audio: `engine.listening.missing()` reads the record, and without it `listening_verdict` has not passed, so no verdict on the piece counts toward ready.
 
 **Measured check after acting: `engine.creative_system.System.artifact_gate()`.** Technical checks never stand in for Krish's review, and his rejection holds even when every check passes. Before live: his listening verdict. Once live: completion rate, from the Measurement Analyst.
 
@@ -19,7 +19,7 @@ Crew card (docs/ENGINE-V2.md, section 3), loaded when a piece carries a voice: `
 
 | Situation | Decision |
 |---|---|
-| No human listening verdict | Hold; ask Krish to listen at G2 |
+| No human listening verdict | Hold; ask a person to hear the whole edition and record what they say |
 | A voice ID or setting differs from the lock | Refused; a change is a new lock version |
 | AI not heard within 5 seconds | Fix the open, then recheck |
 | Every check passes, Krish rejects | Held; his verdict wins |
