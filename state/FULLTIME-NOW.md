@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `ab67339a19` and from fulltime.fm on 2026-12-24T03:25:11+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `f46c68323c` and from fulltime.fm on 2026-12-24T18:53:33+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## STOP: Full Time's rules changed
@@ -29,7 +29,13 @@ No published show verified for 2026-12-23, yesterday in London (latest listed co
 
 Read these again before drafting anything:
 
+- changed: `AGENTS.md`
 - changed: `NOW.md`
+- changed: `docs/00-product.md`
+- changed: `docs/01-brand.md`
+- changed: `docs/12-roadmap.md`
+- changed: `docs/19-release-state.md`
+- changed: `docs/product-state.json`
 
 ## Krish's actions
 
@@ -91,7 +97,10 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `ab67339a19` 2026-12-24 docs(steward): 2026-12-24 re-stamp head, cut Where-it-is-now to eight bullets
+- `f46c68323c` 2026-12-24 docs(closeout): fold closeout notes into NOW.md
+- `713344018a` 2026-12-24 Keep possession the league publishes in tenths, so the scheduled evidence intake can finish (#157)
+- `0fa357f5b7` 2026-12-24 docs(closeout): fold closeout notes into NOW.md
+- `5cce7a3e6d` 2026-12-24 Add the quality manual, prove its checks and correct the current documents (#156)
 
 ## Work in flight (open pull requests)
 

@@ -1,29 +1,50 @@
 {
   "canon": {
-    "AGENTS.md": "e64af6608e93da03",
-    "NOW.md": "dad5f68251238f4d",
-    "docs/00-product.md": "451d2f512e7a9e4e",
-    "docs/01-brand.md": "3744cc9d7021ccd9",
+    "AGENTS.md": "d674d02be2db424d",
+    "NOW.md": "a941441efb9372a6",
+    "docs/00-product.md": "c75cb8563a1479f9",
+    "docs/01-brand.md": "e576c665a24397bc",
     "docs/07-marketing.md": "9fdffd71650aa466",
     "docs/09-growth.md": "1393e9a1c58797f5",
     "docs/11-legal.md": "c35fbb274303d9e4",
-    "docs/12-roadmap.md": "cdb5629552708668",
-    "docs/19-release-state.md": "13e6458213ffed61",
+    "docs/12-roadmap.md": "7eed4b9583eb543c",
+    "docs/19-release-state.md": "f373d9a5f065be25",
     "docs/21-go-to-market-agent.md": "9c2f236d902a0e87",
     "docs/22-vision-and-beta.md": "c13b2c970f887239",
-    "docs/product-state.json": "ce42929dd1753852"
+    "docs/product-state.json": "bc543963b9d71a09"
   },
   "canon_added": [],
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
-    "NOW.md"
+    "AGENTS.md",
+    "NOW.md",
+    "docs/00-product.md",
+    "docs/01-brand.md",
+    "docs/12-roadmap.md",
+    "docs/19-release-state.md",
+    "docs/product-state.json"
   ],
   "commits": [
     {
-      "date": "2026-12-24T00:30:38Z",
-      "sha": "ab67339a19",
-      "subject": "docs(steward): 2026-12-24 re-stamp head, cut Where-it-is-now to eight bullets"
+      "date": "2026-12-24T15:58:01Z",
+      "sha": "f46c68323c",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-24T15:57:47Z",
+      "sha": "713344018a",
+      "subject": "Keep possession the league publishes in tenths, so the scheduled evidence intake can finish (#157)"
+    },
+    {
+      "date": "2026-12-24T14:46:47Z",
+      "sha": "0fa357f5b7",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-24T14:46:33Z",
+      "sha": "5cce7a3e6d",
+      "subject": "Add the quality manual, prove its checks and correct the current documents (#156)"
     }
   ],
   "decisions": [
@@ -56,7 +77,7 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "f89bddeb0a86f078cbda7730fc2f17a3b1fcba15",
+  "previous_sha": "ab67339a19989b4757c7f2866a27d682b11ab1ab",
   "push": {
     "open": false,
     "why": "no published show verified for 2026-12-23, yesterday in London (latest listed coverage 2026-10-19)"
@@ -181,6 +202,6 @@
       "status": "pending"
     }
   },
-  "sha": "ab67339a19989b4757c7f2866a27d682b11ab1ab",
-  "synced_at": "2026-12-24T03:25:11+00:00"
+  "sha": "f46c68323cd88a750ad4293fe353323ae2647d9e",
+  "synced_at": "2026-12-24T18:53:33+00:00"
 }
