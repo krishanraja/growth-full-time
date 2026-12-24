@@ -5,6 +5,14 @@ by the docs steward (`krishanraja/ai-harness`, `docs/steward/RUNBOOK.md`) and by
 hand. Nothing in this file describes current behaviour; `NOW.md` and `README.md` do. Text moved here from
 `NOW.md` keeps its wording verbatim; only its relative links are re-pointed to work from here.
 
+## 2026-12-24
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "Where it is right now":
+
+- **The humour check no longer throws away its one paid call** when the model adds an unknown key. The engine is still held, and there is still no new show and no share count. (2026-12-22)
+
 ## 2026-12-22
 
 Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
