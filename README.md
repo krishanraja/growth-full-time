@@ -57,6 +57,7 @@ Center changes are handoff briefs. Nothing here sends or publishes marketing.
 | The eleven crew cards | `crew/<name>/card.md`, listed in [docs/ENGINE.md](docs/ENGINE.md) |
 | The two jobs | [jobs/morning.md](jobs/morning.md), [jobs/weekly.md](jobs/weekly.md) |
 | Every past failure and its test | [docs/FAILURE-REGISTER.md](docs/FAILURE-REGISTER.md) |
+| Full-time's rules and shows, as last read | [state/FULLTIME-NOW.md](state/FULLTIME-NOW.md) |
 | Numbers | [MEASUREMENT.md](MEASUREMENT.md), [docs/SHARE-READINESS.md](docs/SHARE-READINESS.md), [docs/CLAUDE-ADS.md](docs/CLAUDE-ADS.md) (link audit and test planner), [docs/GA4-ACCESS.md](docs/GA4-ACCESS.md) (the direct readers are unused fallbacks) |
 | Reporting | [docs/CONTROL-CENTER-BRIEF.md](docs/CONTROL-CENTER-BRIEF.md) |
 | Prepaid credits, switched off while held | [docs/CREDITS-SESSION.md](docs/CREDITS-SESSION.md) |

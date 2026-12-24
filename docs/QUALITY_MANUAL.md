@@ -114,7 +114,7 @@ All of these are built and run in tests. Only the reading of full-time runs live
 1. Another full video before a short proof that faces and lips look real. The Arsenal advert was rejected for both (registry R41, R47).
 2. A builder written for one piece. The v6 and v8 mixes ran outside every gate (registry R50).
 3. A rule that only knows the names on its list. The launch rule was written three times on 22 December (3fafc05, 31e3cb0, ff5a0bd).
-4. Counting upkeep as progress. Up to 2d4971f, 70 of 203 commits that are not merges are readings of full-time or folded closeout notes; the last change to `engine/assets.py`, the clip renderer, was 15 November.
+4. Counting upkeep as progress. Up to 2d4971f, 123 of 203 commits that are not merges are readings of full-time or folded closeout notes; the last change to `engine/assets.py`, the clip renderer, was 15 November.
 5. Taking a short audition as approval of a whole edition (Krish's ruling of 22 October, [the standard](LISTENING-STANDARD.md)).
 
 ## Misses that became checks
