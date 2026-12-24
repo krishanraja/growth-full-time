@@ -1,4 +1,5 @@
 import datetime as dt
+import hashlib
 import json
 import shutil
 import tempfile
@@ -70,8 +71,8 @@ EXPIRES = '2026-11-01T20:00:00+00:00'
 
 
 def rail(*drops):
-    return {'rail': [{'drop': d, 'date': '2026-10-31', 'home': 'Rovers', 'away': 'United', 'score': [2, 1],
-                      'pundits': ['doomer'], 'fill': 1} for d in drops]}
+    return {'rules_ok': True, 'rail': [{'drop': d, 'date': '2026-10-31', 'home': 'Rovers', 'away': 'United', 'score': [2, 1],
+                                        'pundits': ['doomer'], 'fill': 1} for d in drops]}
 
 
 def take_on(drop, n):
@@ -85,7 +86,27 @@ def all_checks(format_id='take_clip', skip=()):
     return {name: True for name in formats.recipe(format_id)['prelive_checks'] if name not in skip}
 
 
+def heard(local, item, **change):
+    """The render receipt and the listening record behind one synthetic clip: a person heard
+    the whole source edition (docs/LISTENING-STANDARD.md)."""
+    video = next(m['sha256'] for m in item['media'] if m['kind'] == 'video')
+    source = hashlib.sha256((item['drop_id'] + item['pundit']).encode()).hexdigest()
+    render = Path(local) / 'renders' / item['creative_id'] / 'abcd' / 'render.json'
+    render.parent.mkdir(parents=True, exist_ok=True)
+    render.write_text(json.dumps({'creative_id': item['creative_id'], 'video_sha256': video,
+                                  'segments': [{'audio_sha256': source}]}), encoding='utf-8')
+    record = {'schema_version': 1, 'audio_sha256': source, 'edition': f'{item["drop_id"]}, {item["pundit"]}',
+              'listener': 'person', 'heard': 'whole', 'heard_on': '2026-11-01', 'verdict': 'pass',
+              'words': 'Synthetic: it holds up to the end.', 'holds': [], **change}
+    path = Path(local) / 'listening' / (source + '.json')
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(record), encoding='utf-8')
+    return path
+
+
 def queued_pack(local, day, *items, drops, skip=()):
+    for item in items:
+        heard(local, item)
     built = pack.build(list(items), f'fulltime:{day}:g2', day, rail(*drops), allowlist(), False)
     proposal = pack.proposal(built, EXPIRES)
     context = {i['creative_id']: {'unit_cost_gbp': 0.0, 'unit_minutes': 4, 'checks': all_checks(skip=skip)}

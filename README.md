@@ -38,10 +38,33 @@ Center changes are handoff briefs. Nothing here sends or publishes marketing.
   and urgency on the first line under "Where it is right now" in [NOW.md](NOW.md).
 - **How it works now (engine v2):** [docs/ENGINE.md](docs/ENGINE.md), the 6 KB map a
   fresh session starts from. The approved plan is [docs/ENGINE-V2.md](docs/ENGINE-V2.md).
+- **Before making any part better:** [docs/QUALITY_MANUAL.md](docs/QUALITY_MANUAL.md), its bar, its check and its last result.
 - **What happened last:** [NOW.md](NOW.md), then the two `HANDOVER-2026-10-27-*.md` files.
 - **What waits on Krish today:** `python3 growth.py actions` (`--all` for every step).
 - **Everything open, with its holder:** [docs/OPEN.md](docs/OPEN.md).
 - **One matchday, step by step:** [docs/RUNBOOK-MATCHDAY.md](docs/RUNBOOK-MATCHDAY.md).
+
+### Every current document
+
+| For | Read |
+|---|---|
+| The whole brief and Krish's rulings | [AGENTS.md](AGENTS.md); his changes, dated: [CHANGES.md](CHANGES.md) |
+| The build, step by step | [docs/GET-GOING.md](docs/GET-GOING.md) |
+| Words | [COPY.md](COPY.md), and the source material behind it: [knowledge/README.md](knowledge/README.md) |
+| Sound and voices | [docs/LISTENING-STANDARD.md](docs/LISTENING-STANDARD.md) |
+| Characters and adverts | [creative-system/README.md](creative-system/README.md) |
+| The approved look | [brand/social-kit/README.md](brand/social-kit/README.md) |
+| The eleven crew cards | `crew/<name>/card.md`, listed in [docs/ENGINE.md](docs/ENGINE.md) |
+| The two jobs | [jobs/morning.md](jobs/morning.md), [jobs/weekly.md](jobs/weekly.md) |
+| Every past failure and its test | [docs/FAILURE-REGISTER.md](docs/FAILURE-REGISTER.md) |
+| Full-time's rules and shows, as last read | [state/FULLTIME-NOW.md](state/FULLTIME-NOW.md) |
+| Numbers | [MEASUREMENT.md](MEASUREMENT.md), [docs/SHARE-READINESS.md](docs/SHARE-READINESS.md), [docs/CLAUDE-ADS.md](docs/CLAUDE-ADS.md) (link audit and test planner), [docs/GA4-ACCESS.md](docs/GA4-ACCESS.md) (the direct readers are unused fallbacks) |
+| Reporting | [docs/CONTROL-CENTER-BRIEF.md](docs/CONTROL-CENTER-BRIEF.md) |
+| Prepaid credits, switched off while held | [docs/CREDITS-SESSION.md](docs/CREDITS-SESSION.md) |
+| Handoffs waiting on Krish | [decision log](briefs/2026-10-27-decision-log-rulings.md), [share attribution](briefs/2026-10-27-share-attribution.md), [rail supply](briefs/2026-10-27-rail-supply.md), [Control Center](briefs/2026-10-27-control-center-measurement.md), [Canva kit](briefs/2026-10-27-cowork-canva-brand-kit.md) |
+
+Background only, where AGENTS.md wins: [PLAYBOOK.md](PLAYBOOK.md),
+[EXECUTION-PLAN.md](EXECUTION-PLAN.md) and [BROWSER.md](BROWSER.md).
 
 ### When the engine is released
 

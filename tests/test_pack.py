@@ -23,7 +23,7 @@ def state(rail=None):
             'pundits': ['zen', 'gaffer', 'stats', 'doomer'], 'fill': 4}
     thin = {'drop': 'drop-thin', 'date': '2026-10-31', 'home': 'City', 'away': 'Athletic', 'score': [0, 0],
             'pundits': ['zen'], 'fill': 1}
-    return {'rail': [full, thin] if rail is None else rail}
+    return {'rules_ok': True, 'rail': [full, thin] if rail is None else rail}
 
 
 def entry(identifier, service, channel, scope='brand'):
@@ -219,6 +219,16 @@ class PackShapeTests(unittest.TestCase):
     def test_the_same_asset_never_goes_twice_on_one_channel(self):
         second = take(creative_id='TT_CLASH_CLIP_C01_H01_V2_20261101', master_id='M_OTHER')
         self.assertTrue(has(errors(take(), second), 'the same asset'))
+
+
+class RulesStopTests(unittest.TestCase):
+    def test_no_matchday_pack_passes_while_full_times_rules_have_changed(self):
+        """growth.check_pack always stopped here; until 24 December 2026 a proof matchday pack did not."""
+        self.assertEqual(errors(take()), [])
+        unread = state()
+        del unread['rules_ok']
+        for st in ({**state(), 'rules_ok': False}, unread):
+            self.assertTrue(has(errors(take(), st=st), "Full Time's rules changed"))
 
 
 class EarlierAskTests(unittest.TestCase):

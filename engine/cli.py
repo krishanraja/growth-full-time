@@ -188,7 +188,7 @@ def _run_v2(args, growth):
             raise ValueError('readiness needs --format or --spec')
         return formats.readiness(verdicts, args.format, args.lock)
     if args.command == 'pack':
-        from . import buffer_read, gates, pack, spec
+        from . import buffer_read, gates, listening, pack, spec
         data = _json(args.file)
         campaign, signed = None, False
         if args.spec:
@@ -228,6 +228,7 @@ def _run_v2(args, growth):
             checks.update({name: True for name in ran})
             from .assets import render_checks       # what the item's own render receipt proves
             checks.update(render_checks(growth.LOCAL, item['creative_id'], item.get('media')))
+            checks.update(listening.checks(growth.LOCAL, item))     # what a person recorded hearing
             if item.get('whole_match') is True and source == 'live':
                 checks['whole_match_four_of_six'] = True       # pack.check held it to four of six on the live rail
             elif item.get('whole_match') is False:

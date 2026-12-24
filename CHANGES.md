@@ -5,6 +5,12 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2026-12-24 A clip cannot count toward ready until a person has listened. The engine now reads a recorded
+  listening verdict (`engine/listening.py`, docs/LISTENING-STANDARD.md) and refuses a pack that claims one nobody
+  recorded. A matchday pack is also refused while Full Time's rules have changed and nobody has read them; before,
+  only a daily draft or a live pack was. `take_clip` and `row` name the check in their recipes, as the standard already required, so their public
+  locks change: run `python3 growth.py formats lock` again before writing the next spec. The quality manual is
+  `docs/QUALITY_MANUAL.md`, checked on every pull request. No ruling changed.
 - 2026-12-22 Growth checks the show date and the exact fan-share total before reporting.
   No ruling changed. Both activation holds remain. A new sync cannot make archive coverage
   current, and proof verdicts cannot authorise live posts. Stale counts stay in history

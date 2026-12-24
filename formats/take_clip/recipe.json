@@ -19,6 +19,6 @@
   "slots": ["fixture_ref", "pundit", "quote", "quote_start", "quote_end", "hook", "caption", "link"],
   "render_steps": ["ffmpeg_take_render", "ffmpeg_cut"],
   "prelive_checks": ["show_published", "link_live", "exact_quote", "copy_checks", "ai_label",
-                     "captions_aligned", "media_hashes", "dimensions"],
+                     "listening_verdict", "captions_aligned", "media_hashes", "dimensions"],
   "cost_class": "zero_generation"
 }

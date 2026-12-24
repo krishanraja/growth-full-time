@@ -20,8 +20,9 @@ HANDOVER-*.md, docs/ENGINE.md and MEASUREMENT.md.
    spec passes `spec check` but can never earn readiness,
    then `python3 growth.py spec check FILE` and
    `python3 growth.py spec propose FILE --expires-at <Sunday 23:59 London> --queue`.
-   The Monday loop carries it as the one plan ask. A credits ask (`spend`) follows
-   only after G1 is signed, never beside it.
+   It stays queued locally: the report does not carry G1 yet (EXECUTION-PLAN.md,
+   "Follow-ups from the v2 merge"). When it does, it is the one plan ask, and a
+   credits ask (`spend`) follows only after G1 is signed, never beside it.
 5. **Library:** reconcile Growth Build (`python3 growth.py library reconcile` on a
    fresh listing with its read_at). Files outside the tree, orphans, duplicates and
    misnamed files must be zero, or a LIBRARY hold leads the report. Refresh

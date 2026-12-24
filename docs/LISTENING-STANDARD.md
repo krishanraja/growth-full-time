@@ -10,8 +10,28 @@ The product owns the canonical [spoken production and listening standard](https:
 - Reuse the exact published performance and transcript. A fast, expressive advertisement linked to a stiff product edition overpromises the first listen.
 - Listen to the whole source edition before selecting excerpts. Judge its opening, natural wording, point of view, pace, emphasis and ending. Technical decode, transcript fidelity and loudness checks are necessary but do not certify enjoyment.
 - Record a human listening verdict separately from technical checks. A short audition marked closer does not approve a full episode, a new persona or a promotional release.
-- In private creative review evidence, name the actual source edition/audio version, exact quote, in/out times, listening verdict and unresolved holds. If listening evidence is missing, hold the creative review rather than call it ready.
+- In private creative review evidence, name the actual source edition/audio version, exact quote, in/out times, listening verdict and unresolved holds. If listening evidence is missing, hold the creative review rather than call it ready. The engine reads the record below; without it, no verdict on the clip counts toward ready.
 - Share the persona's own take. Reporter is brisk and wry; Gaffer clipped and candid; Numbers Guy curious and animated; Romantic emotionally invested; Doomer conversational deadpan; Wind-Up gleeful and teasing. These are separate performances, not one host with changed labels.
+
+## The listening record
+
+One private file per audio file: `local/listening/<audio SHA-256>.json`. The SHA-256 is the edition's `audio_sha256` in the clip's render receipt, so one record covers every clip cut from that edition. For a match ad it is the finished ad's own SHA-256. A synthetic example:
+
+```json
+{
+  "schema_version": 1,
+  "audio_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "edition": "synthetic-drop, The Reporter",
+  "listener": "person",
+  "heard": "whole",
+  "heard_on": "2026-11-01",
+  "verdict": "pass",
+  "words": "What the listener said, in their own words.",
+  "holds": []
+}
+```
+
+`listener` is `owner` (Krish) or `person`; a model or a technical check never counts. Anything but `whole`, `pass` and an empty `holds` keeps the check unpassed, and a pack that claims it anyway is refused (`engine/listening.py`). Write a record only from what a person actually said after listening. The file says who listened; it cannot prove it.
 
 ## Boundaries that still apply
 

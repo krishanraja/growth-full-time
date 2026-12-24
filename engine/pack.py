@@ -569,6 +569,9 @@ def check(pack, state, allowlist, today_live, campaign=None, earlier=None):
             out.append(f'run_id is too long: the G2 ask {own[:40]}... needs at most {MAX_ID} characters')
     if not isinstance(allowlist, dict) or allowlist.get('product') != 'fulltime':
         out.append('the Buffer allowlist must be scoped to product "fulltime"')
+    if (state or {}).get('rules_ok') is not True:        # a reading that does not say so is not a pass
+        out.append("Full Time's rules changed, or no reading says they have not (state/FULLTIME-NOW.md, \"STOP\"): "
+                   'a person reads the new words and updates growth.py first')
     if campaign is not None:
         from . import spec
         refused = spec.validate(campaign) if isinstance(campaign, dict) else ['the week spec must be a JSON object']

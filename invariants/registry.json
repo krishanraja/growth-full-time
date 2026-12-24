@@ -259,9 +259,9 @@
    "rule": "Listening problems: dull source audio, a fast ad linked to a stiff edition, an audition taken as approval.",
    "origin": "R29",
    "status": "open",
-   "enforced_by": "engine.creative_system.System.artifact_gate",
-   "test": "tests.test_creative_system.CreativeSystemTests.test_review_absence_holds_change",
-   "remains": "Krish's review is required, but no lint reads a recorded human listening verdict before a take or ad goes to G2; listening_verdict is only a named pre-live check in formats/match_ad/recipe.json."
+   "enforced_by": "engine.listening.missing",
+   "test": "tests.test_listening.ListeningTests.test_an_audition_a_model_a_hold_or_a_fail_never_passes",
+   "remains": "A clip or a match ad now counts only with a recorded human listening verdict (engine/listening.py). Nothing compares an advert with the edition it links to, so a fast ad linked to a stiff edition still needs a person."
   },
   {
    "id": "R30",
@@ -510,10 +510,10 @@
    "id": "DOC07",
    "rule": "The listening standard: listen to the whole edition, keep the human verdict separate, hold when evidence is missing.",
    "origin": "doc rule 7",
-   "status": "open",
-   "enforced_by": "engine.creative_system.System.artifact_gate",
-   "test": "tests.test_creative_system.CreativeSystemTests.test_not_assessed_and_not_applicable_are_not_passes",
-   "remains": "Listening itself is Krish's. No lint holds a take whose listening evidence is missing yet (R29)."
+   "status": "enforced",
+   "enforced_by": "engine.listening.missing",
+   "test": "tests.test_listening.ListeningTests.test_three_post_its_nobody_listened_behind_never_make_a_format_ready",
+   "remains": "The record says who listened and cannot prove it; enjoyment stays a person's call."
   },
   {
    "id": "DOC08",
@@ -558,7 +558,7 @@
    "status": "open",
    "enforced_by": "engine.crew.fixtures_fresh",
    "test": "tests.test_crew.MatchClockTests.test_fixtures_must_be_read_today_in_london",
-   "remains": "The Match Clock's lint is stricter (read today, in London), but no fixtures reader exists for it to check yet."
+   "remains": "The fixtures reader is built (engine/fixtures.py) and stamps read_at, but no command runs this lint: spec check does not call it, so the session must."
   },
   {
    "id": "DOC13",
@@ -1072,6 +1072,24 @@
    "enforced_by": "engine.learning.plan",
    "test": "tests.test_learning.Planning.test_the_planned_weeks_meet_judges_bar_at_the_expected_counts",
    "remains": null
+  },
+  {
+   "id": "INV-RULES-STOP",
+   "rule": "No draft and no matchday pack passes while a rule this engine copied from full-time has changed and nobody has read the new words.",
+   "origin": "AGENTS.md, read before a job, step 2",
+   "status": "enforced",
+   "enforced_by": "engine.pack.check",
+   "test": "tests.test_pack.RulesStopTests.test_no_matchday_pack_passes_while_full_times_rules_have_changed",
+   "remains": null
+  },
+  {
+   "id": "INV-LAUNCH-DATE",
+   "rule": "Public copy never puts a month, season or year on a Full Time launch. A launch beside a date is refused unless it is plainly football's own.",
+   "origin": "pull requests 61, 62 and 63 (22 December 2026)",
+   "status": "enforced",
+   "enforced_by": "engine.launch_copy.names_a_date",
+   "test": "tests.test_launch_copy.LaunchCopyTest.test_an_ordinary_or_disguised_subject_is_refused",
+   "remains": "Softer wordings with no launch word (\"Something new arrives in January\") are not read; a person reads every draft."
   }
  ]
 }

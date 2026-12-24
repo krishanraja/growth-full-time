@@ -104,6 +104,18 @@ class RegistryTests(unittest.TestCase):
         for us in ('organiz', 'recogniz', 'behavior', 'favorite', 'analyz'):
             self.assertNotIn(us, text.lower())
 
+    def test_the_register_counts_match_the_registry(self):
+        """The page said 116 entries and 78 enforced from 27 October to 24 December 2026, when
+        the registry held 119 and 81."""
+        found = re.search(r'\*\*Where it stands:\*\* (\d+) entries\. (\d+) enforced, (\d+) open, (\d+) product items?, '
+                          r'(\d+) owner items?, (\d+) human judgment\.', REGISTER.read_text(encoding='utf-8'))
+        self.assertIsNotNone(found, 'docs/FAILURE-REGISTER.md has no "Where it stands" line')
+        status = [item['status'] for item in self.entries.values()]
+        self.assertEqual([int(n) for n in found.groups()],
+                         [len(status)] + [status.count(s) for s in ('enforced', 'open', 'product_item', 'owner_item',
+                                                                    'human_judgment')],
+                         'update the "Where it stands" line in docs/FAILURE-REGISTER.md to the second list')
+
     def test_the_registry_file_is_plain(self):
         text = invariants.REGISTRY.read_text(encoding='utf-8')
         self.assertNotIn('\u2014', text)
