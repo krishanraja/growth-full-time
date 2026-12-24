@@ -15,7 +15,7 @@ Crew card (docs/ENGINE-V2.md, section 3), loaded when the week's fixtures are ra
 
 **Measured check after acting: `engine.crew.publish_to_pack_minutes()`.** Whole minutes from the edition's `published_at` (from `engine.assets.fetch()`) to the pack being ready. A pack dated before its publish is refused.
 
-**Not built yet.** The fixtures reader (API-Football, football-data.org) does not exist, so the lint has nothing to read until it lands. Until then the session says the fixtures are unread; it never guesses them.
+**The reader.** `python3 growth.py fixtures fetch|import` (`engine/fixtures.py`) saves the week with the time it was read. No command runs the lint for you: check the `read_at` before ranking. With no reading, say the fixtures are unread; never guess them.
 
 **Never.** Rank from memory. Make a post about an old match: a take that misses its window is archived. Read fixtures less often than weekly.
 

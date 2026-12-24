@@ -44,6 +44,7 @@ with the date when he confirms it, and close the row here in the same commit.
 
 | Item | Next step |
 |---|---|
+| Full Time's rules changed | Since the reading of 23 December, 23:10 UTC, `state/FULLTIME-NOW.md` says STOP: `commercialState` in full-time's `docs/product-state.json` changed, and no pack passes. A person reads the new words, then an interactive session updates `RULES` and `RULES_BASIS` in `growth.py` |
 | Proof zero | Take clips with each published edition's real audio, under a proof-mode spec per past week, reviewed, asked as the first G2 (`docs/RUNBOOK-MATCHDAY.md`, "Proof zero") |
 | Caption timing and motion | Word timings to light the current word; the tab blink, seal stamp and cut, as `brand/social-kit/spec.md` specifies |
 | Render steps beyond take_clip | The four recipes are registered and lockable; the steps behind `morning_card` (`canva_autofill`, `canva_export`), `row` and `match_ad` (`tv_mix` and its render) are not built |
