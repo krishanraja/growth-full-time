@@ -113,7 +113,8 @@ class RegistryTests(unittest.TestCase):
         status = [item['status'] for item in self.entries.values()]
         self.assertEqual([int(n) for n in found.groups()],
                          [len(status)] + [status.count(s) for s in ('enforced', 'open', 'product_item', 'owner_item',
-                                                                    'human_judgment')])
+                                                                    'human_judgment')],
+                         'update the "Where it stands" line in docs/FAILURE-REGISTER.md to the second list')
 
     def test_the_registry_file_is_plain(self):
         text = invariants.REGISTRY.read_text(encoding='utf-8')

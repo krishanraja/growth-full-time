@@ -71,8 +71,8 @@ EXPIRES = '2026-11-01T20:00:00+00:00'
 
 
 def rail(*drops):
-    return {'rail': [{'drop': d, 'date': '2026-10-31', 'home': 'Rovers', 'away': 'United', 'score': [2, 1],
-                      'pundits': ['doomer'], 'fill': 1} for d in drops]}
+    return {'rules_ok': True, 'rail': [{'drop': d, 'date': '2026-10-31', 'home': 'Rovers', 'away': 'United', 'score': [2, 1],
+                                        'pundits': ['doomer'], 'fill': 1} for d in drops]}
 
 
 def take_on(drop, n):
