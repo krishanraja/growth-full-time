@@ -210,6 +210,8 @@ krishanraja/strategist, with a thin adapter here, `config/revenue-desk.json`.
    copy) and, for a matchday, `docs/RUNBOOK-MATCHDAY.md`, then the job file.
    `PLAYBOOK.md`, `EXECUTION-PLAN.md` and `BROWSER.md` are background: where they
    disagree with the Engine v2 rulings above, the rulings win.
+   Read `docs/QUALITY_MANUAL.md` before making any part better: its bar, its check
+   and its last result.
    Read `docs/LISTENING-STANDARD.md` before selecting or reviewing audio. A technical audio pass is not a human listening verdict.
 4. Run the requested job. Only `jobs/morning.md` and `jobs/weekly.md` are active.
 
@@ -369,8 +371,8 @@ A session that changes this repository closes out with one note,
 `Changed:`, `Next:` (the single next action), and one line
 `North Star check (YYYY-MM-DD): holds.` (or `recalibration proposed. <why>`).
 `python3 growth.py closeout check` refuses a note the fold cannot place, in the
-self-test and in CI. When the note reaches main, the `fold` job in
-`.github/workflows/check.yml` runs `python3 growth.py closeout fold`, which
+self-test and in CI. When the note reaches main,
+`.github/workflows/closeout-fold.yml` runs `python3 growth.py closeout fold`, which
 writes it into NOW.md, deletes it, and moves NOW.md's oldest lines to
 `docs/history/LOG.md` verbatim to keep NOW.md inside the harness audit's limits.
 ai-harness's repository administration publisher excludes this repository, so

@@ -14,3 +14,6 @@ This repository's North Star is [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md): an a
 
 Read `AGENTS.md` and follow it: it is the whole brief for this repository,
 for any agent (Codex, Claude Code or Cowork).
+
+Before making any part better, read `docs/QUALITY_MANUAL.md`: its bar, its check
+and its last result.

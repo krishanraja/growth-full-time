@@ -15,6 +15,9 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+      # docs/QUALITY_MANUAL.md: its shape, its paths and links, and that a check it says blocks the merge runs here.
+      - run: node scripts/check-quality-manual.mjs --self-test
+      - run: node scripts/check-quality-manual.mjs
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: python3 growth.py --self-test

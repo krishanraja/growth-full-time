@@ -82,4 +82,5 @@ None of these posts, sends, schedules or spends; `--help` gives options.
 - [creative-system/README.md](../creative-system/README.md): characters, voices and visuals.
 - [ENGINE-V2.md](ENGINE-V2.md): the approved v2 plan; [GET-GOING.md](GET-GOING.md): the build steps.
 - [NORTH_STAR.md](NORTH_STAR.md): the ambition.
+- [QUALITY_MANUAL.md](QUALITY_MANUAL.md): read it before making a part better.
 - [RUNBOOK-MATCHDAY.md](RUNBOOK-MATCHDAY.md): one matchday; [OPEN.md](OPEN.md): what is open, and who holds it.
