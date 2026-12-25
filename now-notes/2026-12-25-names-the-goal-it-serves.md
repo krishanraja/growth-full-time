@@ -1,0 +1,3 @@
+Status: The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged.
+Next: Product checks the next scheduled ingest receipt on the corrected code to establish why no current show is available. If the plan excludes this season, the existing source choice remains with Krish. Verify a published show for the previous London day in `state/FULLTIME-NOW.md`.
+North Star check (2026-12-25): recalibration proposed. The target remains 1,250 by 25 January 2027. With no current show and no reconciled share count, progress cannot be verified. Only Krish changes the target.
