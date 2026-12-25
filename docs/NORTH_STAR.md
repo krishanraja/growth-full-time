@@ -10,9 +10,9 @@ Set by Krish on 18 October 2026. It is not reached yet. It is what every session
 
 This repository serves [Full Time's North Star](https://github.com/krishanraja/full-time/blob/main/docs/NORTH_STAR.md). The lines above are this repository's part of it.
 
-Serves: the goal "A dynasty that lasts" in Krish's goals (ai-harness `state/goals.yaml`), and through it the Ikigai's "What the company is worth, sold or held".
+Serves: the goal "He owns a group of companies built to last for generations", which is one of Krish's goals (they are kept in ai-harness `state/goals.yaml`). It finds listeners for Full Time, a football show that is one of Krish's four smaller products, which have to run by themselves. The goal comes from this line of his Ikigai, which is his written purpose, in his own words: "What the company is worth, sold or held."
 
-Job: turn shared clips into new listeners for Full Time.
+Job: turn clips that people share into new listeners for Full Time.
 
 ## The number
 
