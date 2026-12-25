@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "d674d02be2db424d",
-    "NOW.md": "a941441efb9372a6",
+    "NOW.md": "152925f24c5b9751",
     "docs/00-product.md": "c75cb8563a1479f9",
     "docs/01-brand.md": "e576c665a24397bc",
     "docs/07-marketing.md": "9fdffd71650aa466",
@@ -17,34 +17,13 @@
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
-    "AGENTS.md",
-    "NOW.md",
-    "docs/00-product.md",
-    "docs/01-brand.md",
-    "docs/12-roadmap.md",
-    "docs/19-release-state.md",
-    "docs/product-state.json"
+    "NOW.md"
   ],
   "commits": [
     {
-      "date": "2026-12-24T15:58:01Z",
-      "sha": "f46c68323c",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-24T15:57:47Z",
-      "sha": "713344018a",
-      "subject": "Keep possession the league publishes in tenths, so the scheduled evidence intake can finish (#157)"
-    },
-    {
-      "date": "2026-12-24T14:46:47Z",
-      "sha": "0fa357f5b7",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-24T14:46:33Z",
-      "sha": "5cce7a3e6d",
-      "subject": "Add the quality manual, prove its checks and correct the current documents (#156)"
+      "date": "2026-12-25T00:23:01Z",
+      "sha": "7f640a4269",
+      "subject": "docs(steward): 2026-12-25 re-stamp head, correct stale intake wait line"
     }
   ],
   "decisions": [
@@ -77,10 +56,10 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "ab67339a19989b4757c7f2866a27d682b11ab1ab",
+  "previous_sha": "f46c68323cd88a750ad4293fe353323ae2647d9e",
   "push": {
     "open": false,
-    "why": "no published show verified for 2026-12-23, yesterday in London (latest listed coverage 2026-10-19)"
+    "why": "no published show verified for 2026-12-24, yesterday in London (latest listed coverage 2026-10-19)"
   },
   "rail": [
     {
@@ -202,6 +181,6 @@
       "status": "pending"
     }
   },
-  "sha": "f46c68323cd88a750ad4293fe353323ae2647d9e",
-  "synced_at": "2026-12-24T18:53:33+00:00"
+  "sha": "7f640a426916491a4e137574bf66baec7120af58",
+  "synced_at": "2026-12-25T06:20:54+00:00"
 }
