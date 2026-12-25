@@ -11,6 +11,14 @@ Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's l
 
 From "Where it is right now":
 
+- **The launch-date rule now reads who is launching.** Copy that puts a month, season or year on a launch of Full Time or the AI Pundits is refused, exact days and bare months included, and football copy that uses the same words ("City launch a title charge this season") passes. The rule is `engine/launch_copy.py`; it reads common wordings, not every possible one, so the human check before a post still counts. (2026-12-22)
+
+## 2026-12-25
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "Where it is right now":
+
 - **The engine reads Full Time's rules again.** Full-time's change of 21 December, that December will be missed and no new date is set, stopped the sync and every pack until the new words were read. They have been, and copy that names a launch in any other month or year is now refused too. The protocol copy was refreshed the same day; its version is in `docs/control-center/bundle.json`, and each report says whether it is still the served one. (2026-12-22)
 
 ## 2026-12-24
