@@ -5,6 +5,14 @@ by the docs steward (`krishanraja/ai-harness`, `docs/steward/RUNBOOK.md`) and by
 hand. Nothing in this file describes current behaviour; `NOW.md` and `README.md` do. Text moved here from
 `NOW.md` keeps its wording verbatim; only its relative links are re-pointed to work from here.
 
+## 2026-12-25
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "Where it is right now":
+
+- **The engine reads Full Time's rules again.** Full-time's change of 21 December, that December will be missed and no new date is set, stopped the sync and every pack until the new words were read. They have been, and copy that names a launch in any other month or year is now refused too. The protocol copy was refreshed the same day; its version is in `docs/control-center/bundle.json`, and each report says whether it is still the served one. (2026-12-22)
+
 ## 2026-12-24
 
 Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
