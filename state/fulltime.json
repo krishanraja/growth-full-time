@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "d674d02be2db424d",
-    "NOW.md": "a9da7f537a74b8af",
+    "NOW.md": "f2ca56ee7e7f51bf",
     "docs/00-product.md": "c75cb8563a1479f9",
     "docs/01-brand.md": "e576c665a24397bc",
     "docs/07-marketing.md": "9fdffd71650aa466",
@@ -21,14 +21,14 @@
   ],
   "commits": [
     {
-      "date": "2026-12-25T09:18:55Z",
-      "sha": "8a241382de",
+      "date": "2026-12-25T17:14:05Z",
+      "sha": "84f103778f",
       "subject": "docs(closeout): fold closeout notes into NOW.md"
     },
     {
-      "date": "2026-12-25T09:18:35Z",
-      "sha": "0b86ef5b9d",
-      "subject": "docs(north-star): name the goal this repository serves, and its job (#158)"
+      "date": "2026-12-25T17:12:46Z",
+      "sha": "f1401500e5",
+      "subject": "Say what this project is for in plain sentences (#159)"
     }
   ],
   "decisions": [
@@ -61,7 +61,7 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "7f640a426916491a4e137574bf66baec7120af58",
+  "previous_sha": "8a241382def975f210dc52bb17c5a84d3b01f0cd",
   "push": {
     "open": false,
     "why": "no published show verified for 2026-12-24, yesterday in London (latest listed coverage 2026-10-19)"
@@ -186,6 +186,6 @@
       "status": "pending"
     }
   },
-  "sha": "8a241382def975f210dc52bb17c5a84d3b01f0cd",
-  "synced_at": "2026-12-25T14:03:16+00:00"
+  "sha": "84f103778fe00921c5610e7f17310c5ddc00085f",
+  "synced_at": "2026-12-25T19:55:47+00:00"
 }
