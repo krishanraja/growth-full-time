@@ -1,4 +1,4 @@
-// The Switch, revision 1: the still layers of one take_clip (brand/social-kit/README.md).
+// The Switch, revision 2: the still layers of one take_clip (brand/social-kit/README.md).
 //
 //   node brand/social-kit/take_clip.js <instance.json> [--out <folder>]
 //

@@ -5,6 +5,13 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2026-12-25 The social kit is rebuilt as The Switch, revision 2, and waits for Krish's yes. Krish, 25 December
+  2026, on the pictures of Full Time's new look: "The rest you can upgrade". Revision 2 sets names, scores and quotes
+  in Ancizar Serif 700 (upright only), turns the small tracked capital labels into plain sentence-case labels at 28 to
+  36px, draws a dimmed tab as a dark tab, and redraws the thumbnail. He has seen five of its frames and not the row,
+  the variant cut, the mid frame or the grid, so `brand/social-kit/LOCK.json` still holds revision 1 and his October
+  words. Until he sees the whole board and says yes, the kit's lock tests fail and the engine refuses to render; the
+  one step left is in `brand/social-kit/README.md`, "Lock revision 2". No ruling in `rulings.json` changed.
 - 2026-12-24 A clip cannot count toward ready until a person has listened. The engine now reads a recorded
   listening verdict (`engine/listening.py`, docs/LISTENING-STANDARD.md) and refuses a pack that claims one nobody
   recorded. A matchday pack is also refused while Full Time's rules have changed and nobody has read them; before,

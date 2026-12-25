@@ -9,10 +9,10 @@ const fr = (id, scale, label, tags=[]) => {
 };
 const SL = 'sample line', TF = 'template fill, not a published show', BOTH = 'only when both AI Pundits made a show for this match';
 const chRows = ORDER.map(id => { const p = P[id]; const r = ORDER[6 - p.n];
-  return `<tr><td><i class="sw" style="background:${p.paper}"></i></td><td>CH ${p.n}</td><td class="sf"><em>The</em> ${p.name.replace('-', '<span class="hy">-</span>')}</td><td>${id}</td><td>${p.paper}</td><td>CH ${P[r].n}</td><td>${fitName(id, 876, 240)}px</td><td>Send to your mate who <em class="sf">${p.mate}</em></td></tr>`; }).join('');
+  return `<tr><td><i class="sw" style="background:${p.paper}"></i></td><td>CH ${p.n}</td><td class="sf">The ${p.name.replace('-', '<span class="hy">-</span>')}</td><td>${id}</td><td>${p.paper}</td><td>CH ${P[r].n}</td><td>${fitName(id, 876, 240)}px</td><td>Send to your mate who <span class="sf">${p.mate}</span></td></tr>`; }).join('');
 
 const html = `<div class="board">
-<header class="hd"><div class="k">Full Time · social design system</div><h1><em>The</em> Switch, revision 1</h1></header>
+<header class="hd"><h1>The Switch, revision 2</h1><div class="k">Full Time, social design system</div></header>
 
 <section><h2>take_clip · 9:16 · frame 0, mid frame, safe zones, slot map</h2>
 <div class="row">${fr('take_first_zen',.33,'take_clip · frame 0 · CH 1',[SL])}${fr('take_mid',.33,'take_clip · mid frame · CH 1',[SL])}${fr('take_first_safe',.33,'take_clip · frame 0 · safe zones')}${fr('take_slots',.33,'take_clip · frame 0 · slot map')}</div>
@@ -38,19 +38,19 @@ const html = `<div class="board">
 
 <h3>Type scale at 1080 wide</h3>
 <table class="tbl">
-<tr><td>Pundit name</td><td>Instrument Serif 400. px = min(cap, column ÷ name width at 1px). Frame 0: column 876, cap 240. "The" italic at 0.42 × px, never wraps.</td></tr>
-<tr><td>Hook quote</td><td>Instrument Serif. Up to 60 characters: 104px, lh 1.02, 3 lines max. 61 to 90: 88px, lh .99, 4 lines max. Over 90: rejected. Curly quotes added by code.</td></tr>
-<tr><td>Rival quote</td><td>Variant only. Serif italic 58px, 6 words max.</td></tr>
-<tr><td>Mate line</td><td>Label Grotesk 600 caps 20px, line Serif italic 48px (54 on morning_card).</td></tr>
-<tr><td>Match line</td><td>Grotesk 600 36px, 2 lines max. Date label Grotesk 600 caps 20px.</td></tr>
-<tr><td>Score</td><td>Instrument Serif at 0.30 × seal diameter, inside the seal with FULL TIME and dd·mm·yy. Seal 316px on frame 0, 388 on morning_card.</td></tr>
+<tr><td>Pundit name</td><td>Ancizar Serif 700, −0.015em, upright. px = min(cap, column ÷ name width at 1px). Frame 0: column 876, cap 240. "The" at 0.42 × px above it, never wraps; on bands and the thumbnail "The" rides at the name's own size.</td></tr>
+<tr><td>Hook quote</td><td>Ancizar Serif 700. Up to 60 characters: 104px, lh 1.02, 3 lines max. 61 to 90: 88px, lh .99, 4 lines max. Over 90: rejected. Curly quotes added by code.</td></tr>
+<tr><td>Rival quote</td><td>Variant only. Serif 58px, 6 words max.</td></tr>
+<tr><td>Mate line</td><td>One sentence, "Send to your mate who …", Serif 650 at 46px (52 on morning_card).</td></tr>
+<tr><td>Match line</td><td>Grotesk 700 40px, 2 lines max. Date label Grotesk 600, sentence case, 34px.</td></tr>
+<tr><td>Score</td><td>Ancizar Serif 750 at 0.30 × seal diameter, inside the seal with "Full time" (0.088 d) and dd.mm.yy (0.084 d). Seal 316px on frame 0, 388 on morning_card. Thumbnail: score 190px, clubs up to 96px.</td></tr>
 <tr><td>CTA</td><td>Grotesk 700 36 "Pick your channel." over 500 28 "Free pilot beta at fulltime.fm", beside the 68px mark.</td></tr>
-<tr><td>Labels</td><td>Grotesk 600 caps, +0.14em, 20 to 26px. "CH n · AI Pundit" beside every name.</td></tr>
-<tr><td>sample line</td><td>Grotesk 600 caps 20px in ink-3, under the line it marks. Dropped once a real transcript line fills the slot.</td></tr>
+<tr><td>Labels</td><td>Grotesk 600, sentence case, no tracking, 28 to 36px. "CH n, AI Pundit" beside every name.</td></tr>
+<tr><td>sample line</td><td>Grotesk 600, 28 to 34px in cream, under the line it marks. Dropped once a real transcript line fills the slot.</td></tr>
 </table>
 
 <h3>Frame 0 layout (1080 × 1920)</h3>
-<p>Strip x 64, y 250, 876 × 64 on a ground plate. Name + quote + sample tag form one group (name to quote 52px, quote to tag 14px), centred between y 338 and 1066. Seal 316px at x 64, y 1090; beside it at x 410: date label, "Home v Away" (breaks before "v" when over 530px), mate line from y 1250. CTA at y 1426. Cover art band y 1520 to 1920, no text. Variant cut: rival slab y 0 to 620 (rival art 0 to 220, "CH r → CH n", rival name, rival_quote), seam at 620, seal 316 on the seam at x 624, our name column 540 wide.</p>
+<p>Strip x 64, y 250, 876 × 64 on a ground plate. Name + quote + sample tag form one group (name to quote 52px, quote to tag 14px), centred between y 338 and 1066. Seal 316px at x 64, y 1090; beside it at x 410: date label, "Home v Away" (breaks before "v" when over 530px), mate sentence from y 1258. CTA at y 1426. Cover art band y 1520 to 1920, no text. Variant cut: rival slab y 0 to 620 (rival art 0 to 220, "CH r → CH n", rival name, rival_quote), seam at 620, seal 316 on the seam at x 624, our name column 540 wide.</p>
 <h3>Caption style (mid frame)</h3>
 <p>Grotesk 700 64/1.12 on a solid ground plate (x 64 to 940, y 1068 to 1480) over the cover art. Two lines, about 22 characters each, cut at phrase breaks. Said words cream, the current word cream with a 6px underline, words to come at 40%. Under the caption: lime pause glyph, lime progress fill on a 22% cream track, time; then "Made by AI from checked match facts"; then the CTA.</p>
 
@@ -66,7 +66,7 @@ const html = `<div class="board">
 
 <h3>Data truth</h3>
 <ul>
-<li>Strip tab state: <b>lit</b> = this post's AI Pundit; <b>on</b> = shows[] has a show for this match; <b>off</b> (38% opacity on the ground plate) = no show for this match. No match bound (end card, share): all on.</li>
+<li>Strip tab state: <b>lit</b> = this post's AI Pundit; <b>on</b> = shows[] has a show for this match; <b>off</b> (a dark tab, #2B241D, with its number at 72% cream) = no show for this match. No match bound (end card, share): all on.</li>
 <li>Default take_clip frame 0 is single channel. The cut renders only if shows[] holds the rival (7 − n) AND rival_quote is supplied; otherwise code falls back to the default.</li>
 <li>row renders only if shows[] holds both AI Pundits and both lines are real and opposed. Copy: "Who is right? Comment a or b. Send it to the mate who is wrong."</li>
 <li>morning_card headliner must be in shows[]; the other channels show as dimmed tabs, never as shows.</li>

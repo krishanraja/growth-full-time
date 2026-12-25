@@ -1,0 +1,4 @@
+Status: The social kit is rebuilt as The Switch, revision 2 (Ancizar Serif 700 upright, plain sentence-case labels, dark dimmed tabs, a new thumbnail), from the look Krish approved for Full Time from pictures on 25 December 2026 ("The rest you can upgrade"). All 21 frames render with every automatic check passing. It is not locked: Krish has seen five frames and not the row, the variant cut, the mid frame or the grid, so LOCK.json still holds revision 1 and the kit's lock tests fail on purpose (14 in tests/test_social_kit.py, every one the lock refusing spec.md and templates.js).
+Changed: brand/social-kit/templates.js, render.js, board.js, spec.md, README.md, take_clip.js and prepare-assets.mjs; CHANGES.md.
+Next: Show Krish the whole revision 2 board; only after his yes, set LOCK.json to revision 2 with his exact words and update tests/test_social_kit.py, as brand/social-kit/README.md "Lock revision 2" says.
+North Star check (2026-12-25): holds.
