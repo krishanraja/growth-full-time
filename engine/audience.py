@@ -108,7 +108,7 @@ LEAGUE = re.compile(r'premier league|\bepl\b|champions league|europa league|conf
 PERFORMANCE_FIELDS = {'channel', 'post_ref', 'published_at', 'follows', 'shares', 'views', 'comments',
                       'comments_waiting', 'in_playlist', 'source'}
 RANK_KEYS = ('follows', 'shares', 'views')      # the best post gained the most follows, then shares, then views
-TREND_FIELDS = {'platform', 'kind', 'name', 'observed_at', 'source', 'commercial_ok'}
+TREND_FIELDS = {'platform', 'kind', 'name', 'observed_at', 'source', 'commercial_ok', 'clubs'}
 READING_FIELDS = {'channel', 'metric', 'value', 'observed_at', 'source', 'ref', 'account_scope'}
 METRICS = ('followers', 'profile_visits')
 SOURCES = ('platform_analytics', 'manual_entry')
@@ -615,15 +615,24 @@ def _trends_checked(trends, now):
     out = []
     for trend in trends or []:
         if not isinstance(trend, dict) or set(trend) - TREND_FIELDS:
-            raise ValueError('a trend has platform, kind, name, observed_at, source and, for a sound, commercial_ok')
-        if trend.get('platform') not in PLATFORMS or trend.get('kind') not in ('sound', 'hashtag'):
-            raise ValueError('a trend needs a brand platform and a kind of sound or hashtag')
+            raise ValueError('a trend has platform, kind, name, observed_at, source and, for a sound, commercial_ok '
+                             'or, for an argument, clubs')
+        if trend.get('platform') not in PLATFORMS or trend.get('kind') not in ('sound', 'hashtag', 'argument'):
+            raise ValueError('a trend needs a brand platform and a kind of sound, hashtag or argument')
         if not _text(trend.get('name')) or not _text(trend.get('source')):
             raise ValueError('a trend needs its name and the source it was read from')
         if trend['kind'] == 'hashtag' and not TAG.match(trend['name']):
             raise ValueError('a trending hashtag is one word starting "#"')
         if trend['kind'] == 'sound' and type(trend.get('commercial_ok')) is not bool:
             raise ValueError('a trending sound needs commercial_ok: brand accounts use the commercial library only')
+        clubs = trend.get('clubs')
+        if trend['kind'] == 'argument':
+            if len(trend['name']) > 200:
+                raise ValueError('an argument is one plain line of at most 200 characters')
+            if clubs is not None and (not isinstance(clubs, list) or not clubs or not all(_text(c) for c in clubs)):
+                raise ValueError("an argument's clubs are a list of club names")
+        elif clubs is not None:
+            raise ValueError('only an argument names clubs')
         if policy.sensitive_errors(trend):
             raise ValueError('a trend carries credential-like or private content')
         moment = _moment(trend.get('observed_at'), 'observed_at')
@@ -631,6 +640,21 @@ def _trends_checked(trends, now):
                 and not growth.BETTING.search(trend['name'])):
             out.append(dict(trend, observed_at=moment))
     return sorted(out, key=lambda t: (-t['observed_at'].timestamp(), t['name']))
+
+
+def arguments(trends, now=None):
+    """What fans are arguing about now, newest first: each argument once, read in the last 72 hours. A
+    subject only, never a fan's words or name. One that names a real pundit is left out (01-brand)."""
+    real = _growth().LIVING_PUNDITS
+    out, seen = [], set()
+    for trend in _trends_checked(trends, _now(now)):
+        name = ' '.join(trend['name'].split())
+        if trend['kind'] != 'argument' or name.lower() in seen or any(p in name.lower() for p in real):
+            continue
+        seen.add(name.lower())
+        out.append({'name': name, 'clubs': list(trend.get('clubs') or []), 'platform': trend['platform'],
+                    'observed_at': trend['observed_at'].isoformat(), 'source': trend['source']})
+    return out
 
 
 def _item(tactic, platform, what, minutes, gain, action_id=None, must=False):

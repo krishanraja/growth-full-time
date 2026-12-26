@@ -17,8 +17,11 @@ HANDOVER-*.md, docs/ENGINE.md and MEASUREMENT.md.
    no overlapping test, two matchweeks, 20 events per arm and |z| of 2 or more;
    anything less is directional. Underpowered tests stay inconclusive. Read results
    through COPY.md's test record and [the listening standard](../docs/LISTENING-STANDARD.md).
-4. **This week's plan (G1):** `python3 growth.py fixtures fetch` (or import), rank
-   the fixtures, write the spec from last week's `local/specs/*.signed.json` (or
+4. **This week's plan (G1):** save what fans are arguing about (kind `argument`, with
+   its clubs, date and source) in `local/audience/trends.json`: a subject, never a
+   fan's words or name. `python3 growth.py fixtures fetch` (or import) ranks the
+   fixtures with it. `python3 growth.py audience rivals` says which subjects travelled
+   for rival shows; take the subject, never their words or clips. Then write the spec from last week's `local/specs/*.signed.json` (or
    `specs/examples/synthetic-week.json`) and `learnings_applied`, and pin each format's
    `lock_version` with `python3 growth.py formats lock --format <id>`: an `"unlocked"`
    spec passes `spec check` but can never earn readiness,

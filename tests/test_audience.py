@@ -720,7 +720,7 @@ class SafetyTests(unittest.TestCase):
     def test_the_public_surface(self):
         names = sorted(n for n in dir(audience) if not n.startswith('_') and callable(getattr(audience, n))
                        and getattr(getattr(audience, n), '__module__', '') == 'engine.audience')
-        self.assertEqual(names, ['actions_errors', 'daily_plan', 'followers_check', 'gate', 'load_actions',
+        self.assertEqual(names, ['actions_errors', 'arguments', 'daily_plan', 'followers_check', 'gate', 'load_actions',
                                  'profile_checklist', 'refusals'])
 
 
