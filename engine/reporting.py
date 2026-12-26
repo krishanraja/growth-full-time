@@ -26,6 +26,7 @@ HOLD_ORDER = ['NOT_READY', 'LIBRARY', 'RAIL', 'RELEASE', 'CHANNEL', 'CONSENT', '
 POSTABLE = policy.BRAND_CHANNELS | {'whatsapp'}
 GA4_COMPLETERS = 'A Google Analytics row is web landings, never people who finished a show; it is not counted.'
 ENGINE_STATE_VERSION = '1.20.0'
+STAGE_VERSION = '1.1.0'
 GO_LIVE_WALLS = ('send', 'post', 'spend')
 
 
@@ -245,6 +246,16 @@ def objectives(today, rows=None, runs=None, workspace=True):
                                 'the engine has no spend path. Spend outside this engine is not visible to it.',
                                 window)
     return [first, second]
+
+
+def report_version(proposals, credits_spent=()):
+    """The one version choice (EXECUTION-PLAN.md, follow-up 2): the lowest protocol version that carries
+    what this report holds. with_engine_state raises it to 1.20.0 when the directive asks for that."""
+    if credits_spent:
+        return '1.16.0'
+    if any('stage' in p or 'parent_proposal_id' in p for p in proposals):
+        return STAGE_VERSION
+    return '1.0.0'
 
 
 def _proposal(proposal_id, title, why, kind, wall, payload, close_event, reference,
@@ -468,13 +479,15 @@ def _review_items(items, state, at, degraded):
 
 def build(run_id, mode, observed_at, state, items, rulings_file, objectives_list, activity,
           held_items=(), events=(), identity_known=None, kill_list=(), degraded=(), max_actions=3,
-          credits_spent=(), engine_state=None, extra_holds=()):
+          credits_spent=(), engine_state=None, extra_holds=(), gate_proposals=()):
     """The whole protocol report, sealed. `degraded` names sources that were missing. `credits_spent`
     (engine/credits.py Guard) raises the report to 1.16.0 only when this run spent something;
     `engine_state` (1.20.0, engine/engine_state.py) raises it to 1.20.0 only when the directive asked.
-    `extra_holds` are (code, detail) pairs such as the weekly LIBRARY reconcile (engine/control_center.py)."""
+    `extra_holds` are (code, detail) pairs such as the weekly LIBRARY reconcile (engine/control_center.py).
+    `gate_proposals` (engine/gates.py askable) are the weekly plan and then the matchday packs. They come
+    first, because the report keeps ten proposals and his plan must never be the one cut."""
     state = state or {}
-    proposals, release_done = [], False
+    proposals, release_done = list(gate_proposals), False
     at = instant(observed_at)
     ready, blocked = _review_items(items, state, at, degraded)
     for item in ready[:max(0, min(3, max_actions))]:
@@ -496,14 +509,14 @@ def build(run_id, mode, observed_at, state, items, rulings_file, objectives_list
     status = 'degraded' if degraded else ('held' if hold_list else 'ready')
     source = {'revision': str(state.get('sha') or 'unknown')[:128],
               'captured_at': state.get('synced_at') or observed_at}
-    report = {'schema_version': '1.0.0', 'engine_id': ENGINE_ID, 'product_slug': PRODUCT_SLUG,
+    report = {'schema_version': report_version(proposals[:10], credits_spent), 'engine_id': ENGINE_ID,
+              'product_slug': PRODUCT_SLUG,
               'run_id': run_id, 'mode': mode, 'observed_at': observed_at, 'source': source,
               'status': status, 'objectives': objectives_list,
               'activity': [{'line': a[0][:500], 'evidence_url': a[1]} if isinstance(a, tuple)
                            else {'line': a[:500], 'evidence_url': None} for a in activity][:40],
               'proposals': proposals[:10], 'events': list(events)[:40], 'holds': hold_list}
     if credits_spent:
-        report['schema_version'] = '1.16.0'
         report['credits_spent'] = [dict(c) for c in credits_spent][:40]
     return seal(with_engine_state(report, engine_state))
 

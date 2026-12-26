@@ -46,7 +46,7 @@ Each has `crew/<name>/card.md` (3 KB at most) and a reviewer's `lens.md` (1 KB).
 
 ## Gates, one ask at a time on Krish's list
 
-Built and queued locally (`engine/gates.py`); main's report does not carry them yet, and the engine is held (EXECUTION-PLAN.md, "Follow-ups from the v2 merge").
+Queued locally (`engine/gates.py`). A released workspace report carries the plan first, then the packs; the engine is held, so today it carries neither.
 
 - G1, each Monday: the weekly spec as a `plan` behind `strategy`, with last week's check-in folded in, then that week's `spend`.
 - G2, each matchday: a proof verdict never authorises a post. A live item needs current evidence and approval of that exact payload. Krish posts by hand.

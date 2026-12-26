@@ -116,9 +116,8 @@ def queued_pack(local, day, *items, drops, skip=()):
 
 
 def report_with_gates(local):
-    """The queued gates as Krish would answer them. Main's report does not carry them yet
-    (EXECUTION-PLAN.md, follow-ups from the v2 merge, item 1), so the gate loop is proved
-    on the proposals gates.pending() gives, which is what that report would carry."""
+    """The queued gates as Krish would answer them, on the proposals gates.pending() gives.
+    tests/test_release_day.py proves the report that carries them."""
     return {'proposals': gates.pending(local)}
 
 

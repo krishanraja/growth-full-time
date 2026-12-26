@@ -56,9 +56,9 @@ All of these are built and run in tests. Only the reading of full-time runs live
 - **Bar.** Each item carries the exact words, the tracked link and the fingerprint of the file, and its show is still published. A live pack needs a show for yesterday in London. Nothing counts toward ready unless Krish decided it.
 - **Good.** The three-match run in `tests/test_integration_v2.py`, made of invented shows. No real pack is recorded in this repository.
 - **Bad.** Until 22 December a fresh sync could turn a match from the archive into a live request (20c6e67).
-- **Check.** Blocks the merge: `python3 -m unittest discover -s tests -v` runs `tests/test_pack.py`, `tests/test_share_readiness.py` and `tests/test_integration_v2.py`. They do not cover the spend approval or the realism proof on a match ad: a session can still type either as passed.
+- **Check.** Blocks the merge: `python3 -m unittest discover -s tests -v` runs `tests/test_pack.py`, `tests/test_share_readiness.py`, `tests/test_integration_v2.py` and `tests/test_release_day.py`. They do not cover the spend approval or the realism proof on a match ad: a session can still type either as passed.
 - **Judge.** Krish, on one list, with post, change or bin for each item. He did not make it.
-- **Last result.** Never measured. The report to Control Center does not carry packs yet ([EXECUTION-PLAN.md](../EXECUTION-PLAN.md), "Follow-ups from the v2 merge").
+- **Last result.** Never measured with Krish. 26 December: in tests, a released report carries the plan and then the pack, and a held one carries nothing (`tests/test_release_day.py`). No real pack has been asked.
 - **Raise it.** Take the four proof clips through `python3 growth.py pack propose` on Krish's machine. Then make `realism_proof` need a record, the way `engine/listening.py` does for sound.
 - **Stop when.** He answers a pack inside his twenty minutes a day. After that, send fewer items.
 

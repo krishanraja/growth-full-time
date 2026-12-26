@@ -2,8 +2,9 @@
 
 **Held on 22 December 2026.** Use the [offline check](SHARE-READINESS.md#check-locally-while-held).
 The following steps describe a future authorised session on Krish's machine.
-Neither a saved pack nor a merge can release either hold. G1 and G2 stay
-local today. The current report does not attach those queues.
+Neither a saved pack nor a merge can release either hold. While held, G1 and G2
+stay local and the report carries nothing. After release, a workspace report
+(`python3 growth.py cc morning` or `cc weekly`) carries the plan, then the packs.
 
 ## Before the first matchday (once)
 
@@ -26,7 +27,7 @@ local today. The current report does not attach those queues.
 3. Write the spec from `specs/examples/synthetic-week.json`, then
    `python3 growth.py spec check FILE` and
    `python3 growth.py spec propose FILE --expires-at <Sunday 23:59 London> --queue`.
-   Stop at the local queue until the decision route is available. A verified
+   While held, stop there. After release the next workspace report asks it. A verified
    G1 signature is required for the live spec in `local/specs/<week>.signed.json`.
 
 ## The matchday
@@ -89,8 +90,9 @@ local today. The current report does not attach those queues.
    A listening verdict typed into `checks` with no record is refused. A verdict counts toward readiness only when every
    check in `formats/<format_id>/recipe.json` is true and cost and minutes are measured,
    never null.
-10. **Stop at review.** A queued pack is local. It has no Control Center
-    delivery receipt. A future live decision needs a verified signature,
+10. **Stop at review.** A queued pack is local until a released workspace report
+    carries it; the report reads the show, the identity, D7 and the rules again and
+    holds a pack that no longer stands. A live decision needs a verified signature,
     a fresh rail read, the exact payload digest and an unexpired approval.
     Live proposals bind `mode: live` in the payload. Leave that field out
     of the draft. Unmarked packs and proof verdicts carry no permission

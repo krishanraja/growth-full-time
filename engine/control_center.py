@@ -498,7 +498,10 @@ def execute(client, command, run_id, work, since):
         decisions = client.decisions(since)
     except ControlCenterError as error:
         return finish('failed', 'decisions', error.code, delivery['run_id'])
-    summary['decisions'] = classify(decisions, delivery['report']['proposals'])
+    # An ask that ran out since he answered it is not in this report, and Control Center serves an answer once.
+    sent = delivery['report']['proposals']
+    ids = {p['proposal_id'] for p in sent}
+    summary['decisions'] = classify(decisions, sent + [p for p in notes.get('waiting') or [] if p['proposal_id'] not in ids])
     summary['decisions_read_at'] = read_at
     code = notes.get('error_code')
     return finish('failed' if code else 'succeeded', notes.get('phase', 'decisions') if code else 'decisions',
@@ -628,12 +631,23 @@ def held_line(sources):
             'names what would make it ready. The bearer stays valid.')
 
 
-def action_lines(growth, today, state, directive):
+def gate_line(asks):
+    """What this report puts to him from the queue, or how the next one can carry a plan."""
+    plans = [p['proposal_id'] for p in asks['proposals'] if p.get('stage') == 'plan']
+    packs = [p['proposal_id'] for p in asks['proposals'] if p.get('stage') != 'plan']
+    if not plans and not packs:
+        return ('No weekly plan or matchday pack is queued to ask. growth.py spec propose FILE --queue puts the plan '
+                'in the next report.')
+    return ('Asked from the queue, the plan first: ' + ', '.join(plans + packs) + '.')[:500]
+
+
+def action_lines(growth, today, state, directive, asked=None):
     """Krish's actions today and the engine's to-do (engine/actions.py), as activity
     lines. A failure to compute them is said plainly and never stops the report."""
     from . import actions
     try:
-        return actions.lines(actions.compute(growth.LOCAL, today, state, growth.load_rulings(), directive))
+        return actions.lines(actions.compute(growth.LOCAL, today, state, growth.load_rulings(), directive,
+                                             asked=asked))
     except (OSError, ValueError, KeyError, TypeError) as error:
         return [f'Your actions today could not be worked out: {type(error).__name__}.']
 
@@ -703,14 +717,18 @@ def workspace_work(growth, mode, report_mode, offline, observations, require_exi
                                                   (today - dt.timedelta(days=divergent.RECORD_DAYS)).isoformat())
             except (TypeError, ValueError, KeyError, AttributeError) as error:
                 activity.append('divergent-thinker: not consulted (' + type(error).__name__ + ')')
+        asks = {'proposals': [], 'holds': []}
         if not is_held:     # held means no asks of him (Ruling, Krish, 2026-10-29), so no action list either
-            activity += action_lines(growth, today, state, directive)
+            read = state if record.get('rail') is not None else {**state, 'rail': None}   # an unread rail proves no show
+            asks = gates.askable(growth.LOCAL, read, reporting.utc_now())
+            activity.append(gate_line(asks))
+            activity += action_lines(growth, today, state, directive, {p['proposal_id'] for p in asks['proposals']})
         degraded = [] if record.get('rail') is not None else ['The live rail was not read; fulltime.fm did not answer.']
         start = reporting.week_window(today)[0].isoformat()
         objectives_list = reporting.objectives(today, saved['observations'], saved['runs'])
-        gates = (reporting.not_ready_parts(state, objectives_list, identity_known) if is_held
-                 else [a['text'] for a in record['actions']])
-        fields = engine_state.report_fields(directive, today, objectives_list, gates, is_held, acks)
+        limits = (reporting.not_ready_parts(state, objectives_list, identity_known) if is_held
+                  else [a['text'] for a in record['actions']])
+        fields = engine_state.report_fields(directive, today, objectives_list, limits, is_held, acks)
         notes = {'instruction': engine_state.shown(instr)} if instr else {}
         pools = credits.read(directive)
         activity += credits.lines(pools, is_held)
@@ -726,15 +744,20 @@ def workspace_work(growth, mode, report_mode, offline, observations, require_exi
                 objectives_list, activity, events=reporting.publication_events(saved['creatives'], start),
                 identity_known=identity_known, degraded=degraded, engine_state=fields)
             return report, notes
+        notes['waiting'] = gates.pending(growth.LOCAL)
+        in_packs = gates.pack_creatives(growth.LOCAL)
+        ready = [x for x in reporting.ready_creatives(saved['creatives']) + pack['items']
+                 if x.get('creative_id') not in in_packs]
         report = reporting.build(
             reporting.run_id_for(today, kind), report_mode, reporting.iso(reporting.utc_now()), state,
-            reporting.ready_creatives(saved['creatives']) + pack['items'], growth.load_rulings(),
+            ready, growth.load_rulings(),
             objectives_list,
-            activity, held_items=held, events=reporting.publication_events(saved['creatives'], start),
+            activity, held_items=held,
+            events=reporting.publication_events(saved['creatives'], start) + gates.events(growth.LOCAL, start),
             identity_known=identity_known,
             kill_list=record['native_weekly_review']['kill_list'] if mode == 'weekly' else (),
             degraded=degraded, max_actions=max_actions(directive), credits_spent=guard.credits_spent(),
-            engine_state=fields, extra_holds=library_holds)
+            engine_state=fields, extra_holds=library_holds + asks['holds'], gate_proposals=asks['proposals'])
         return report, notes
     return work
 
@@ -797,7 +820,8 @@ def runner_work(growth, report_mode, dispatched=None, run_id=None, client=None):
         gate = state['push']
         activity.append(f'Rail gate {"OPEN" if gate.get("open") else "HOLD"}: {gate.get("why")}.')
         activity.append('Private history, held creatives, brand identity proof and approved aggregates stay in '
-                        'the persistent workspace; this runner reports only what it can see.')
+                        'the persistent workspace, with the queued plan and packs; this runner reports only what '
+                        'it can see.')
         activity += head
         activity += measurement_lines(growth.LOCAL, today, directive=directive)
         if not is_held:     # held means no asks of him (Ruling, Krish, 2026-10-29), so no action list either
