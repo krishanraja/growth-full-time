@@ -1,4 +1,0 @@
-Status: **On release day the weekly plan and the matchday pack can reach Krish's list.** A released workspace report now carries the queued plan first and then the packs, proved only against the local stand-in. A held report still carries no proposals and one NOT_READY hold.
-Changed: The first released report asks for a plan only if one was queued and the run is on Krish's machine, because the runner Control Center wakes cannot see the private queue. `docs/GET-GOING.md`, "Before release", now says so. No ruling changed.
-Next: Product publishes a show for the previous London day and exports the first weekly `attributed_new_completers` total. Here, the open rows of the growth plan in `docs/GET-GOING.md`.
-North Star check (2026-12-26): recalibration proposed. The target remains 1,250 by 25 January 2027. With no current show and no share count, progress cannot be measured. Only Krish changes the target.

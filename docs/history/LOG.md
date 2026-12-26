@@ -11,6 +11,14 @@ Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's l
 
 From "Where it is right now":
 
+- A green pull request labelled `keep` no longer merges itself here. Until today `auto-merge.yml` never read labels, so one Krish had labelled to wait would have merged as soon as its checks passed. The label counts in any letter case, and it is read again just before the merge. Nothing about the engine or its hold changed. (2026-12-22)
+
+## 2026-12-26
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "Where it is right now":
+
 - **The launch-date rule refuses when in doubt.** Any launch, full release, "go live" or "open to everyone" beside a month, season or year is refused unless it is plainly football's: a club, a kit, a stand, a fixture list, an attack or a title charge. This replaces the rule merged earlier the same day, which let "The podcast launches in January" and "AI Pundit shows for every club launch in January" through. Some football copy is refused as the price ("The sponsor launches a boot in January"); reword it. The rule is `engine/launch_copy.py`, and a person still reads every draft. (2026-12-22)
 
 ## 2026-12-25
