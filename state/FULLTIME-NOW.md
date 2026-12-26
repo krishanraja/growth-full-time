@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `84f103778f` and from fulltime.fm on 2026-12-25T19:55:47+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `8d50a83776` and from fulltime.fm on 2026-12-26T06:08:14+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## STOP: Full Time's rules changed
@@ -14,7 +14,7 @@ a person reads the new words and updates RULES and RULES_BASIS in growth.py (AGE
 
 ## Push gate: HOLD
 
-No published show verified for 2026-12-24, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
+No published show verified for 2026-12-25, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
 
 ## The rail at fulltime.fm
 
@@ -29,6 +29,7 @@ No published show verified for 2026-12-24, yesterday in London (latest listed co
 
 Read these again before drafting anything:
 
+- changed: `AGENTS.md`
 - changed: `NOW.md`
 
 ## Krish's actions
@@ -91,8 +92,8 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `84f103778f` 2026-12-25 docs(closeout): fold closeout notes into NOW.md
-- `f1401500e5` 2026-12-25 Say what this project is for in plain sentences (#159)
+- `8d50a83776` 2026-12-26 docs(canon): sync the canon block to v2026.12.25.4 (#160)
+- `d58c335d5a` 2026-12-26 docs(steward): 2026-12-26 re-stamp head, fix NOW.md audit
 
 ## Work in flight (open pull requests)
 

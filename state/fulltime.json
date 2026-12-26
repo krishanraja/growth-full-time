@@ -1,7 +1,7 @@
 {
   "canon": {
-    "AGENTS.md": "d674d02be2db424d",
-    "NOW.md": "f2ca56ee7e7f51bf",
+    "AGENTS.md": "3597d1dc23e29f06",
+    "NOW.md": "5c6ae586f0b0159a",
     "docs/00-product.md": "c75cb8563a1479f9",
     "docs/01-brand.md": "e576c665a24397bc",
     "docs/07-marketing.md": "9fdffd71650aa466",
@@ -17,18 +17,19 @@
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
+    "AGENTS.md",
     "NOW.md"
   ],
   "commits": [
     {
-      "date": "2026-12-25T17:14:05Z",
-      "sha": "84f103778f",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
+      "date": "2026-12-26T00:35:10Z",
+      "sha": "8d50a83776",
+      "subject": "docs(canon): sync the canon block to v2026.12.25.4 (#160)"
     },
     {
-      "date": "2026-12-25T17:12:46Z",
-      "sha": "f1401500e5",
-      "subject": "Say what this project is for in plain sentences (#159)"
+      "date": "2026-12-26T00:15:32Z",
+      "sha": "d58c335d5a",
+      "subject": "docs(steward): 2026-12-26 re-stamp head, fix NOW.md audit"
     }
   ],
   "decisions": [
@@ -61,10 +62,10 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "8a241382def975f210dc52bb17c5a84d3b01f0cd",
+  "previous_sha": "84f103778fe00921c5610e7f17310c5ddc00085f",
   "push": {
     "open": false,
-    "why": "no published show verified for 2026-12-24, yesterday in London (latest listed coverage 2026-10-19)"
+    "why": "no published show verified for 2026-12-25, yesterday in London (latest listed coverage 2026-10-19)"
   },
   "rail": [
     {
@@ -186,6 +187,6 @@
       "status": "pending"
     }
   },
-  "sha": "84f103778fe00921c5610e7f17310c5ddc00085f",
-  "synced_at": "2026-12-25T19:55:47+00:00"
+  "sha": "8d50a83776e681cfd57da6ef2f19123e9b227de0",
+  "synced_at": "2026-12-26T06:08:14+00:00"
 }
