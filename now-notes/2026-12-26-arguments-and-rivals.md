@@ -1,4 +1,0 @@
-Status: **The two watches are built and have nothing to read yet.** `python3 growth.py audience arguments` lists what fans are arguing about, and the week's fixtures are ranked by it after the derbies. `python3 growth.py audience rivals` says which rival posts travelled at twice that show's usual or more. Both read files saved by hand; neither reads the network, posts or asks.
-Changed: The `row` render step (F5a) was left, because it assumes two AI Pundits on one match and Krish is still deciding what the show should be.
-Next: Krish decides the show format; then F5a is built or dropped. Product publishes a show for the previous London day and exports the first weekly totals.
-North Star check (2026-12-26): recalibration proposed. The target remains 1,250 by 25 January 2027. With no current show and no share count, progress cannot be measured. Only Krish changes the target.

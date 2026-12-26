@@ -11,6 +11,14 @@ Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's l
 
 From "Where it is right now":
 
+- **Held in Growth and Control Center.** The latest verified show covers 19 October. The fan-share count is still unknown. [Share readiness](https://github.com/krishanraja/growth-full-time/blob/main/docs/SHARE-READINESS.md) records the evidence, the offline check and Product's acceptance cases. (2026-12-22)
+
+## 2026-12-26
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "Where it is right now":
+
 - The humour reads install working code again. humour-engine deleted an old build folder on 22 December, and pip then packaged the old copy still sitting in the commit this repository pinned, so the reader could not load. The pin is now ec752c3, which has no build folder. The readiness check now tries the reader itself, not only the package name. (2026-12-22)
 
 ## 2026-12-26
