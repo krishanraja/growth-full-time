@@ -169,7 +169,7 @@ function takeMid(d){
   h += strip({lit:id, m});
   h += `<div class="abs" style="left:64px;top:346px;width:640px"><div class="cap t" style="font-size:28px">CH ${P[id].n}, AI Pundit</div>
     <div class="serif t" style="font-size:68px;line-height:1;margin-top:10px;white-space:nowrap">${theName(id)}</div>
-    <div class="t" style="font:600 26px/1.2 var(--sans);margin-top:14px;white-space:nowrap;opacity:.92">${m.home} v ${m.away}, ${day(m.date)}</div></div>`;
+    <div class="t" style="font:600 28px/1.2 var(--sans);margin-top:14px;white-space:nowrap">${m.home} v ${m.away}, ${day(m.date)}</div></div>`;
   h += seal(m, 760, 330, 180);
   h += `<div class="abs" style="left:0;top:540px;width:1080px;height:1380px;overflow:hidden;background:${P[id].paper}"><img src="${cover(id,m)}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%" alt=""></div>`;
   h += `<div class="abs" style="left:0;top:538px;width:1080px;height:3px;background:rgba(241,233,218,.85)"></div>`;
@@ -178,7 +178,7 @@ function takeMid(d){
   h += `<div class="abs" style="left:100px;top:1262px;width:804px;height:40px;display:flex;align-items:center;gap:22px">
     <svg width="30" height="36" viewBox="0 0 30 36"><rect x="1" y="1" width="9" height="34" fill="var(--lime)"/><rect x="20" y="1" width="9" height="34" fill="var(--lime)"/></svg>
     <div style="flex:1;height:10px;background:rgba(241,233,218,.22);position:relative"><div style="position:absolute;left:0;top:0;bottom:0;width:${d.progress*100}%;background:var(--lime)"></div></div>
-    <div class="t" style="font:600 26px var(--sans);letter-spacing:.04em">${d.time}</div></div>`;
+    <div class="t" style="font:600 28px var(--sans)">${d.time}</div></div>`;
   h += `<div class="abs t" style="left:100px;top:1326px;font:500 28px var(--sans);color:var(--ink);white-space:nowrap">Made by AI from checked match facts</div>`;
   if (d.sample) h += sampleTag(736, 1326, 'Sample line', 28);
   h += `<div class="abs" style="left:100px;top:1370px;width:804px;height:1px;background:var(--hair)"></div>`;
