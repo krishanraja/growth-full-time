@@ -5,6 +5,14 @@ by the docs steward (`krishanraja/ai-harness`, `docs/steward/RUNBOOK.md`) and by
 hand. Nothing in this file describes current behaviour; `NOW.md` and `README.md` do. Text moved here from
 `NOW.md` keeps its wording verbatim; only its relative links are re-pointed to work from here.
 
+## 2026-12-26
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "Where it is right now":
+
+- **The launch-date rule refuses when in doubt.** Any launch, full release, "go live" or "open to everyone" beside a month, season or year is refused unless it is plainly football's: a club, a kit, a stand, a fixture list, an attack or a title charge. This replaces the rule merged earlier the same day, which let "The podcast launches in January" and "AI Pundit shows for every club launch in January" through. Some football copy is refused as the price ("The sponsor launches a boot in January"); reword it. The rule is `engine/launch_copy.py`, and a person still reads every draft. (2026-12-22)
+
 ## 2026-12-25
 
 Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
