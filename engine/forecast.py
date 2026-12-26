@@ -14,7 +14,7 @@ import datetime as dt
 import math
 
 from . import attribution, engine_state
-from .measurements import scorecard
+from .measurements import STALE_AFTER, instant, scorecard
 
 LISTENERS, SHARES, SHARERS = 'attributed_new_completers', 'shares_created', 'sharing_listeners'
 SAYS = {LISTENERS: 'new listeners who arrived through a shared link', SHARES: 'shares made',
@@ -74,6 +74,76 @@ def forecast(rows, today, as_of=None, root=None):
     return {'week': [start.isoformat(), end.isoformat()], 'inputs': inputs, 'steps': steps,
             'unknown': {key: why for key, why in (('shares_needed', no_shares),
                                                   ('sharing_listeners_needed', no_sharers)) if why}}
+
+
+def _count(card, name):
+    return card[name]['value'] if card[name]['status'] == 'measured' else None
+
+
+def for_report(rows, today, as_of=None, root=None):
+    """The protocol's `forecast` for the North Star objective (1.62.0, docs/control-center/ENGINE-PROTOCOL.md,
+    "The forecast beside your number"), or None when the ladder has no step for the week.
+
+    On a Monday it speaks about the week that has just closed, the only day a weekly export covers a whole
+    step. On any other day it speaks about the week under way, counted only from a product total for exactly
+    Monday to yesterday; the days so far are carried on at the same pace. Anything unmeasured is null and
+    `reaches` is unknown. It never moves the ladder."""
+    star = engine_state.north_star(root) if root else engine_state.north_star()
+    first = today - dt.timedelta(days=today.weekday() or 7)
+    last, seen = first + dt.timedelta(days=6), today - dt.timedelta(days=1)
+    needed = dict(star['ladder']).get(last + dt.timedelta(days=1)) if star else None
+    if needed is None:
+        return None
+    card = scorecard(rows, first.isoformat(), seen.isoformat(), as_of)
+    happened, days = _count(card, LISTENERS), (seen - first).days + 1
+    out = {'from': first.isoformat(), 'to': last.isoformat(), 'needed': needed, 'happened': happened}
+    if happened is None:
+        reaches = 'unknown'
+        basis = (f'{SAYS[LISTENERS].capitalize()} were not measured for {first} to {seen}, so nothing here says '
+                 'whether the step is reached.')
+    else:
+        reaches = 'yes' if happened * 7 >= needed * days else 'no'
+        basis = f'Full Time counted {happened:,} {SAYS[LISTENERS]} from {first} to {seen}; the step is {needed:,}.'
+        if days < 7:
+            basis += f' At the same pace the seven days would end at about {round(happened * 7 / days):,}.'
+    inputs = []
+    rates = forecast(rows, today, as_of, root)
+    step = next((s for s in rates['steps'] if s['week_start'] == first.isoformat()), {})
+    for name, key in ((SHARES, 'shares_needed'), (SHARERS, 'sharing_listeners_needed')):
+        want = step.get(key, UNKNOWN)
+        row = {'measure': SAYS[name], 'needed': None if want == UNKNOWN else want, 'happened': _count(card, name)}
+        # A null input makes the whole answer unknown, so beside a measured count only whole inputs are sent.
+        if happened is None or None not in row.values():
+            inputs.append(row)
+    if any(row['needed'] is not None for row in inputs):
+        basis += f' The needs are at the rates of {rates["week"][0]} to {rates["week"][1]}.'
+    return {**out, 'reaches': reaches, 'basis': basis[:1000], **({'inputs': inputs} if inputs else {})}
+
+
+def stale_hold(rows, as_of):
+    """The `reading_stale` hold for the North Star objective, or None while its newest total is fresh.
+    age_days is null when no total was ever read."""
+    seen = [instant(r['observed_at']) for r in rows
+            if r.get('metric') == LISTENERS and r.get('status') == 'measured' and 'creative_id' not in r]
+    newest = max((at for at in seen if at <= as_of), default=None)
+    if newest is not None and as_of - newest <= STALE_AFTER:
+        return None
+    age = None if newest is None else round((as_of - newest).total_seconds() / 86400, 1)
+    return {'reason': 'reading_stale', 'objective_key': LISTENERS, 'age_days': age,
+            'detail': 'Full Time has never supplied a weekly total of new listeners who arrived through a shared link.'
+            if age is None else 'The newest weekly total of new listeners who arrived through a shared link is older '
+            'than 48 hours, this engine\'s limit.'}
+
+
+def served(client):
+    """The two parts Control Center takes from this engine now. Unread or false means send neither."""
+    from .control_center import ControlCenterError
+    try:
+        features = client.capabilities().get('features')
+    except (ControlCenterError, AttributeError):
+        features = None
+    features = features if isinstance(features, dict) else {}
+    return {name for name in ('forecast', 'reading_stale') if features.get(name) is True}
 
 
 def _number(value):

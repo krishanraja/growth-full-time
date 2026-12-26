@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 import growth
-from engine import control_center as cc, forecast
+from engine import control_center as cc, forecast, reporting
 from engine.cli import main as cli
 from tests import test_control_center as loop
 
@@ -91,6 +91,43 @@ class ForecastTests(unittest.TestCase):
         self.assertEqual(json.loads(out.call_args[0][0])['steps'][0]['shares_needed'], 'unknown')
 
 
+class ProtocolForecastTests(unittest.TestCase):
+    """The 1.62.0 fields, as Control Center's protocol defines them."""
+
+    def test_on_a_monday_the_closed_week_is_judged(self):
+        for listeners, reaches in ((310, 'yes'), (309, 'no'), (0, 'no')):
+            out = forecast.for_report(counts(listeners=listeners), TODAY, AS_OF)
+            self.assertEqual((out['from'], out['to'], out['needed'], out['happened'], out['reaches']),
+                             ('2026-12-14', '2026-12-20', 310, listeners, reaches))
+            self.assertNotIn('inputs', out)
+
+    def test_nothing_measured_is_null_and_unknown(self):
+        out = forecast.for_report([], dt.date(2026, 12, 26), AS_OF)
+        self.assertEqual((out['from'], out['to'], out['needed']), ('2026-12-21', '2026-12-27', 419))
+        self.assertEqual((out['happened'], out['reaches']), (None, 'unknown'))
+        self.assertEqual({v for i in out['inputs'] for v in (i['needed'], i['happened'])}, {None})
+
+    def test_a_week_under_way_is_carried_on_at_its_pace(self):
+        wednesday, at = dt.date(2026, 12, 23), AS_OF + dt.timedelta(days=1)
+        days = {'start': '2026-12-21', 'end': '2026-12-22'}
+        # Capture of two whole days (Monday and Tuesday); the needs come from the week before.
+        rows = counts() + [dict(row(m, v, **days), observed_at='2026-12-23T07:00:00+00:00') for m, v in
+                           (('attributed_new_completers', 120), ('shares_created', 500), ('sharing_listeners', 200))]
+        out = forecast.for_report(rows, wednesday, dt.datetime(2026, 12, 23, 7, 20, tzinfo=dt.timezone.utc))
+        self.assertEqual((out['happened'], out['reaches']), (120, 'yes'))
+        self.assertIn('about 420', out['basis'])
+        self.assertEqual([(i['needed'], i['happened']) for i in out['inputs']], [(2095, 500), (838, 200)])
+
+    def test_a_week_off_the_ladder_has_no_forecast(self):
+        self.assertIsNone(forecast.for_report([], dt.date(2027, 1, 26), AS_OF))
+        self.assertEqual(forecast.for_report([], dt.date(2027, 1, 25), AS_OF)['needed'], 1250)
+
+    def test_an_old_or_absent_reading_is_a_hold_with_its_age(self):
+        self.assertIsNone(forecast.stale_hold(counts(), AS_OF))
+        self.assertIsNone(forecast.stale_hold([], AS_OF)['age_days'])
+        self.assertEqual(forecast.stale_hold(counts(), AS_OF + dt.timedelta(days=16))['age_days'], 16.1)
+
+
 class WeeklyReportTests(unittest.TestCase):
     setUp, tearDown, run_cli = (loop.EntryPointTests.setUp, loop.EntryPointTests.tearDown,
                                 loop.EntryPointTests.run_cli)
@@ -100,7 +137,32 @@ class WeeklyReportTests(unittest.TestCase):
                 patch.object(growth, 'load_state', return_value=loop.sample_state()):
             code, text = self.run_cli(['cc', job, '--offline'], {cc.TOKEN_ENV: loop.TOKEN})
         self.assertEqual(code, 0, text)
-        return [a['line'] for a in list(self.server.reports.values())[-1]['activity']]
+        self.report = list(self.server.reports.values())[-1]
+        self.assertEqual(reporting.schema_errors(self.report), [])
+        return [a['line'] for a in self.report['activity']]
+
+    def sent(self):
+        return ([o['key'] for o in self.report['objectives'] if 'forecast' in o],
+                [h for h in self.report['holds'] if h['reason'] == 'reading_stale'])
+
+    def test_the_fields_go_only_where_control_center_serves_them(self):
+        self.lines('morning')
+        self.assertEqual((self.sent(), self.report['schema_version']), (([], []), '1.0.0'))
+        self.server.served = {'forecast': True, 'reading_stale': True}
+        self.server.features = True                  # the engine state asks for 1.20.0 and never lowers it
+        self.lines('morning')
+        keys, holds = self.sent()
+        self.assertEqual((keys, self.report['schema_version']), (['attributed_new_completers'], '1.62.0'))
+        self.assertEqual([(h['objective_key'], h['age_days']) for h in holds], [('attributed_new_completers', None)])
+        self.assertIn('priorities', self.report)
+
+    def test_a_held_report_carries_neither(self):
+        self.server.served = {'forecast': True, 'reading_stale': True}
+        self.server.held = True
+        for job in ('morning', 'weekly'):
+            self.lines(job)
+            self.assertEqual(self.sent(), ([], []))
+            self.assertEqual([h['reason'] for h in self.report['holds']], ['NOT_READY'])
 
     def test_only_a_released_weekly_report_carries_it(self):
         self.assertTrue(any(x.startswith('Forecast') for x in self.lines('weekly')))

@@ -93,6 +93,7 @@ class StandIn:
         self.instruction = None   # 1.20.0: the directive's krish_instruction
         self.acks = []            # 1.20.0: the acks applied to self.instruction from live reports
         self.ack_counts = {'applied': 0, 'unknown': 0, 'stale': 0}
+        self.served = {}          # capabilities.features
         self.bundle = None        # the protocol_bundle capabilities serve, when they serve one
         self.refuse = {}          # (method, route) -> status
         self.force_conflict = False
@@ -154,7 +155,7 @@ class StandIn:
         return h._send(200, {'ok': True, 'attempt': body})
 
     def get_capabilities(self, h, route, query, body):
-        return h._send(200, {'ok': True, 'features': {}, **({'protocol_bundle': self.bundle} if self.bundle else {})})
+        return h._send(200, {'ok': True, 'features': self.served, **({'protocol_bundle': self.bundle} if self.bundle else {})})
 
     def get_directive(self, h, route, query, body):
         payload = self._directive()
@@ -191,6 +192,18 @@ class StandIn:
         # A field newer than the version sent is refused, as Control Center refuses it.
         if 'credits_spent' in body and tuple(map(int, body['schema_version'].split('.'))) < (1, 16, 0):
             return h._send(400, {'error': 'credits_spent_needs_1.16.0'})
+        beside = [o['forecast'] for o in body['objectives'] if o.get('forecast')]
+        stale = [x for x in body['holds'] if x['reason'] == 'reading_stale']
+        if beside or stale:
+            if tuple(map(int, body['schema_version'].split('.'))) < (1, 62, 0) or (
+                    beside and not self.served.get('forecast')) or (stale and not self.served.get('reading_stale')):
+                return h._send(400, {'error': 'forecast_not_served'})
+            for f in beside:
+                counts = [f['needed'], f['happened']] + [i[k] for i in f.get('inputs') or [] for k in ('needed', 'happened')]
+                if None in counts and f['reaches'] != 'unknown':
+                    return h._send(400, {'error': 'forecast_reaches'})
+            if any('objective_key' not in x or 'age_days' not in x for x in stale):
+                return h._send(400, {'error': 'reading_stale'})
         for proposal in body['proposals']:
             staged = {'stage', 'parent_proposal_id'} & set(proposal)
             if staged and tuple(map(int, body['schema_version'].split('.'))) < (1, 1, 0):
