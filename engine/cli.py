@@ -73,8 +73,9 @@ def _add_v2(commands):
     dispatch.add_argument('--propose-spend', type=float, metavar='USD',
                           help="prepare, never send, Krish's spend ask for this exact card (needs --expires-at)")
     dispatch.add_argument('--expires-at')
-    audience = commands.add_parser('audience', help='brand-profile visibility: action rulings, the daily plan, followers')
-    audience.add_argument('operation', choices=['actions', 'plan', 'followers'])
+    audience = commands.add_parser('audience', help='brand-profile visibility: action rulings, the daily plan, followers; '
+                                   'what fans argue about, and rival posts that travelled')
+    audience.add_argument('operation', choices=['actions', 'plan', 'followers', 'arguments', 'rivals'])
     audience.add_argument('--minutes', type=float, default=10)
     links = commands.add_parser('links', help='read-only: do tracked links keep their tags when they land, and what a share shows')
     links.add_argument('operation', choices=['audit'])
@@ -260,12 +261,16 @@ def _run_v2(args, growth):
         import datetime as dt
         from . import fixtures, reporting
         day = dt.date.fromisoformat(args.date) if args.date else reporting.london_today()
+        if args.operation in ('fetch', 'import'):
+            from . import audience
+            trends = Path(growth.LOCAL) / 'audience' / 'trends.json'
+            live = audience.arguments(_json(trends)) if trends.exists() else []
         if args.operation == 'fetch':
-            return fixtures.fetch(growth.LOCAL, day)
+            return fixtures.fetch(growth.LOCAL, day, arguments=live)
         if args.operation == 'import':
             if not args.file:
                 raise ValueError('import needs the saved reply file')
-            return fixtures.save(growth.LOCAL, _json(args.file), day)
+            return fixtures.save(growth.LOCAL, _json(args.file), day, arguments=live)
         return fixtures.latest(growth.LOCAL) or {'fixtures': None, 'why': 'not read yet: growth.py fixtures fetch or import'}
     if args.command == 'actions':
         from . import actions, reporting
@@ -372,6 +377,11 @@ def _run_v2(args, growth):
             return _json(path) if path.exists() else []
         if args.operation == 'followers':
             return audience.followers_check(mine('readings.json'))
+        if args.operation == 'arguments':
+            return audience.arguments(mine('trends.json'))
+        if args.operation == 'rivals':
+            from . import rivals
+            return rivals.watch(mine('rivals.json'))
         from . import buffer_read
         try:
             allowlist = buffer_read.load_allowlist(growth.LOCAL)

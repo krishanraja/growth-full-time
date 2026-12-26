@@ -11,6 +11,9 @@ records it.
 - 2026-12-26 `growth.py forecast` works out the shares, and the listeners who share, that each step of the ladder
   needs at last week's measured rates. A count that was not measured answers "unknown". MEASUREMENT.md names one
   new weekly count for full-time to supply, `sharing_listeners`.
+- 2026-12-26 Two watches, on files saved by hand: `growth.py audience arguments` (what fans argue about, which now
+  also ranks the week's fixtures after the derbies) and `growth.py audience rivals` (which rival posts travelled
+  at twice that show's usual or more). The `row` render step was left: it assumes one show format.
 - 2026-12-26 Full Time's changed words were read, and packs can pass the rules check again.
   Two lines of `commercialState` changed on 22 December. There is now no public release date at all, and only
   Krish sets a new target; so copy that names a release target or aims at a time is refused
