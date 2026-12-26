@@ -11,6 +11,14 @@ Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's l
 
 From "Where it is right now":
 
+- The humour reads no longer lose a sound reading to how the reply cites a supplied fact. The pinned engine threw a whole reading away when the reply named the fact as `provided_facts[0]`, or put a target or an extra label where only one value fits: three of eight real replies saved from another caller. The pin is now f23129a, which keeps all eight and still refuses a fact that was not supplied or a quote that is not in the text. Not yet proven on a live read here. (2026-12-22)
+
+## 2026-12-26
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "Where it is right now":
+
 - **Held in Growth and Control Center.** The latest verified show covers 19 October. The fan-share count is still unknown. [Share readiness](https://github.com/krishanraja/growth-full-time/blob/main/docs/SHARE-READINESS.md) records the evidence, the offline check and Product's acceptance cases. (2026-12-22)
 
 ## 2026-12-26

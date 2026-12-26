@@ -2,7 +2,7 @@
 repo: krishanraja/growth-full-time
 product: Full Time growth engine
 as_of: 2026-12-26
-head: 0c8e61e
+head: 8f0e18c
 lifecycle: building
 production_url: none
 state_doc: README.md
@@ -28,6 +28,7 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 **Held since October, with no new show to share.** Krish held the engine on 29 October 2026 (Ruling, Krish, 2026-10-29: Not ready means a held activation state). `activation.json` and Control Center both say held, so nothing wakes it, posts, spends or asks. Two things must happen before a release can move the number: Full Time publishes again, and a share can be counted.
 
+- **The protocol copy is 1.62.0, and a released report can carry the forecast beside the North Star number.** With nothing measured it says "unknown", and a `reading_stale` hold says no total was ever read. A held report still carries one NOT_READY hold and neither new part. (2026-12-26)
 - **The two watches are built and have nothing to read yet.** `python3 growth.py audience arguments` lists what fans are arguing about, and the week's fixtures are ranked by it after the derbies. `python3 growth.py audience rivals` says which rival posts travelled at twice that show's usual or more. Both read files saved by hand; neither reads the network, posts or asks. (2026-12-26)
 - **The weekly forecast is built and answers "unknown" for every step, because no weekly count has been supplied.** `python3 growth.py forecast` works out the shares, and the listeners who share, that each step of the ladder still ahead needs. A released weekly report carries its next step; a held one does not. (2026-12-26)
 - **On release day the weekly plan and the matchday pack can reach Krish's list.** A released workspace report now carries the queued plan first and then the packs, proved only against the local stand-in. A held report still carries no proposals and one NOT_READY hold. (2026-12-26)
@@ -35,7 +36,6 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 - The two lines in the North Star file that say which of Krish's goals this project helps, and what the project is for, are now plain sentences that make sense to someone who has never seen it. The North Star, its number, target and date are unchanged. (2026-12-25)
 - The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
 - **There is one page for making any part better, and two checks that could not fail now can.** `docs/QUALITY_MANUAL.md` gives each part's bar, check, judge and last reading, and is checked on every pull request. A clip counts toward ready only with a recorded human listening verdict; before, a session could type it. A matchday pack is refused while Full Time's rules have changed unread, which has been so since the reading of 23 December, 23:10 UTC (`state/FULLTIME-NOW.md`, STOP). Nobody has read those new words here yet. The engine stays held. (2026-12-24)
-- The humour reads no longer lose a sound reading to how the reply cites a supplied fact. The pinned engine threw a whole reading away when the reply named the fact as `provided_facts[0]`, or put a target or an extra label where only one value fits: three of eight real replies saved from another caller. The pin is now f23129a, which keeps all eight and still refuses a fact that was not supplied or a quote that is not in the text. Not yet proven on a live read here. (2026-12-22)
 - **The held loop works.** A hand-started run on 14 November reached Control Center as `held`, with one NOT_READY hold and no proposals. No workspace run has ever reached it.
 - **The engine side is built and tested:** specs, gates, format locks, the take_clip renderer, attribution's reader, the insight and revenue desks, and humour and divergent checks that stay dormant until Control Center serves them. Render steps for the other three formats are not built (`docs/OPEN.md`).
 
@@ -56,7 +56,7 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): Krish decides the show format; then F5a is built or dropped. Product publishes a show for the previous London day and exports the first weekly totals.
+- Next (2026-12-26): Control Center will change text in the same protocol version, so the copy will then read as behind; copy it once more when told. Product publishes a show for the previous London day and exports the first weekly totals.
 - Waiting on Krish, not yet filed (a held engine files no asks), open on 2026-12-21: approve `briefs/2026-10-27-share-attribution.md`. A full-time session can then build the count. Clears when the first weekly export gives a number, even zero.
 - Waiting on Krish, open on 2026-12-21, not yet filed: release the hold in `activation.json` and Control Center. The engine's own hold names what makes it ready: four of six AI Pundits on a match, the release decision, D7 consent, attribution, the workspace and D1. Clears when a daily report arrives as live instead of held.
 - Waiting on Krish, open on 2026-12-21, not yet filed: approve `briefs/2026-10-27-decision-log-rulings.md`, so D1 and ORGANIC come into force. Clears when full-time's `docs/12-roadmap.md` carries the heading.
