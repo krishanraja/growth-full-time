@@ -1,0 +1,3 @@
+Status: **The protocol copy is 1.62.0, and a released report can carry the forecast beside the North Star number.** With nothing measured it says "unknown", and a `reading_stale` hold says no total was ever read. A held report still carries one NOT_READY hold and neither new part.
+Next: Control Center will change text in the same protocol version, so the copy will then read as behind; copy it once more when told. Product publishes a show for the previous London day and exports the first weekly totals.
+North Star check (2026-12-26): recalibration proposed. The target remains 1,250 by 25 January 2027. With no current show and no share count, progress cannot be measured. Only Krish changes the target.

@@ -27,6 +27,7 @@ POSTABLE = policy.BRAND_CHANNELS | {'whatsapp'}
 GA4_COMPLETERS = 'A Google Analytics row is web landings, never people who finished a show; it is not counted.'
 ENGINE_STATE_VERSION = '1.20.0'
 STAGE_VERSION = '1.1.0'
+FORECAST_VERSION = '1.62.0'
 GO_LIVE_WALLS = ('send', 'post', 'spend')
 
 
@@ -250,7 +251,8 @@ def objectives(today, rows=None, runs=None, workspace=True):
 
 def report_version(proposals, credits_spent=()):
     """The one version choice (EXECUTION-PLAN.md, follow-up 2): the lowest protocol version that carries
-    what this report holds. with_engine_state raises it to 1.20.0 when the directive asks for that."""
+    what this report holds. with_engine_state raises it to 1.20.0 when the directive asks for that, and
+    with_forecast to 1.62.0 when capabilities serve that."""
     if credits_spent:
         return '1.16.0'
     if any('stage' in p or 'parent_proposal_id' in p for p in proposals):
@@ -479,7 +481,8 @@ def _review_items(items, state, at, degraded):
 
 def build(run_id, mode, observed_at, state, items, rulings_file, objectives_list, activity,
           held_items=(), events=(), identity_known=None, kill_list=(), degraded=(), max_actions=3,
-          credits_spent=(), engine_state=None, extra_holds=(), gate_proposals=()):
+          credits_spent=(), engine_state=None, extra_holds=(), gate_proposals=(),
+          forecast=None, stale_hold=None):
     """The whole protocol report, sealed. `degraded` names sources that were missing. `credits_spent`
     (engine/credits.py Guard) raises the report to 1.16.0 only when this run spent something;
     `engine_state` (1.20.0, engine/engine_state.py) raises it to 1.20.0 only when the directive asked.
@@ -518,7 +521,21 @@ def build(run_id, mode, observed_at, state, items, rulings_file, objectives_list
               'proposals': proposals[:10], 'events': list(events)[:40], 'holds': hold_list}
     if credits_spent:
         report['credits_spent'] = [dict(c) for c in credits_spent][:40]
-    return seal(with_engine_state(report, engine_state))
+    return seal(with_forecast(with_engine_state(report, engine_state), forecast, stale_hold))
+
+
+def with_forecast(report, forecast, stale_hold):
+    """Protocol 1.62.0: the forecast on the North Star objective and the hold for an old reading, sent only
+    when capabilities serve them (engine/forecast.py served). Never on a held report: it carries exactly one
+    NOT_READY hold (Ruling, Krish, 2026-10-29)."""
+    out = dict(report)
+    if forecast:
+        out['objectives'] = [{**o, 'forecast': forecast} if o['key'] == 'attributed_new_completers' else o
+                             for o in out['objectives']]
+    if stale_hold:
+        out['holds'] = out['holds'][:39] + [stale_hold]
+        out['status'] = 'held' if out['status'] == 'ready' else out['status']
+    return {**out, 'schema_version': FORECAST_VERSION} if forecast or stale_hold else report
 
 
 def publication_events(creatives, since_date):

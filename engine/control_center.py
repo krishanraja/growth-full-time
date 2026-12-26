@@ -723,8 +723,8 @@ def workspace_work(growth, mode, report_mode, offline, observations, require_exi
             asks = gates.askable(growth.LOCAL, read, reporting.utc_now())
             activity.append(gate_line(asks))
             if mode == 'weekly':
-                from . import forecast
-                activity.append(forecast.line(forecast.forecast(saved['observations'], today)))
+                from .forecast import forecast as work_out, line as forecast_line
+                activity.append(forecast_line(work_out(saved['observations'], today)))
             activity += action_lines(growth, today, state, directive, {p['proposal_id'] for p in asks['proposals']})
         degraded = [] if record.get('rail') is not None else ['The live rail was not read; fulltime.fm did not answer.']
         start = reporting.week_window(today)[0].isoformat()
@@ -748,6 +748,9 @@ def workspace_work(growth, mode, report_mode, offline, observations, require_exi
                 identity_known=identity_known, degraded=degraded, engine_state=fields)
             return report, notes
         notes['waiting'] = gates.pending(growth.LOCAL)
+        from . import forecast
+        parts = forecast.served(client) if client is not None else set()
+        moment = reporting.utc_now()
         in_packs = gates.pack_creatives(growth.LOCAL)
         ready = [x for x in reporting.ready_creatives(saved['creatives']) + pack['items']
                  if x.get('creative_id') not in in_packs]
@@ -760,7 +763,9 @@ def workspace_work(growth, mode, report_mode, offline, observations, require_exi
             identity_known=identity_known,
             kill_list=record['native_weekly_review']['kill_list'] if mode == 'weekly' else (),
             degraded=degraded, max_actions=max_actions(directive), credits_spent=guard.credits_spent(),
-            engine_state=fields, extra_holds=library_holds + asks['holds'], gate_proposals=asks['proposals'])
+            engine_state=fields, extra_holds=library_holds + asks['holds'], gate_proposals=asks['proposals'],
+            forecast=forecast.for_report(saved['observations'], today, moment) if 'forecast' in parts else None,
+            stale_hold=forecast.stale_hold(saved['observations'], moment) if 'reading_stale' in parts else None)
         return report, notes
     return work
 
