@@ -2,7 +2,7 @@
 repo: krishanraja/growth-full-time
 product: Full Time growth engine
 as_of: 2026-12-26
-head: 6d2b406
+head: 827fe65
 lifecycle: building
 production_url: none
 state_doc: README.md
@@ -28,6 +28,7 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 **Held since October, with no new show to share.** Krish held the engine on 29 October 2026 (Ruling, Krish, 2026-10-29: Not ready means a held activation state). `activation.json` and Control Center both say held, so nothing wakes it, posts, spends or asks. Two things must happen before a release can move the number: Full Time publishes again, and a share can be counted.
 
+- **The protocol copy is the final 1.62.0 text** (Control Center a8b8e849, bundle 3f32d6b8). This engine's code did not need to change: it reads all of Krish's answers in one call, which now returns up to 1,000 since the last read. The hold is unchanged. (2026-12-26)
 - **The release steps now open with the one that decides whether Krish gets a plan.** The first run after release must be on Krish's machine with a weekly plan queued. MEASUREMENT.md also says that `sharing_listeners` counts devices, not people. (2026-12-26)
 - **The protocol copy is 1.62.0, and a released report can carry the forecast beside the North Star number.** With nothing measured it says "unknown", and a `reading_stale` hold says no total was ever read. A held report still carries one NOT_READY hold and neither new part. (2026-12-26)
 - **The two watches are built and have nothing to read yet.** `python3 growth.py audience arguments` lists what fans are arguing about, and the week's fixtures are ranked by it after the derbies. `python3 growth.py audience rivals` says which rival posts travelled at twice that show's usual or more. Both read files saved by hand; neither reads the network, posts or asks. (2026-12-26)
@@ -35,7 +36,6 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 - **On release day the weekly plan and the matchday pack can reach Krish's list.** A released workspace report now carries the queued plan first and then the packs, proved only against the local stand-in. A held report still carries no proposals and one NOT_READY hold. (2026-12-26)
 - **Packs can pass the rules check again.** The words that changed in full-time on 22 December were read at commit 8d50a83. There is no public release date and only Krish sets a new target, so copy that names a release target is now refused. The engine stays held, so nothing goes out. (2026-12-26)
 - The two lines in the North Star file that say which of Krish's goals this project helps, and what the project is for, are now plain sentences that make sense to someone who has never seen it. The North Star, its number, target and date are unchanged. (2026-12-25)
-- The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
 - **The held loop works.** A hand-started run on 14 November reached Control Center as `held`, with one NOT_READY hold and no proposals. No workspace run has ever reached it.
 - **The engine side is built and tested:** specs, gates, format locks, the take_clip renderer, attribution's reader, the insight and revenue desks, and humour and divergent checks that stay dormant until Control Center serves them. Render steps for the other three formats are not built (`docs/OPEN.md`).
 
