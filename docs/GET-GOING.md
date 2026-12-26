@@ -44,7 +44,7 @@ The job now is to make the daily report worth Krish's morning. Every run should 
 4. `events[]` for what closed, with evidence, naming the proposal_id and the event in its close_condition.
 5. `holds[]` for anything set aside, each with a reason code and one plain sentence.
 
-Acting on his decisions: this engine is autonomous (AGENTS.md, "Autonomy"), and autonomy is given where it is deserved. Build the whole loop:
+Acting on his decisions: this engine is handcrafted (AGENTS.md, "Autonomy"): it prepares, and Krish posts by hand. Build the whole loop:
 - **Plan** (`stage: "plan"`, behind `strategy`, the plan in `exact_payload`): what the engine is going to do, aimed at the objective with the widest gap. Wait for his yes.
 - **Go-live** (`stage: "go_live"`, `parent_proposal_id` = the plan, behind `send`, `post` or `spend`): once the plan is approved, build everything up to go-live and propose it for his review, with the exact words, the assets and the amount, and the quality review in its evidence. Nothing goes out yet.
 - **Full Time uses handcrafted publication.** Approval is bound to the exact payload. Check the release, channel, consent, current coverage and expiry again. Only Krish posts by hand. A proof verdict never supplies permission to post, send or spend.
@@ -99,6 +99,16 @@ Ruling (Krish, 2026-10-27): "approved, do it all". The plan is [ENGINE-V2](ENGIN
 - [ ] **Phase 2.** Spec, the crew, invariants, session packs, dispatch guard, the Librarian, the Buffer reader, the format locks and the six Canva templates. Done so far (27 October): the spec and compiler, eleven crew cards and lenses, the invariant registry (116 entries, 80 enforced by passing tests), session packs, the dispatch guard, the library rules with their sprawl tests, the read-only Buffer reader and receipts, the Match Clock's fixtures reader, and two independent review waves with every confirmed finding fixed. Waiting: the render steps behind `morning_card`, `row` and `match_ad` (all four recipes are registered and lockable with `growth.py formats lock`), and the Canva templates from the approved kit.
 - [ ] **Phase 3.** Proof on real matches until the first format reaches three in a row.
 - [ ] **Phase 4.** Live, per format, published by Krish in Buffer.
+
+## The growth plan of 26 December 2026
+
+Ruling (Krish, 2026-12-26): "Readiness behind the holds." The option he chose read: "Build everything that makes release day productive, with the pause and both holds untouched, so nothing wakes, asks or goes out. For Full Time the product work (shows and share counting) comes first, and your answer here is recorded as lifting 'do not polish' for this plan." It lifts that rule for the rows below and for nothing else. The engine stays held. Krish is still deciding what the show should be, so nothing here may assume one show format. Each row is one pull request.
+
+- [x] **F3.** Read full-time's changed `commercialState`, change the copy rules where the meaning changed, and move the fingerprint. *Built 2026-12-26:* read at full-time commit 8d50a83. Copy that names a release target is now refused. The live report is unchanged while the engine is held; a pack can pass the rules check again.
+- [ ] **F4 (the open part of Step 1).** Carry the weekly plan (G1) and the matchday pack (G2) in the Control Center report, the plan before the pack, so they reach Krish's list on release day. A held report stays empty.
+- [ ] **F7.** A weekly forecast: the shares and the sharing listeners each step of the ladder needs. An unmeasured input answers "unknown".
+- [ ] **F8 (the code half of Step 7).** A watch on what fans argue about and on rival shows. Code and tests only.
+- [ ] **F5a (Phase 2).** The `row` render step, on made-up fixtures.
 
 ## Checks
 

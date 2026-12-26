@@ -4,7 +4,7 @@
 
 **What 11 out of 10 means.** One clip is cut from each of the four published editions and mixed with four clips from real football accounts. Five fans say which one they would send to a named friend. Ours are chosen at least as often, and Krish gives a no-edit "post it" on three different matches. His three verdicts are ruling 7 in [AGENTS.md](../AGENTS.md). The fan test is this manual's proposal and has never been run.
 
-**Where it stands, 24 December 2026.** Nothing here reaches a fan. Krish has held the engine since 29 October (`activation.json`). No post, no count and no verdict on a clip is recorded. The newest published show covers 19 October. Since 23 December no pack can pass, because a rule in full-time changed and nobody has read the new words here (`state/FULLTIME-NOW.md`).
+**Where it stands, 26 December 2026.** Nothing here reaches a fan. Krish has held the engine since 29 October (`activation.json`). No post, no count and no verdict on a clip is recorded. The newest published show covers 19 October. No pack could pass from 23 to 26 December, because a rule in full-time had changed; its new words have now been read here.
 
 ## How to use this
 
@@ -91,8 +91,8 @@ All of these are built and run in tests. Only the reading of full-time runs live
 - **Bad.** 22 December: a sweep of the repository called every copied rule current while two had changed ([NOW.md](../NOW.md)).
 - **Check.** Run by hand: `python3 growth.py doctor` says whether the rules match. `.github/workflows/sync.yml`, scheduled hourly and run about three times a day, goes red when they do not. Tests on a pull request prove the stop on made-up text; they do not go red because the live rules moved.
 - **Judge.** A person who reads the changed section in full-time before the fingerprint moves. Moving it unread defeats the check.
-- **Last result.** 24 December, 03:25 UTC: STOP, one of eleven sections changed (`state/FULLTIME-NOW.md`).
-- **Raise it.** Read the new `commercialState`, change `RULES` in `growth.py` where the meaning changed, then `RULES_BASIS`. Commit 3fafc05 is the pattern. Then list the exact changed words in the STOP message, so the reader need not search.
+- **Last result.** 26 December: `commercialState` read at full-time commit 8d50a83, and all eleven sections match again. Two lines had changed, and one of them asked for a new copy rule ([CHANGES.md](../CHANGES.md)). The STOP had stood for three days.
+- **Raise it.** List the exact changed words in the STOP message, so the reader need not search. It took a clone of full-time and its history to find two lines.
 - **Stop when.** The reading says no rule changed. A stop is the check working; never loosen it.
 
 ## The loop
@@ -105,9 +105,8 @@ All of these are built and run in tests. Only the reading of full-time runs live
 ## Focus on
 
 1. A current show and a share count, both in full-time. Without them no clip can move the number ([the checkpoint](SHARE-READINESS.md)).
-2. Read the changed rule in full-time, so a pack can pass again (`state/FULLTIME-NOW.md`).
-3. Three clean verdicts on take clips, the only format with a built renderer ([OPEN.md](OPEN.md)).
-4. Krish's one verdict on the Liverpool advert, waiting since 27 October ([OPEN.md](OPEN.md)).
+2. Three clean verdicts on take clips, the only format with a built renderer ([OPEN.md](OPEN.md)).
+3. Krish's one verdict on the Liverpool advert, waiting since 27 October ([OPEN.md](OPEN.md)).
 
 ## Avoid
 
@@ -123,6 +122,7 @@ All of these are built and run in tests. Only the reading of full-time runs live
 
 | Date | What got through | The check that stops it now |
 |---|---|---|
+| 26 December 2026 | "We are aiming for February" and "The release target has moved to spring" passed the copy rules, though only Krish sets a target and none is set | `tests/test_launch_copy.py` |
 | 24 December 2026 | A session could type "listening verdict: passed" and it counted; take clips did not ask for one at all | `tests/test_listening.py` |
 | 24 December 2026 | A matchday pack asking only for a verdict passed while full-time's rules had changed; the older draft check already refused | `tests/test_pack.py` |
 | 24 December 2026 | The failure register said 116 entries and 78 enforced when the registry held 119 and 81 | `tests/test_invariants.py` compares the counts |
@@ -137,7 +137,7 @@ All of these are built and run in tests. Only the reading of full-time runs live
 
 - **Full-time:** a published show for yesterday, the share token and the weekly export. All of it waits on full-time sessions.
 - **Krish:** release the hold; approve the two briefs in [OPEN.md](OPEN.md); one verdict on the Liverpool advert, about three minutes with headphones. The verdict and the approvals cost nothing. Releasing the hold lets the daily credits session, once switched back on, spend credits he has already paid for ([CREDITS-SESSION.md](CREDITS-SESSION.md)).
-- **A session:** the changed rule in full-time. Then clips from the four published editions, on Krish's machine.
+- **A session:** clips from the four published editions, on Krish's machine.
 - **Not built:** the renderers for the pundit row, the morning card and the match ad. The recipes exist in `formats`; nothing can make a finished file from them ([OPEN.md](OPEN.md)).
 - **Not proven:** that a fan would send any of this to a friend. No fan has been asked.
 - **Not proven:** that a listening record is true. The engine checks that it exists and covers the exact audio.

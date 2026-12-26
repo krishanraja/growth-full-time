@@ -130,7 +130,11 @@ ALWAYS_CANON = ('docs/product-state.json', 'docs/22-vision-and-beta.md', 'docs/2
 # The sections of full-time's canon that the RULES below were written from,
 # with their fingerprint at full-time commit 319d324 (16 Oct 2026), and at 26e24ab
 # (21 Dec 2026) for the promise boundaries and the release bar, which then began to
-# say that December will be missed and that no new date is set. If any changes,
+# say that December will be missed and that no new date is set. commercialState was
+# read again at 8d50a83 (26 Dec 2026; full-time changed it on 22 Dec in ab43071 and
+# 9ec9834): there is no public release date and only Krish sets a new target, so
+# launch_copy refuses a release target; and it no longer says that each edition
+# publishes on its own automated checks, so no copy may claim that. If any changes,
 # or stops being canon, no pack passes until a person reads the new words and
 # updates RULES and RULES_BASIS in an interactive session.
 RULES_SOURCES = (
@@ -156,7 +160,7 @@ RULES_BASIS = {
     'docs/21-go-to-market-agent.md ## Final gate': '2a29c238153db173',
     'docs/22-vision-and-beta.md ## The pilot beta': 'dca94cccd872cc16',
     'docs/22-vision-and-beta.md ## The December release bar': 'd66cb4f3684f7e42',
-    'docs/product-state.json commercialState': '93b4389fcdd995a9',
+    'docs/product-state.json commercialState': 'a54c8da4f66121ea',
     'docs/product-state.json claims': '7cedc8282c3b45eb',
 }
 
@@ -185,7 +189,7 @@ AVOID = [  # 07 Copy bank, "Avoid"
                 r'\d+\s?% (?:right|correct)', re.I),
      'claims prediction performance or a guarantee (07 promise boundaries, product-state notAvailable)'),
     (re.compile(r'\bdecember\b|launch date|launching (?:on|in|this|next)|release date|coming soon', re.I),
-     'names a launch or release time (07 promise boundaries: no guaranteed date)'),
+     'names a launch or release time (product-state notAvailable: there is no public release date)'),
     (re.compile(r'subscri(?:be|ption) (?:for|to pro)|\bpro plan\b|free forever|\bpaid plan\b', re.I),
      'promises a paid plan or a price (07 promise boundaries)'),
 ]
@@ -747,6 +751,8 @@ def problems(item, state=None):
             out.append(why)
     if launch_copy.names_a_date(text):
         out.append('names a launch or release time (22 release bar: no new date is set)')
+    if launch_copy.names_a_target(text):
+        out.append('names a release target (product-state notAvailable: only Krish sets one, and none is set)')
     if BETTING.search(text):
         out.append('it uses betting language (Full Time is not a betting product: 01-brand checklist, 12-roadmap)')
     for name in LIVING_PUNDITS:

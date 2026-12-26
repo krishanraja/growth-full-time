@@ -1,0 +1,4 @@
+Status: **Packs can pass the rules check again.** The words that changed in full-time on 22 December were read at commit 8d50a83. There is no public release date and only Krish sets a new target, so copy that names a release target is now refused. The engine stays held, so nothing goes out.
+Changed: Two lines of full-time's `commercialState` changed on 22 December and stopped every pack from 23 December. Krish chose "Readiness behind the holds." for this engine's part of the growth plan; its five rows are in `docs/GET-GOING.md`. No ruling changed.
+Next: Product publishes a show for the previous London day and exports the first weekly `attributed_new_completers` total. Here, the open rows of the growth plan in `docs/GET-GOING.md`.
+North Star check (2026-12-26): recalibration proposed. The target remains 1,250 by 25 January 2027. With no current show and no share count, progress cannot be measured. Only Krish changes the target.
