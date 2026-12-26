@@ -11,6 +11,14 @@ Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's l
 
 From "Where it is right now":
 
+- The humour reads install working code again. humour-engine deleted an old build folder on 22 December, and pip then packaged the old copy still sitting in the commit this repository pinned, so the reader could not load. The pin is now ec752c3, which has no build folder. The readiness check now tries the reader itself, not only the package name. (2026-12-22)
+
+## 2026-12-26
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "Where it is right now":
+
 - A green pull request labelled `keep` no longer merges itself here. Until today `auto-merge.yml` never read labels, so one Krish had labelled to wait would have merged as soon as its checks passed. The label counts in any letter case, and it is read again just before the merge. Nothing about the engine or its hold changed. (2026-12-22)
 
 ## 2026-12-26
