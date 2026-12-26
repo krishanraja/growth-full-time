@@ -9,6 +9,18 @@ hand. Nothing in this file describes current behaviour; `NOW.md` and `README.md`
 
 Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
 
+From "What changed recently":
+
+- 2026-12-09 engine/records.py (History.transaction retries on a Windows access-denied error from the lock folder).
+
+From "Where it is right now":
+
+- The two lines in the North Star file that say which of Krish's goals this project helps, and what the project is for, are now plain sentences that make sense to someone who has never seen it. The North Star, its number, target and date are unchanged. (2026-12-25)
+
+## 2026-12-26
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
 From "Where it is right now":
 
 - The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
