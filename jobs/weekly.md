@@ -7,6 +7,10 @@ HANDOVER-*.md, docs/ENGINE.md and MEASUREMENT.md.
 1. Verify persistent private history; run `python3 growth.py run weekly --require-existing-history`.
 2. Read a whole seven-day window, its actual source dates and mature cohorts.
    Never add daily unique counts or call switch-intent an actual comparison.
+   Run `python3 growth.py forecast`: the shares and the listeners who share that
+   each step still ahead needs, at last week's measured rates. "unknown" names the
+   count that is missing; never fill it in. A released weekly report carries its
+   next step.
 3. **What works** (crew/what_works, a fresh session that made nothing): the learning
    register from Krish's verdicts, read-only Buffer analytics on the Full Time
    allowlist and Control Center's ga4_landings. "Confirmed" needs pre-registration,

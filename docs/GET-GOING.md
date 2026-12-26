@@ -107,7 +107,7 @@ Ruling (Krish, 2026-12-26): "Readiness behind the holds." The option he chose re
 
 - [x] **F3.** Read full-time's changed `commercialState`, change the copy rules where the meaning changed, and move the fingerprint. *Built 2026-12-26:* read at full-time commit 8d50a83. Copy that names a release target is now refused. The live report is unchanged while the engine is held; a pack can pass the rules check again.
 - [x] **F4 (part of Step 1).** Carry the weekly plan (G1) and the matchday pack (G2) in the Control Center report, the plan before the pack, so they reach Krish's list on release day. A held report stays empty. *Built 2026-12-26:* `gates.askable` and `reporting.build`, proved against the stand-in (`tests/test_release_day.py`). The live report is unchanged while held. The first released report carries a plan only if it is a workspace run and a plan was queued first (`growth.py spec propose FILE --queue`); the runner Control Center wakes cannot see the queue. Step 1 stays open for check-ins.
-- [ ] **F7.** A weekly forecast: the shares and the sharing listeners each step of the ladder needs. An unmeasured input answers "unknown".
+- [x] **F7.** A weekly forecast: the shares and the sharing listeners each step of the ladder needs. An unmeasured input answers "unknown". *Built 2026-12-26:* `growth.py forecast` (`engine/forecast.py`). Today every answer is unknown, because full-time supplies no weekly count yet. It also needs one count nobody has asked full-time for before: `sharing_listeners`, the fans who made at least one share in the week (MEASUREMENT.md).
 - [ ] **F8 (the code half of Step 7).** A watch on what fans argue about and on rival shows. Code and tests only.
 - [ ] **F5a (Phase 2).** The `row` render step, on made-up fixtures.
 

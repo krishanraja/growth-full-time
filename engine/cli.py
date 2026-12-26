@@ -7,7 +7,7 @@ import sys
 from .records import History, atomic_json
 
 V2 = ('spec', 'formats', 'pack', 'buffer', 'library', 'session', 'dispatch', 'audience', 'fixtures', 'actions',
-      'invariants', 'links', 'learning')
+      'invariants', 'links', 'learning', 'forecast')
 
 
 def _json(path):
@@ -48,6 +48,8 @@ def _add_v2(commands):
     fixtures.add_argument('--date', help='a day in the week to read (YYYY-MM-DD); today in London by default')
     actions = commands.add_parser('actions', help="Krish's actions today and the engine's own to-do")
     actions.add_argument('--all', action='store_true', help='every open one-off setup step, not only the first three')
+    forecast = commands.add_parser('forecast', help='the shares and the sharing listeners each step of the ladder needs')
+    forecast.add_argument('--date', help='work it out as of this London day (YYYY-MM-DD); today by default')
     invariants = commands.add_parser('invariants', help='check every invariant in invariants/registry.json')
     invariants.add_argument('operation', choices=['check'])
     buffer.add_argument('--channels', required=True,
@@ -271,6 +273,11 @@ def _run_v2(args, growth):
         result = actions.compute(growth.LOCAL, reporting.london_today(), state, growth.load_rulings(),
                                  setup_shown=None if args.all else actions.SETUP_SHOWN)
         return '\n'.join(actions.lines(result))
+    if args.command == 'forecast':
+        import datetime as dt
+        from . import forecast, reporting
+        day = dt.date.fromisoformat(args.date) if args.date else reporting.london_today()
+        return forecast.forecast(History(Path(growth.LOCAL) / 'engine').read()['observations'], day)
     if args.command == 'links':
         from . import links
         urls = list(args.urls)
