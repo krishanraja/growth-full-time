@@ -171,6 +171,8 @@ total.
 **Google Analytics 4 landings: `ga4_landing_new_users` and `ga4_landing_sessions`.**
 Google Analytics 4 runs on fulltime.fm (measurement ID `G-W2QL8RKFJ1`, page views
 only). Consent item D7 is still open, and reading aggregates does not close it.
+Since 26 December 2026 it counts only visitors who said yes on the consent banner,
+so a later week is never compared with an earlier one.
 New users and sessions by session source, medium, campaign and manual ad content
 (`utm_content`) are a leading web signal by creative ID: they show which posts sent
 people to the site, not who listened. They are web sessions, never listeners. No
