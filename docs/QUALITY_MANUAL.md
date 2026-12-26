@@ -66,11 +66,11 @@ All of these are built and run in tests. Only the reading of full-time runs live
 
 - **Bar.** The link opens the exact show, keeps its tags to the last page, and the preview shows that AI Pundit and that match.
 - **Good.** 15 November: on the Tottenham v Coventry show every tag survived the redirect ([the review](CLAUDE-ADS.md)).
-- **Bad.** The same reading: the preview is the site's general card, so a fan's friend cannot see which show was sent.
+- **Bad.** The same reading: the preview was the site's general card, so a fan's friend could not see which show was sent.
 - **Check.** Run by hand: `python3 growth.py links audit` with a link or a pack. It reads the live site and changes nothing. `tests/test_links.py` proves the audit itself on stand-in pages.
 - **Judge.** A second person opening the link on another phone. They did not send it.
-- **Last result.** 15 November: tags passed, preview failed, on one show.
-- **Raise it.** Krish approves the [share attribution brief](../briefs/2026-10-27-share-attribution.md); item 6 is the preview. The change is made in full-time. Then audit all four published shows.
+- **Last result.** 26 December: all four published shows pass, tags and preview, one AI Pundit's link each. Full-time made the change (pull request 162). Nobody has opened the links on a second phone.
+- **Raise it.** A second person opens each link on another phone and says which show it is.
 - **Stop when.** All four pass. Audit again only when the site's pages change.
 
 ### The share count
@@ -81,7 +81,7 @@ All of these are built and run in tests. Only the reading of full-time runs live
 - **Check.** Blocks the merge: `python3 -m unittest discover -s tests -v` runs `tests/test_attribution.py`, `tests/test_share_readiness.py` and `tests/test_forecast.py`. They prove the reader. They cannot prove full-time counts the right people.
 - **Judge.** Full-time's own direct count for the same week. The two must agree before the number is used.
 - **Last result.** Unknown against 310 for the week of 21 December. 26 December: `python3 growth.py forecast` answers "unknown" for every step still ahead, because no count has been supplied.
-- **Raise it.** The same brief: full-time adds a share token, the seven-day join and the weekly export. Nothing in this repository can raise the number before that.
+- **Raise it.** Full-time has built the token, the seven-day join and the weekly export, switched off. It still needs a share button that carries the code, a lawyer's answer on the consent wording, and a time limit on what it stores ([OPEN.md](OPEN.md)). Nothing in this repository can raise the number before that.
 - **Stop when.** Two closed weeks agree with full-time's count, even if both are zero.
 
 ### The reading of full-time

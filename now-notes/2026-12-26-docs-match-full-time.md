@@ -1,0 +1,4 @@
+Status: The open list, the measurement pages and the share brief now match full-time as of 26 December. The share count is built there and switched off, the reason full-time's match data is refused is known, and the preview of a shared link passes on all four published shows. The engine is still held. Model spend: $0.
+Changed: The fingerprints of two sections of full-time's `docs/22-vision-and-beta.md` moved after they were read. The release bar did not change, and no copy rule or ruling changed.
+Next: Full-time gets a show out again. Krish decides on the API-Football plan, a full-time session checks one match day, and Krish approves one run of its `daily-ingest.yml`. The proof is a show dated after 19 October in this repository's next reading of full-time.
+North Star check (2026-12-26): recalibration proposed. The target remains 1,250 by 25 January 2027. With no current show and no share count, progress cannot be measured. Only Krish changes the target.

@@ -8,9 +8,12 @@ against 225 for 14–20 December. The target for the open week of 21–27 Decemb
 is 310. Neither the shortfall nor the share of all new listeners can be computed.
 
 ## Product’s next step
-Check the first scheduled 00:15 UTC ingest receipt on the corrected code, as
-described in [Product's recovery plan][product]. Establish whether the match-data
-plan excludes this season before choosing another source or paying for access.
+**Updated 26 December 2026.** The question this page asked is answered: the
+match-data plan does exclude this season. [Full-time's finding][matchdata] gives
+the evidence and four options, and recommends renewing the API-Football plan.
+The next step is Krish's decision on that plan. The share count is built and
+switched off. The rest of this page is the record of 22 December.
+
 A fresh show and the [weekly export](../briefs/2026-10-27-share-attribution.md)
 are separate requirements. Neither one releases an activation hold.
 
@@ -127,7 +130,7 @@ and verify both holds again. Preserve the ledger, publication receipts and
 decision history. Never replay a prior approval to recover a post.
 
 [base]: https://github.com/krishanraja/growth-full-time/tree/35dd0ee0aee2d89b5187cce55cd79faadcdda87c
-[product]: https://github.com/krishanraja/full-time/blob/1cdd41608588f3b61c1125e53cea37d927bf83a8/NOW.md#L41-L71
+[matchdata]: https://github.com/krishanraja/full-time/blob/main/docs/28-match-data-access.md
 [return]: https://github.com/krishanraja/full-time/blob/1cdd41608588f3b61c1125e53cea37d927bf83a8/docs/09-growth.md#L118-L151
 [rail]: https://github.com/krishanraja/growth-full-time/blob/35dd0ee0aee2d89b5187cce55cd79faadcdda87c/state/FULLTIME-NOW.md
 [coverage]: https://github.com/krishanraja/full-time/blob/1cdd41608588f3b61c1125e53cea37d927bf83a8/src/lib/london-date.ts

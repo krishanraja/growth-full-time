@@ -158,8 +158,8 @@ RULES_BASIS = {
     'docs/07-marketing.md ## Release gate': 'a031d5892eb1c5c1',
     'docs/21-go-to-market-agent.md ## Autonomy boundary': 'caceb8bda193b0e3',
     'docs/21-go-to-market-agent.md ## Final gate': '2a29c238153db173',
-    'docs/22-vision-and-beta.md ## The pilot beta': 'dca94cccd872cc16',
-    'docs/22-vision-and-beta.md ## The December release bar': 'd66cb4f3684f7e42',
+    'docs/22-vision-and-beta.md ## The pilot beta': '407f231b046263e6',
+    'docs/22-vision-and-beta.md ## The December release bar': '561582cf082a83ae',
     'docs/product-state.json commercialState': 'a54c8da4f66121ea',
     'docs/product-state.json claims': '7cedc8282c3b45eb',
 }

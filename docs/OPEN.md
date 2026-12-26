@@ -13,11 +13,13 @@ with the date when he confirms it, and close the row here in the same commit.
 
 | Item | Why it matters | Next step |
 |---|---|---|
-| D7 consent (PostHog and Google Analytics) | Must close before the first public post (ruling 1) | Krish rules on it in an interactive session while the engine is held; it closes in the product with counsel's check (`docs/11-legal.md` in full-time) |
+| D7 consent (PostHog and Google Analytics) | Must close before the first public post (ruling 1) | Still open. The consent banner has been live since 26 December 2026 by Krish's ruling, and neither service loads before a yes. What is left is counsel's check: Krish chooses a lawyer to answer the questions in full-time's `docs/11-legal.md` |
 | Handcrafted switch | Until then Control Center may show this engine as autonomous | One click in Control Center |
 | Liverpool v8 | The fastest creative mover; the match ad's first verdict | Listen once, give one verdict: `session/outputs/Liverpool-v8-mid-broadcast-TV-mix.mp3` in the session archive, Drive `06_Reference/creative-handoff/2026-10-27/` |
 | D1 and ORGANIC into force | The per-take gate stays shut until full-time's decision log carries the heading | Approve `briefs/2026-10-27-decision-log-rulings.md`, start a full-time session |
-| Share attribution and rail supply briefs | Without them the North Star stays U4 and there is little fresh to post | Approve both, start full-time sessions |
+| The match-data plan | No new show can be made without it, so there is nothing fresh to post | Decide on the API-Football plan (full-time `docs/28-match-data-access.md` recommends renewing it), then approve one run of full-time's `daily-ingest.yml` |
+| Share count, the live database change | Without a count the North Star stays U4 | The count is built and switched off. Approve the database change once the steps in full-time's `docs/29-share-count.md` before it are done |
+| Rail supply brief, questions 1 to 3 | Only one of six AI Pundits passed on each published match | Approve that part of the brief. Question 4 is answered (below) |
 | Handles and Buffer channels | Nothing can be posted or read back without them | Create YouTube, TikTok and Instagram first; connect to Buffer |
 | `ga4_landings` and any future brand objective | The fan key is already `attributed_new_completers`. Brand counts and landing traffic stay separate. | [Control Center handoff](../briefs/2026-10-27-control-center-measurement.md) |
 | Canva brand kit and six templates | Card production from the approved kit | Run `briefs/2026-10-27-cowork-canva-brand-kit.md` in Cowork |
@@ -30,8 +32,9 @@ with the date when he confirms it, and close the row here in the same commit.
 | Item | Brief |
 |---|---|
 | The decision-log heading for D1 and ORGANIC | `briefs/2026-10-27-decision-log-rulings.md` |
-| Share tokens, the first-touch join and the weekly export | `briefs/2026-10-27-share-attribution.md` |
-| Why nothing has published since the show for 19 October, and the fix. **First step, open now, a read-only diagnosis:** full-time's `NOW.md`, "What is next" | `briefs/2026-10-27-rail-supply.md` |
+| Share tokens, the first-touch join and the weekly export. **Built and switched off** in full-time pull request 163. Still to build: a share button that carries the code, a time limit on the stored rows and a way to delete them | `briefs/2026-10-27-share-attribution.md` |
+| Why nothing has published since the show for 19 October. **Diagnosed 26 December:** the match-data account is on a free plan that refuses the 2026 season (full-time `docs/28-match-data-access.md`). This is confirmed for the key GitHub uses, not yet for the live product's copy. The fix is Krish's row above | `briefs/2026-10-27-rail-supply.md`, question 4 |
+| Why only one of six AI Pundits passes on a match. Not diagnosed | `briefs/2026-10-27-rail-supply.md`, questions 1 to 3 |
 | The release decision heading (RELEASE) | Product's own decision |
 
 ## Control Center
