@@ -11,6 +11,14 @@ Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's l
 
 From "Where it is right now":
 
+- **There is one page for making any part better, and two checks that could not fail now can.** `docs/QUALITY_MANUAL.md` gives each part's bar, check, judge and last reading, and is checked on every pull request. A clip counts toward ready only with a recorded human listening verdict; before, a session could type it. A matchday pack is refused while Full Time's rules have changed unread, which has been so since the reading of 23 December, 23:10 UTC (`state/FULLTIME-NOW.md`, STOP). Nobody has read those new words here yet. The engine stays held. (2026-12-24)
+
+## 2026-12-26
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "Where it is right now":
+
 - The humour reads no longer lose a sound reading to how the reply cites a supplied fact. The pinned engine threw a whole reading away when the reply named the fact as `provided_facts[0]`, or put a target or an extra label where only one value fits: three of eight real replies saved from another caller. The pin is now f23129a, which keeps all eight and still refuses a fact that was not supplied or a quote that is not in the text. Not yet proven on a live read here. (2026-12-22)
 
 ## 2026-12-26
