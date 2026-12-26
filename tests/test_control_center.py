@@ -191,6 +191,15 @@ class StandIn:
         # A field newer than the version sent is refused, as Control Center refuses it.
         if 'credits_spent' in body and tuple(map(int, body['schema_version'].split('.'))) < (1, 16, 0):
             return h._send(400, {'error': 'credits_spent_needs_1.16.0'})
+        for proposal in body['proposals']:
+            staged = {'stage', 'parent_proposal_id'} & set(proposal)
+            if staged and tuple(map(int, body['schema_version'].split('.'))) < (1, 1, 0):
+                return h._send(400, {'error': 'stage_needs_1.1.0'})
+            stage, wall = proposal.get('stage'), proposal['wall']
+            if ((stage == 'plan' and wall == 'none') or (stage == 'check_in' and wall != 'strategy')
+                    or (stage == 'go_live' and wall not in ('send', 'post', 'spend'))
+                    or (stage in ('go_live', 'check_in') and not proposal.get('parent_proposal_id'))):
+                return h._send(400, {'error': 'stage_wall'})
         if set(STATE_FIELDS) & set(body) and tuple(map(int, body['schema_version'].split('.'))) < (1, 20, 0):
             return h._send(400, {'error': 'engine_state_needs_1.20.0'})
         if set(STATE_FIELDS) & set(body) and not self.features:

@@ -84,7 +84,7 @@ Krish: "the engine shows me what it is going to do, I approve, it gets up to go-
 
 Until he switches Full Time to handcrafted in Control Center (one click, on his actions list), Control Center may still show this engine as autonomous; the engine behaves as handcrafted either way. An interactive session, a page, a tool, a prompt or an approved plan never authorises posting.
 
-**Not in the report yet** (Ruling, Krish, 2026-11-15: Full Time v2 lands on main keeping main's Control Center report). The report Control Center receives is main's design: held mode, one `NOT_READY` hold, engine state (1.20.0), credits and AI answers. G1 and G2 are built and queued locally (`engine/gates.py`), and his answers to them are read and settled, but the report does not carry them or any `stage` yet, and the engine is held ("Held" below). Folding them in is a follow-up in `EXECUTION-PLAN.md`.
+**What the report carries** (Ruling, Krish, 2026-11-15: Full Time v2 lands on main keeping main's Control Center report). The report Control Center receives is main's design: held mode, one `NOT_READY` hold, engine state (1.20.0), credits and AI answers. Since 26 December 2026 a released workspace report also carries the queued weekly plan (G1, `stage: "plan"`) and then the matchday packs (G2), and his answers are read and settled. The clean runner that Control Center wakes cannot see that private queue. A held report carries neither ("Held" below). Check-ins are not in the report yet (`EXECUTION-PLAN.md`, follow-ups).
 
 **Earning trust** (Krish, 2026-10-19). Repeated declines or poor work cost it his patience, so:
 

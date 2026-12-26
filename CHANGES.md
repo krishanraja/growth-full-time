@@ -5,6 +5,9 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2026-12-26 A released report now carries the queued weekly plan (G1) and then the matchday packs (G2), so
+  they reach Krish's list. A pack is read again before it is asked: changed rules, a show that is no longer
+  current, an unverified identity or a missing D7 holds it. A held report still carries nothing. No ruling changed.
 - 2026-12-26 Full Time's changed words were read, and packs can pass the rules check again.
   Two lines of `commercialState` changed on 22 December. There is now no public release date at all, and only
   Krish sets a new target; so copy that names a release target or aims at a time is refused

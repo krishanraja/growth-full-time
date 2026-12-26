@@ -69,7 +69,7 @@ Background only, where AGENTS.md wins: [PLAYBOOK.md](PLAYBOOK.md),
 ### When the engine is released
 
 The intended cadence is a Monday plan (G1) and a matchday pack (G2).
-Both are local queues today. The report does not attach either queue.
+Both are queued locally. A released workspace report carries the plan, then the packs.
 A held report has no proposals and a single `NOT_READY` hold. A local
 approval fixture can never supply a live decision. Krish posts by hand
 in Buffer. Growth reads publication receipts.
