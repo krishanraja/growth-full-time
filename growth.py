@@ -1309,7 +1309,7 @@ def self_test():
 
 ENGINE_COMMANDS = ('run', 'history', 'creative', 'experiment', 'metrics', 'assets', 'export', 'cc',
                    'spec', 'formats', 'pack', 'buffer', 'library', 'session', 'dispatch', 'audience', 'ga4',
-                   'fixtures', 'actions', 'invariants', 'links', 'learning')
+                   'fixtures', 'actions', 'invariants', 'links', 'learning', 'forecast')
 
 
 ENGINE_HELP = """engine commands (python3 growth.py <command> --help for each):

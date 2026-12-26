@@ -8,6 +8,9 @@ records it.
 - 2026-12-26 A released report now carries the queued weekly plan (G1) and then the matchday packs (G2), so
   they reach Krish's list. A pack is read again before it is asked: changed rules, a show that is no longer
   current, an unverified identity or a missing D7 holds it. A held report still carries nothing. No ruling changed.
+- 2026-12-26 `growth.py forecast` works out the shares, and the listeners who share, that each step of the ladder
+  needs at last week's measured rates. A count that was not measured answers "unknown". MEASUREMENT.md names one
+  new weekly count for full-time to supply, `sharing_listeners`.
 - 2026-12-26 Full Time's changed words were read, and packs can pass the rules check again.
   Two lines of `commercialState` changed on 22 December. There is now no public release date at all, and only
   Krish sets a new target; so copy that names a release target or aims at a time is refused

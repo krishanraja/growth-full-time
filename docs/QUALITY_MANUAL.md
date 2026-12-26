@@ -78,9 +78,9 @@ All of these are built and run in tests. Only the reading of full-time runs live
 - **Bar.** One weekly total from full-time for exactly Monday to Sunday in London, with its source. Missing is never zero, and website visits are never listeners ([MEASUREMENT.md](../MEASUREMENT.md)).
 - **Good.** `examples/attribution-export.example.json`, which is made up.
 - **Bad.** The 14 December checkpoint of 225 passed with no reading ([NOW.md](../NOW.md)).
-- **Check.** Blocks the merge: `python3 -m unittest discover -s tests -v` runs `tests/test_attribution.py` and `tests/test_share_readiness.py`. They prove the reader. They cannot prove full-time counts the right people.
+- **Check.** Blocks the merge: `python3 -m unittest discover -s tests -v` runs `tests/test_attribution.py`, `tests/test_share_readiness.py` and `tests/test_forecast.py`. They prove the reader. They cannot prove full-time counts the right people.
 - **Judge.** Full-time's own direct count for the same week. The two must agree before the number is used.
-- **Last result.** Unknown against 310 for the week of 21 December.
+- **Last result.** Unknown against 310 for the week of 21 December. 26 December: `python3 growth.py forecast` answers "unknown" for every step still ahead, because no count has been supplied.
 - **Raise it.** The same brief: full-time adds a share token, the seven-day join and the weekly export. Nothing in this repository can raise the number before that.
 - **Stop when.** Two closed weeks agree with full-time's count, even if both are zero.
 

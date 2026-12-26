@@ -722,6 +722,9 @@ def workspace_work(growth, mode, report_mode, offline, observations, require_exi
             read = state if record.get('rail') is not None else {**state, 'rail': None}   # an unread rail proves no show
             asks = gates.askable(growth.LOCAL, read, reporting.utc_now())
             activity.append(gate_line(asks))
+            if mode == 'weekly':
+                from . import forecast
+                activity.append(forecast.line(forecast.forecast(saved['observations'], today)))
             activity += action_lines(growth, today, state, directive, {p['proposal_id'] for p in asks['proposals']})
         degraded = [] if record.get('rail') is not None else ['The live rail was not read; fulltime.fm did not answer.']
         start = reporting.week_window(today)[0].isoformat()
