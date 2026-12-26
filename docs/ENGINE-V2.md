@@ -34,7 +34,7 @@ Status: approved. Ruling (Krish, 2026-10-27): "approved, do it all". Owner: Kris
 
 ## Krish's rulings, 27 October 2026 (record verbatim in CHANGES.md, rulings.json and AGENTS.md)
 
-1. **Go now, with a per-take gate.** Organic brand posts may recruit pilot-beta testers before the December release. A post is eligible once the exact AI Pundit show it links to is published and its facts check out. The 4-of-6 rule applies only to posts that promote a whole match. D7 consent must be closed in the product before the first post.
+1. **Go now, with a per-take gate.** Organic brand posts may recruit pilot-beta testers before release. A post is eligible once the exact AI Pundit show it links to is published and its facts check out. The 4-of-6 rule applies only to posts that promote a whole match. D7 consent must be closed in the product before the first post.
 
    In code this is a new `ORGANIC` exception, kept separate from RELEASE so that AGENTS.md rule 4 still holds. It is in force once rulings.json records it and full-time's decision log carries the heading, which a full-time session adds through a handoff. RELEASE itself gets the R43 fix: `sync` writes `marketing_release` from the decision heading.
 2. **Reserve every handle, push hardest on three.** Krish creates Full Time handles on YouTube, TikTok, Instagram, Threads, X, Facebook and a WhatsApp Channel. The engine pushes daily on TikTok, Reels and Shorts from one vertical master. The other channels get cards and text derived from it. The WhatsApp Channel is a brand broadcast that Krish posts by hand; it is not listener sharing.

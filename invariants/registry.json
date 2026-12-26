@@ -1090,6 +1090,15 @@
    "enforced_by": "engine.launch_copy.names_a_date",
    "test": "tests.test_launch_copy.LaunchCopyTest.test_an_ordinary_or_disguised_subject_is_refused",
    "remains": "Softer wordings with no launch word (\"Something new arrives in January\") are not read; a person reads every draft."
+  },
+  {
+   "id": "INV-RELEASE-TARGET",
+   "rule": "Public copy never says Full Time has a release target, or aims at a time. Only Krish sets one, and none is set.",
+   "origin": "full-time docs/product-state.json, commercialState, as changed on 22 December 2026",
+   "status": "enforced",
+   "enforced_by": "engine.launch_copy.names_a_target",
+   "test": "tests.test_launch_copy.LaunchCopyTest.test_a_release_target_is_refused_with_or_without_a_date",
+   "remains": "It reads release, launch and target words. A hint with none of them (\"Not long now\") is not read; a person reads every draft."
   }
  ]
 }

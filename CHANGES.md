@@ -5,6 +5,18 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2026-12-26 Full Time's changed words were read, and packs can pass the rules check again.
+  Two lines of `commercialState` changed on 22 December. There is now no public release date at all, and only
+  Krish sets a new target; so copy that names a release target or aims at a time is refused
+  (`engine/launch_copy.py`). The product no longer says that each edition publishes on its own automated checks, so
+  no copy may claim it. The ORGANIC ruling's title now says "before release", because December will be missed; his
+  words, its date and its evidence are unchanged. No ruling changed, and both holds remain.
+- 2026-12-26 Krish chose, from the planning session's options, "Readiness behind the holds." for Full Time's part of
+  the growth plan. The option read: "Build everything that makes release day productive, with the pause and both
+  holds untouched, so nothing wakes, asks or goes out. For Full Time the product work (shows and share counting)
+  comes first, and your answer here is recorded as lifting 'do not polish' for this plan." The rows are in
+  `docs/GET-GOING.md`. It releases nothing and approves no ruling.
+
 - 2026-12-24 A clip cannot count toward ready until a person has listened. The engine now reads a recorded
   listening verdict (`engine/listening.py`, docs/LISTENING-STANDARD.md) and refuses a pack that claims one nobody
   recorded. A matchday pack is also refused while Full Time's rules have changed and nobody has read them; before,
