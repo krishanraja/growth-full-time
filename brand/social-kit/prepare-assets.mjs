@@ -26,7 +26,9 @@ const OUT = resolve(process.env.BRAND_KIT_DIR || join(ROOT, 'local', 'brand-kit'
 // The product files render.ts used, as copied for the approved board.
 const SOURCES = ['pundit-cover.ts', 'match-seal.ts', 'match-atmosphere.ts', 'colour.ts', 'club-colours.ts',
   'premier-league.ts', 'pundit/types.ts'];
-const STATIC = [['public/podcast-cover.png', 'podcast-cover.png'], ['src/assets/full-time-wordmark-trim.png', 'full-time-wordmark-trim.png']];
+// The kit's mark is the product's mark on a dark disc, not its podcast cover: the cover carries the name
+// under the mark. It keeps the name podcast-cover.png here because the locked templates read that name.
+const STATIC = [['src/assets/full-time-mark-disc.png', 'podcast-cover.png'], ['src/assets/full-time-wordmark-trim.png', 'full-time-wordmark-trim.png']];
 // The four real published matches on the approved board (slots.json), with the drop each seal is seeded from.
 const MATCHES = [
   { date: '2026-10-19', drop: '519f3f12-1f7d-411a-9021-9f128ffd8496', home: 'Tottenham', away: 'Coventry', score: [3, 1] },
