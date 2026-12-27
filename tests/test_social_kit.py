@@ -1,4 +1,4 @@
-"""The approved social kit (The Switch, revision 2) and the take_clip it renders.
+"""The approved social kit (The Switch, revision 3) and the take_clip it renders.
 
 The lock: spec.md, templates.js and slots.json must match brand/social-kit/LOCK.json, so
 any change to the kit fails here until Krish approves a new revision. The copy rules and
@@ -62,14 +62,16 @@ def png(path, colour, box=None, box_colour=None, size=(1080, 1920)):
 class LockTests(unittest.TestCase):
     def test_the_lock_matches_the_approved_files(self):
         lock = json.loads(text('LOCK.json'))
-        self.assertEqual((lock['kit'], lock['revision']), ('The Switch', 2))
-        self.assertEqual((lock['approval'], lock['approved_on'], lock['approved_by']), ('yes, approve the Full Time social board', '2026-12-27', 'Krish'))
+        self.assertEqual((lock['kit'], lock['revision']), ('The Switch', 3))
+        self.assertEqual((lock['approval'], lock['approved_on'], lock['approved_by']), ('yes, approve the Full Time social board with the new logo', '2026-12-27', 'Krish'))
         self.assertEqual(set(lock['files']), {'spec.md', 'templates.js', 'slots.json'})
         for name, digest in lock['files'].items():
             with self.subTest(name=name):
                 self.assertEqual(lf_sha(KIT / name), digest,
                                  f'{name} differs from the approved revision: a change needs Krish to approve a new revision')
         self.assertEqual(kit_lock()['lock_sha256'], lf_sha(KIT / 'LOCK.json'))
+        self.assertEqual(lock['logo']['file'], 'src/assets/full-time-mark-disc.png')
+        self.assertIn('LOCK.logo.sha256', text('prepare-assets.mjs'))
 
     def test_any_change_to_a_locked_file_breaks_the_lock(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -222,7 +224,7 @@ class Base(unittest.TestCase):
             path = self.layers / name
             return {'file': name, 'bytes': path.stat().st_size, 'sha256': sha(path), 'text': labels + list(extra)}
         instance = json.loads(self.instance_path.read_text(encoding='utf-8'))
-        record = {'schema_version': 1, 'kit': 'The Switch', 'revision': 2, 'lock_sha256': kit_lock()['lock_sha256'],
+        record = {'schema_version': 1, 'kit': 'The Switch', 'revision': 3, 'lock_sha256': kit_lock()['lock_sha256'],
                   'instance': str(self.instance_path), 'instance_sha256': sha(self.instance_path),
                   'size': '1080x1920', 'width': 1080, 'height': 1920, 'time_label': '0:04',
                   'frame0': layer('frame0.png', ['QA fixture audio.']),
@@ -401,7 +403,7 @@ class ComposeTests(Base):
         self.assertEqual(receipt['layers']['progress'], RECT)
         self.assertEqual(receipt['instance_sha256'], sha(self.instance_path))
         self.assertEqual(receipt['design']['lock_sha256'], kit_lock()['lock_sha256'])
-        self.assertEqual((receipt['design']['revision'], receipt['design']['approval']), (2, 'yes, approve the Full Time social board'))
+        self.assertEqual((receipt['design']['revision'], receipt['design']['approval']), (3, 'yes, approve the Full Time social board with the new logo'))
         self.assertEqual((receipt['renderer_version'], receipt['size'], receipt['publication_status']),
                          (assets.RENDERER_VERSION, '1080x1920', 'private_preview'))
         self.assertIn('ASSETS', receipt['holds'])

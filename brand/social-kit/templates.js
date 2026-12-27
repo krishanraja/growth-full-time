@@ -1,4 +1,4 @@
-/* The Switch, revision 2. Browser-side templates. Every artboard is a pure function of slots (window.SLOTS).
+/* The Switch, revision 3. Browser-side templates. Every artboard is a pure function of slots (window.SLOTS).
    Coordinates are true pixels. Text that must be read carries class "t" so render.js can check safe zones. */
 (function(){
 const S = window.SLOTS;

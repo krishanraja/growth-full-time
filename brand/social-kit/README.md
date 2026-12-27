@@ -1,10 +1,10 @@
-# Full Time social kit: The Switch, revision 2
+# Full Time social kit: The Switch, revision 3
 
 The design system for Full Time's organic social posts: take_clip frame 0 and mid frame, the variant cut, Pundit v Pundit rows, morning cards, the match ad end card, share card, thumbnail and the profile grid. Every artboard is a pure function of its slots, rendered at true pixel size.
 
-**Revision 2 is the approved one.** Krish, 27 December 2026, on the whole board: "yes, approve the Full Time social board". It carries the look he approved for Full Time from pictures on 25 December 2026 ("The rest you can upgrade"): Ancizar Serif 700, upright only, in place of the old serif; plain sentence-case labels at 28 to 36px in place of small tracked capitals; dimmed tabs as dark tabs; a new thumbnail. Revision 1 (27 October 2026) is history, and layers made under it are refused: render them again.
+**Revision 3 is the approved one.** Krish, 27 December 2026, on the whole board redrawn with Full Time's new logo: "yes, approve the Full Time social board with the new logo". It changes one thing: the logo is the side-eye football he chose that day, on a dark disc so that it reads on every AI Pundit's colour. Layout, words and colours are those of revision 2, which he approved the same morning ("yes, approve the Full Time social board"). Revision 2 carried the look he approved for Full Time from pictures on 25 December 2026 ("The rest you can upgrade"): Ancizar Serif 700, upright only, in place of the old serif; plain sentence-case labels at 28 to 36px in place of small tracked capitals; dimmed tabs as dark tabs; a new thumbnail. Revision 1 (27 October 2026) is history, and layers made under it are refused: render them again.
 
-The rules are [spec.md](spec.md), copied verbatim from the approved board. [LOCK.json](LOCK.json) holds the SHA-256 of `spec.md`, `templates.js` and `slots.json` with the approval. `tests/test_social_kit.py` fails CI if any of them changes, and `render.js`, `take_clip.js` and the engine refuse to render. A change to the look is a new revision: show Krish the board, and only after his approval update the files, `revision` and the hashes in `LOCK.json` together.
+The rules are [spec.md](spec.md), copied verbatim from the approved board. [LOCK.json](LOCK.json) holds the SHA-256 of `spec.md`, `templates.js` and `slots.json` with the approval, and of the logo picture, which `prepare-assets.mjs` checks. `tests/test_social_kit.py` fails CI if any of them changes, and `render.js`, `take_clip.js` and the engine refuse to render. A change to the look is a new revision: show Krish the board, and only after his approval update the files, `revision` and the hashes in `LOCK.json` together.
 
 ## Files
 
@@ -61,7 +61,7 @@ The motion beyond the cut (the tab blink, the seal stamp, the art band rising) a
 
 A change to the look is a new revision, and only Krish approves one. To draw a board before its lock exists, copy this folder somewhere outside the repository, give the copy a `LOCK.json` with the new hashes that says plainly it is not approved, and run the copy's `render.js` with `BRAND_KIT_DIR` set. Do not change the `LOCK.json` here to do it. Show him the whole board, then, only with his yes:
 
-1. Set `LOCK.json` to the new `revision`, with his exact words in `approval`, the date in `approved_on`, and the new SHA-256 of `spec.md`, `templates.js` and `slots.json` (LF line endings).
+1. Set `LOCK.json` to the new `revision`, with his exact words in `approval`, the date in `approved_on`, and the new SHA-256 of `spec.md`, `templates.js` and `slots.json` (LF line endings), and of the logo picture if it changed.
 2. In `tests/test_social_kit.py`, change the revision, his words, the date and any label that changed. Leave the 4 KB limit, the no-fonts rule, the lime rule and the tamper test as they are.
 3. Update the lines that name the revision in this file, `AGENTS.md` and `docs/QUALITY_MANUAL.md`, and add the change to `CHANGES.md`.
 4. Render, then file the frames in Drive through the Librarian under the new revision's names. Never overwrite an older revision's files.

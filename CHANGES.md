@@ -5,6 +5,9 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2026-12-27 The social kit is The Switch, revision 3. Krish, on the whole board redrawn with the new logo: "yes, approve the Full Time social board with the new logo".
+  Only the logo changed: the side-eye football he chose the same day, on a dark disc. The kit now refuses any other logo
+  picture (`brand/social-kit/LOCK.json`, `prepare-assets.mjs`).
 - 2026-12-27 Full Time's look is read from Drive `Full Time/1 Brand kit (permanent)`, starting at `00 START HERE.md`. Ruling
   (Krish, 2026-12-26): every brand gets one standard brand library in its venture folder. `00_Brand-Assets` is retired. Both
   folders are read only, and rule LIB6 and its test now name both. The October Canva prompt builds the replaced look, so its

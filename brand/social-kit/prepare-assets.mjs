@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The Switch, revision 2: make the kit's assets from a Full Time product checkout.
+// The Switch, revision 3: make the kit's assets from a Full Time product checkout.
 //
 //   node brand/social-kit/prepare-assets.mjs [full-time checkout] [--instance take.json ...]
 //
@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 
 const KIT = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(KIT, '..', '..');
+const LOCK = JSON.parse(readFileSync(join(KIT, 'LOCK.json'), 'utf8'));
 const OUT = resolve(process.env.BRAND_KIT_DIR || join(ROOT, 'local', 'brand-kit'), 'assets');
 
 // The product files render.ts used, as copied for the approved board.
@@ -113,6 +114,10 @@ try {
     if (!existsSync(from)) fail(`the checkout has no ${rel}`);
     copyFileSync(from, join(OUT, name));
     record[rel] = sha256(readFileSync(from));
+    if (name === 'podcast-cover.png' && record[rel] !== LOCK.logo.sha256) {
+      rmSync(join(OUT, name));
+      fail(`${rel} is not the logo Krish approved for this kit. A new logo needs a new revision (README.md).`);
+    }
   }
   const git = spawnSync('git', ['-C', repo, 'rev-parse', 'HEAD'], { encoding: 'utf8' });
   writeFileSync(join(OUT, 'SOURCE.json'), JSON.stringify({ full_time_commit: git.status === 0 ? git.stdout.trim() : null,
