@@ -52,7 +52,7 @@
     },
     {
       "id": "canva-kit",
-      "text": "Run the Cowork prompt in briefs/2026-10-27-cowork-canva-brand-kit.md on your PC: the Full Time brand kit and six templates in Canva, built from the approved social kit.",
+      "text": "Ask a session for a new Canva prompt made from Drive Full Time/1 Brand kit (permanent), then run it in Cowork on your PC: the Full Time brand kit and six templates in Canva. Do not run the October prompt in briefs/; it builds the look you replaced.",
       "minutes": 20,
       "done_when": "manual",
       "done_on": null

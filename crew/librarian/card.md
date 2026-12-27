@@ -17,7 +17,7 @@ Crew card (docs/ENGINE-V2.md, section 2a), loaded whenever anything is filed int
 
 **Rules 8 and 9.** `engine.library.canva_reconcile()` checks the Canva `Growth/` mirror's structure, and `engine.library.stamp_errors()` the `source: <path>@<commit>` stamp on a Drive copy of a public doc. Not built yet: a name pattern for week designs, and the weekly backup on a schedule.
 
-**Never.** Delete or overwrite a file: a new version is a new `_v<n>`, and old ones move to `99_Archive` at week close. Change sharing or permissions. Write outside Growth Build. Write into `00_Brand-Assets`, which is read only.
+**Never.** Delete or overwrite a file: a new version is a new `_v<n>`, and old ones move to `99_Archive` at week close. Change sharing or permissions. Write outside Growth Build. Write into, move or delete either brand folder beside it; both are read only: `1 Brand kit (permanent)`, the source of Full Time's look, and `00_Brand-Assets`, retired.
 
 | Situation | Decision |
 |---|---|

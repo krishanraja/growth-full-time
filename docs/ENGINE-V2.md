@@ -44,7 +44,7 @@ Status: approved. Ruling (Krish, 2026-10-27): "approved, do it all". Owner: Kris
 6. **Production runs on Krish's machine**, where the private baseline and Codex already live.
 7. **A format is ready** when three instances, on three different matches, each get his "post it" with no edits, pass every pre-live check, and have their unit cost and time measured. The engine computes this. No session ever writes "ready".
 8. **Knowing what works and what does not is critical,** so it gets its own owner, the What-Works Analyst (crew #9). That owner is not one of the makers and not the counter.
-9. **A full brand kit is built in Canva** through Cowork with computer use on Krish's PC, from the brand assets in his H drive Ventures folder (Appendix A).
+9. **A full brand kit is built in Canva** through Cowork with computer use on Krish's PC, from the brand assets in his H drive Ventures folder (Appendix A). Since 27 December 2026 those are in `Full Time/1 Brand kit (permanent)` (section 2a).
 10. **Every asset and strategy the engine produces lives in one Growth folder** in Drive (Ventures, Full Time), and the engine is responsible for keeping it easy to find with no sprawl. The home is the existing **`Full Time/Growth Build`** folder, which Krish created on 27 Oct and which is still empty. A second "Growth" folder beside it would be the first sprawl. If he wants a separate one, he says so at approval. A specialist, the Librarian (crew #10 of eleven), owns this (section 2a).
 
 AGENTS.md lines amended to match these rulings:
@@ -131,7 +131,7 @@ CI also gains a **Windows job**.
 
 ## 2a. The Growth library in Drive: one home, no sprawl
 
-Git keeps public code, schemas and the public plan. `local/` stays the working cache and ledger. **`Full Time/Growth Build` in Drive is the private, canonical store for everything the engine produces.** Its tree is fixed, and numbered the same way as Krish's `00_Brand-Assets`:
+Git keeps public code, schemas and the public plan. `local/` stays the working cache and ledger. **`Full Time/Growth Build` in Drive is the private, canonical store for everything the engine produces.** Its tree is fixed, and numbered the way Krish's first brand folder, `00_Brand-Assets`, was:
 
 ```
 Growth Build/
@@ -140,11 +140,13 @@ Growth Build/
   02_Formats/      <format_id>/<lock_version>/   the lock card and approved reference instances
   03_Runs/         <YYYY-Www>/<YYYY-MM-DD>_<home>-<away>/   instances, pack.json, review.json
   04_Learning/     register.csv (current)   <YYYY-Www>/ learning report, what works and what doesn't
-  05_Brand-Kit/    the Canva kit receipt and template IDs (brand assets stay in 00_Brand-Assets, never copied)
+  05_Brand-Kit/    the Canva kit receipt and template IDs (brand assets stay in 1 Brand kit (permanent), never copied)
   06_Reference/    baseline, rulings snapshot, backups/<date>/ (verified private bundles),
                    creative-handoff/2026-10-27/ (the previous session's 12 parts, index, manifests, assembler, START-HERE)
   99_Archive/      <YYYY-Www>/   rejected or superseded items, moved at week close, never deleted
 ```
+
+**Where the brand lives.** Full Time's look is read from `Full Time/1 Brand kit (permanent)` in Drive, beside Growth Build, starting at `00 START HERE.md` (Ruling, Krish, 2026-12-26: every brand gets one standard brand library in its venture folder). That page says which file is for which job and which files are only proposed; nothing proposed is published until Krish says yes. The folder is rebuilt from the product's code by `scripts/brand-kit` in krishanraja/ai-harness, never edited by hand. Posts about a match are still drawn by this repository's own approved social kit (`brand/social-kit/`). `00_Brand-Assets` is retired: it holds the look before 26 December 2026, and nothing new is made from it. The engine never writes to, moves or deletes either folder.
 
 **Adopting what is already there.** The previous session's 17 files sat at the root of Growth Build. On 27 October they moved together, unrenamed, into `06_Reference/creative-handoff/2026-10-27/`. Drive file IDs survive a move, and the handoff JSON identifies every part by ID and SHA-256, so restore keeps working. The new `00_START-HERE/START-HERE.md` links to that folder first, and the repo's HANDOVER-2026-10-27-CREATIVES.md and NOW.md get a one-line pointer update in the same PR. Their numbered-part method and `assemble_fulltime_handoff.py`, which exist because the Drive connector caps uploads at 100 MB, become the Librarian's backup component (`library bundle|assemble`), with tests.
 
@@ -163,7 +165,7 @@ Growth Build/
 
    A file whose SHA-256 is already filed is refused, and the existing copy is linked instead.
 5. **Never overwrite, never delete.** A new version is a new `_v<n>` file. At week close the old version and any rejects move to `99_Archive`.
-6. **Never change sharing or permissions, never write outside Growth Build, and read `00_Brand-Assets` read-only.**
+6. **Never change sharing or permissions, never write outside Growth Build, and read both brand folders read-only:** `1 Brand kit (permanent)`, the source, and `00_Brand-Assets`, retired.
 7. **Weekly reconcile** (inside the Monday run):
    - files outside the tree, orphans, duplicates and misnamed files must all be **zero**, or a `LIBRARY` hold leads the report;
    - START-HERE's "This week" links are refreshed.
@@ -354,7 +356,7 @@ A run only fills slots. One 1080x1920 master gets a creative ID per channel, all
 
 | Tool | Placement | Use |
 |---|---|---|
-| Canva | main: full_time; "zero limits" | Brand kit via Cowork (Appendix A), then all cards through `autofill-design` when `get-brand-template-dataset` returns the fields; fallback `copy-design` plus `edit-design`; readback with `read-design`; `export-design` hashed |
+| Canva | main: full_time; "zero limits" | Brand kit via Cowork (Appendix A), from Drive `1 Brand kit (permanent)`, then all cards through `autofill-design` when `get-brand-template-dataset` returns the fields; fallback `copy-design` plus `edit-design`; readback with `read-design`; `export-design` hashed |
 | ChatGPT Images | ruling of 27 Oct: publication stills | New still imagery only where product art is not enough |
 | Higgsfield / Runway | some: full_time | `match_ad` only: stills first, then a short realism proof, then full video only after the proof passes, behind the weekly `spend` (still 2.75 credits, Seedance clip 210) |
 | Epidemic Sound | main: full_time | Music for own channels (Creator plan); recording ID per asset |
@@ -383,13 +385,13 @@ A run only fills slots. One 1080x1920 master gets a creative ID per channel, all
   - the price per credit.
 - Record rulings 1 to 12 and the AGENTS.md amendments, and send the full-time decision-log handoff.
 - Move the previous session's handoff set into `06_Reference/creative-handoff/2026-10-27/`. Download one part, hash it, and match it against the index; this closes the "remote bytes not independently checked" gap.
-- Krish runs Appendix A in Cowork and switches Full Time to handcrafted.
+- Krish runs the Canva prompt in Cowork (Appendix A says which) and switches Full Time to handcrafted.
 - Create the Growth Build tree and START-HERE, using the Drive connector in his own folder. This is a folder and file write, so it happens only after plan approval. Then file this plan's mirror in `01_Strategy/2026-W44/`. Verify that the H drive is the Drive for Desktop mount.
 - **Accept when:**
   - the baseline JSON exists from real logs, or is marked a lower bound;
   - private state is located;
   - rulings are recorded with their tests;
-  - `list-brand-kits` shows "Full Time" with the source colours and fonts;
+  - `list-brand-kits` shows "Full Time" with the colours and fonts of `1 Brand kit (permanent)`;
   - `get-brand-template-dataset` returns the 7 fields, or the fallback is recorded;
   - the Drive readback shows the fixed tree, START-HERE and an `INDEX.csv` that reconciles to zero findings.
 
@@ -484,4 +486,4 @@ A run only fills slots. One 1080x1920 master gets a creative ID per channel, all
 
 ## Appendix A: the Cowork prompt for the Canva design system
 
-The prompt Krish runs in Cowork on his PC is filed as [briefs/2026-10-27-cowork-canva-brand-kit.md](../briefs/2026-10-27-cowork-canva-brand-kit.md). The Canva folder `Full Time / Growth / Templates` already exists for it, and the receipt lands in `Growth Build/05_Brand-Kit`. Once the kit and templates exist, Claude tags the autofill fields through the Canva connector and verifies them with `get-brand-template-dataset`.
+**Out of date, do not run:** the prompt filed as [briefs/2026-10-27-cowork-canva-brand-kit.md](../briefs/2026-10-27-cowork-canva-brand-kit.md) builds the look Full Time had before 26 December 2026, from the retired `00_Brand-Assets`. When the Canva kit is wanted, a session first writes a new prompt from Drive `Full Time/1 Brand kit (permanent)`, starting at `00 START HERE.md`, and Krish runs that one in Cowork on his PC. The Canva folder `Full Time / Growth / Templates` already exists for it, and the receipt lands in `Growth Build/05_Brand-Kit`. Once the kit and templates exist, Claude tags the autofill fields through the Canva connector and verifies them with `get-brand-template-dataset`.

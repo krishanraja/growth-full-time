@@ -20,7 +20,7 @@ By 31 January 2027, most new Full Time listeners arrive because a fan shared an 
 6. Production runs on Krish's machine.
 7. Ready = three no-edit "post it" verdicts on three matches, on a pinned lock, cost measured.
 8. What-Works Analyst owns what works; the Measurement Analyst owns the number.
-9. A full Canva brand kit, built through Cowork from the approved social kit.
+9. A full Canva brand kit, built through Cowork from Drive `1 Brand kit (permanent)`.
 10. Everything lives in Drive `Growth Build`, filed by the Librarian.
 11. A match ad may link to Today only while Today has a live show.
 12. Each format goes live on its own readiness.

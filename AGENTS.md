@@ -50,7 +50,7 @@ Krish approved [docs/ENGINE-V2.md](docs/ENGINE-V2.md) on 27 October 2026: "appro
 6. **Production runs on Krish's machine**, where the private baseline and Codex live.
 7. **A format is ready** after three no-edit "post it" verdicts on three different matches, each passing every pre-live check on a pinned lock with its unit cost and minutes measured, computed from his decisions, never written.
 8. **What works is owned** by the What-Works Analyst; **measurement** by the Measurement Analyst, which includes Google Analytics 4 landings by creative ID ("make sure this is a part of your Measurement Specialist"), kept apart from listener numbers.
-9. **A full brand kit is built in Canva** through Cowork on Krish's PC (`briefs/2026-10-27-cowork-canva-brand-kit.md`), from the approved social kit (`brand/social-kit/`).
+9. **A full brand kit is built in Canva** through Cowork on Krish's PC, from Full Time's brand library, the folder `Full Time/1 Brand kit (permanent)` in Drive; start at `00 START HERE.md`. Posts about a match keep the approved social kit (`brand/social-kit/`). `00_Brand-Assets` is retired, and the October prompt built from it (`briefs/2026-10-27-cowork-canva-brand-kit.md`) is not run. Neither brand folder is ever written to, moved or deleted.
 10. **Everything the engine produces lives in Drive** in `Ventures/Full Time/Growth Build`, kept findable by the Librarian with no sprawl.
 11. **Brand match ads may link to Today**, never claiming a show exists for their match, and only while Today has a live show.
 12. **Each format goes live on its own readiness.**

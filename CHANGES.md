@@ -5,6 +5,11 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2026-12-27 Full Time's look is read from Drive `Full Time/1 Brand kit (permanent)`, starting at `00 START HERE.md`. Ruling
+  (Krish, 2026-12-26): every brand gets one standard brand library in its venture folder. `00_Brand-Assets` is retired. Both
+  folders are read only, and rule LIB6 and its test now name both. The October Canva prompt builds the replaced look, so its
+  brief says not to run it, and his Canva action asks a session for a new prompt first. No hold, format or ruling in
+  `rulings.json` changed.
 - 2026-12-27 The social kit is approved as The Switch, revision 2. Krish, on the whole board sent on 26 December:
   "yes, approve the Full Time social board". Revision 2 sets names, scores and quotes in Ancizar Serif 700 (upright only),
   turns the small tracked capital labels into plain sentence-case labels at 28 to 36px, draws a dimmed tab as a dark
