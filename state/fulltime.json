@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "25d3bc13dab4e19c",
-    "NOW.md": "180a7ec45f331510",
+    "NOW.md": "d7cbeeef2f09e547",
     "docs/00-product.md": "509744feda11308a",
     "docs/01-brand.md": "91fd658ff354a5e9",
     "docs/07-marketing.md": "9fdffd71650aa466",
@@ -17,87 +17,23 @@
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
-    "AGENTS.md",
-    "NOW.md",
-    "docs/00-product.md",
-    "docs/01-brand.md",
-    "docs/09-growth.md",
-    "docs/11-legal.md",
-    "docs/12-roadmap.md",
-    "docs/19-release-state.md",
-    "docs/22-vision-and-beta.md",
-    "docs/product-state.json"
+    "NOW.md"
   ],
   "commits": [
     {
-      "date": "2026-12-27T00:21:33Z",
-      "sha": "04ca05e16d",
+      "date": "2026-12-27T07:58:13Z",
+      "sha": "ab452af232",
       "subject": "docs(closeout): fold closeout notes into NOW.md"
     },
     {
-      "date": "2026-12-27T00:20:29Z",
-      "sha": "2fc650276c",
-      "subject": "Full Time in its own look: the clubs and the score fill the screen (#165)"
+      "date": "2026-12-27T07:58:00Z",
+      "sha": "a54cdf720c",
+      "subject": "feat: stop a nightly run at $6 of model spend (#167)"
     },
     {
-      "date": "2026-12-27T00:10:31Z",
-      "sha": "c90a9ba15a",
-      "subject": "docs(canon): sync the canon block to v2026.12.26.7 (#168)"
-    },
-    {
-      "date": "2026-12-26T23:47:18Z",
-      "sha": "ac37bac95a",
-      "subject": "docs(steward): 2026-12-26 re-stamp NOW.md head"
-    },
-    {
-      "date": "2026-12-26T23:18:33Z",
-      "sha": "8b4f07edd3",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-26T23:18:17Z",
-      "sha": "57549400b3",
-      "subject": "Documents: the next step, what is live, and what the beta numbers can see (#166)"
-    },
-    {
-      "date": "2026-12-26T22:08:54Z",
-      "sha": "d7451bf3b6",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-26T22:07:41Z",
-      "sha": "342aab1fb4",
-      "subject": "Count listeners who arrive from a shared link, switched off (#163)"
-    },
-    {
-      "date": "2026-12-26T20:07:52Z",
-      "sha": "eee3d8d4a4",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-26T20:05:55Z",
-      "sha": "353a0fd89b",
-      "subject": "Ask before analytics loads: the consent banner (#164)"
-    },
-    {
-      "date": "2026-12-26T19:18:34Z",
-      "sha": "d6138df94f",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-26T19:18:22Z",
-      "sha": "340b6137d0",
-      "subject": "docs: why the match data stopped, and what restoring it costs (#161)"
-    },
-    {
-      "date": "2026-12-26T18:44:04Z",
-      "sha": "9c0cc91e3a",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-26T18:41:33Z",
-      "sha": "552ae8dee0",
-      "subject": "Preview the show, not the site, when a show is shared (#162)"
+      "date": "2026-12-27T05:10:47Z",
+      "sha": "5e67f463b4",
+      "subject": "chore(north-star): 0 against 214 this week, U5"
     }
   ],
   "decisions": [
@@ -131,15 +67,8 @@
     }
   ],
   "notes": [],
-  "open_pulls": [
-    {
-      "branch": "claude/nightly-run-limit-2026-12-26",
-      "number": 167,
-      "title": "Stop each nightly run at $6 of model spend",
-      "updated": "2026-12-26T22:32:45Z"
-    }
-  ],
-  "previous_sha": "8d50a83776e681cfd57da6ef2f19123e9b227de0",
+  "open_pulls": [],
+  "previous_sha": "04ca05e16d400e932b95b4d4907dd9743a24797f",
   "push": {
     "open": false,
     "why": "no published show verified for 2026-12-26, yesterday in London (latest listed coverage 2026-10-19)"
@@ -264,6 +193,6 @@
       "status": "pending"
     }
   },
-  "sha": "04ca05e16d400e932b95b4d4907dd9743a24797f",
-  "synced_at": "2026-12-27T01:39:10+00:00"
+  "sha": "ab452af2324ccb27d118b18afa742c924b990a33",
+  "synced_at": "2026-12-27T08:57:31+00:00"
 }

@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `04ca05e16d` and from fulltime.fm on 2026-12-27T01:39:10+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `ab452af232` and from fulltime.fm on 2026-12-27T08:57:31+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
@@ -20,16 +20,7 @@ No published show verified for 2026-12-26, yesterday in London (latest listed co
 
 Read these again before drafting anything:
 
-- changed: `AGENTS.md`
 - changed: `NOW.md`
-- changed: `docs/00-product.md`
-- changed: `docs/01-brand.md`
-- changed: `docs/09-growth.md`
-- changed: `docs/11-legal.md`
-- changed: `docs/12-roadmap.md`
-- changed: `docs/19-release-state.md`
-- changed: `docs/22-vision-and-beta.md`
-- changed: `docs/product-state.json`
 
 ## Krish's actions
 
@@ -91,21 +82,10 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `04ca05e16d` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
-- `2fc650276c` 2026-12-27 Full Time in its own look: the clubs and the score fill the screen (#165)
-- `c90a9ba15a` 2026-12-27 docs(canon): sync the canon block to v2026.12.26.7 (#168)
-- `ac37bac95a` 2026-12-26 docs(steward): 2026-12-26 re-stamp NOW.md head
-- `8b4f07edd3` 2026-12-26 docs(closeout): fold closeout notes into NOW.md
-- `57549400b3` 2026-12-26 Documents: the next step, what is live, and what the beta numbers can see (#166)
-- `d7451bf3b6` 2026-12-26 docs(closeout): fold closeout notes into NOW.md
-- `342aab1fb4` 2026-12-26 Count listeners who arrive from a shared link, switched off (#163)
-- `eee3d8d4a4` 2026-12-26 docs(closeout): fold closeout notes into NOW.md
-- `353a0fd89b` 2026-12-26 Ask before analytics loads: the consent banner (#164)
-- `d6138df94f` 2026-12-26 docs(closeout): fold closeout notes into NOW.md
-- `340b6137d0` 2026-12-26 docs: why the match data stopped, and what restoring it costs (#161)
-- `9c0cc91e3a` 2026-12-26 docs(closeout): fold closeout notes into NOW.md
-- `552ae8dee0` 2026-12-26 Preview the show, not the site, when a show is shared (#162)
+- `ab452af232` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
+- `a54cdf720c` 2026-12-27 feat: stop a nightly run at $6 of model spend (#167)
+- `5e67f463b4` 2026-12-27 chore(north-star): 0 against 214 this week, U5
 
 ## Work in flight (open pull requests)
 
-- #167 Stop each nightly run at $6 of model spend (`claude/nightly-run-limit-2026-12-26`, updated 2026-12-26)
+- none
