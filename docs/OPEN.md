@@ -51,7 +51,6 @@ with the date when he confirms it, and close the row here in the same commit.
 | Caption timing and motion | Word timings to light the current word; the tab blink, seal stamp and cut, as `brand/social-kit/spec.md` specifies |
 | Render steps beyond take_clip | The four recipes are registered and lockable; the steps behind `morning_card` (`canva_autofill`, `canva_export`), `row` and `match_ad` (`tv_mix` and its render) are not built |
 | Canva fields and the morning_card slots | The Cowork templates name quote, pundit, home, away, score, date, cta; the recipe's slots are fixture_ref, pundits, headline, kicker, caption, link. Map them when `canva_autofill` is built (headline from quote, kicker from the match line) |
-| Kit frames into Drive | `node brand/social-kit/render.js`, then the Librarian files `local/brand-kit/frames/` into `05_Brand-Kit` |
 | Prepaid credits (GET-GOING Step 6) | Switch the paused daily task back on after release (`docs/CREDITS-SESSION.md`); stills first |
 | The protocol copy | `docs/control-center/bundle.json` holds its version, and every report says whether Control Center still serves it. Before the first run after release, re-copy it if it is behind, read what every version after 1.22.0 gives a venture engine and adopt only what this engine uses (GET-GOING, "Before release", item 2) |
 
