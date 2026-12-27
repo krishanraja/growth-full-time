@@ -1,5 +1,7 @@
 # Cowork prompt: the Full Time design system in Canva (27 October 2026)
 
+**Out of date since 26 December 2026, do not run it: it builds a look Krish has replaced, from the retired folder `00_Brand-Assets`. Full Time's look is now in Drive, `Full Time/1 Brand kit (permanent)`; start at `00 START HERE.md` there.**
+
 Krish runs this in Cowork on his PC with the Full Time folder in Ventures open on his H drive and Canva logged in. It builds the brand kit and six templates; the kit itself cannot be made through the Canva connector. Afterwards Claude tags the autofill fields through the connector and checks them with `get-brand-template-dataset`. The receipt lands in `Growth Build/05_Brand-Kit`. Ruling (Krish, 2026-10-27): "ensure there is a full brand kit built in Canva".
 
 Paste everything below the line.

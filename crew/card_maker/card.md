@@ -7,7 +7,7 @@ Crew card (docs/ENGINE-V2.md, section 3), loaded for `morning_card` and for ever
 **Runner.** Claude, through the Canva connector. Cards are filled with `autofill-design` when `get-brand-template-dataset` returns the fields (`quote`, `pundit`, `home`, `away`, `score`, `date`, `cta`); otherwise `copy-design` then `edit-design`. Then `read-design` and a hashed `export-design`.
 
 **Owns.**
-- The six Full Time templates in Canva `Growth/Templates`, pinned by ID from the brand-kit receipt.
+- The six Full Time templates in Canva `Growth/Templates`, pinned by ID from the brand-kit receipt. Their look comes from Drive `Full Time/1 Brand kit (permanent)`; a template made from the retired `00_Brand-Assets` is not pinned.
 - The exported file per channel, with its SHA-256 and dimensions.
 
 **Lint before acting: `engine.crew.card_lint()`.** Given the card, its recipe (`engine.formats.recipe()`) and the pinned template IDs, it refuses an unpinned template, a card without "AI Pundit", a league or broadcaster mark in the text, and a size that is not the channel's cut. Club crests and player images are checked by eye.

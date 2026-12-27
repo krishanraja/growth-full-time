@@ -760,7 +760,7 @@
   },
   {
    "id": "LIB6",
-   "rule": "Never change sharing or permissions, never write outside Growth Build, and read 00_Brand-Assets read only.",
+   "rule": "Never change sharing or permissions, never write outside Growth Build, and read both brand folders read only: 1 Brand kit (permanent), the source, and 00_Brand-Assets, retired.",
    "origin": "library rule 6",
    "status": "enforced",
    "enforced_by": null,

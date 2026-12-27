@@ -22,7 +22,7 @@ with the date when he confirms it, and close the row here in the same commit.
 | Rail supply brief, questions 1 to 3 | Only one of six AI Pundits passed on each published match | Approve that part of the brief. Question 4 is answered (below) |
 | Handles and Buffer channels | Nothing can be posted or read back without them | Create YouTube, TikTok and Instagram first; connect to Buffer |
 | `ga4_landings` and any future brand objective | The fan key is already `attributed_new_completers`. Brand counts and landing traffic stay separate. | [Control Center handoff](../briefs/2026-10-27-control-center-measurement.md) |
-| Canva brand kit and six templates | Card production from the approved kit | Run `briefs/2026-10-27-cowork-canva-brand-kit.md` in Cowork |
+| Canva brand kit and six templates | Card production from the approved kit | Ask a session for a new prompt made from Drive `Full Time/1 Brand kit (permanent)`, then run it in Cowork. The one in `briefs/2026-10-27-cowork-canva-brand-kit.md` builds the replaced look: do not run it |
 | Baseline from his machine | The 20x cost target needs a real baseline | Let a session run `scripts/baseline.py` over his Codex and Claude logs |
 | D2 and D3 | Coverage of every weekend match; sign-up and the morning recap | Not needed yet. The engine asks once it is released, one ruling at a time |
 | Hosted task prompts | The hosted morning and weekly tasks must match `automations.json` | Copy the two prompts into the hosted tasks, or ask a hosted session to |

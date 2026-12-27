@@ -1,0 +1,4 @@
+Status: Full Time's look is now read from the folder `1 Brand kit (permanent)` in the venture's Drive folder, which holds the look live on fulltime.fm since 26 December 2026. `00_Brand-Assets` is named as retired. Both are read only: rule LIB6 names both, and its test fails if either could be filed into. The October Canva prompt builds the replaced look, so its brief says not to run it. Nothing in Drive or Canva changed, and both holds stand.
+Changed: The Librarian and Card Maker cards, AGENTS.md ruling 9, docs/ENGINE-V2.md, the open list, Krish's Canva action (a session writes a new prompt from the kit first) and the failure register. Still to do elsewhere: the new folder should be recorded in krishanraja/filearchives if that repository does not already say so; this session could not read it.
+Next: The next session that makes a post renders its layers again under revision 2 before anything is packed.
+North Star check (2026-12-27): holds.

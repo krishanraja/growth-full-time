@@ -558,6 +558,19 @@ class RuleTests(unittest.TestCase):
                  for node in ast.walk(tree) if isinstance(node, ast.Call)}
         self.assertFalse({c for c in calls if any(w in c.lower() for w in ('share', 'permission', 'trash'))})
         self.assertFalse({c for c in calls if c in ('rmtree', 'rmdir')})
+        # Both brand folders are read only: the rule and the card name each, and no path into either can be filed.
+        rule = next(e['rule'] for e in invariants.load() if e['id'] == 'LIB6')
+        card = (ROOT / 'crew' / 'librarian' / 'card.md').read_text(encoding='utf-8')
+        never = next(line for line in card.splitlines() if line.startswith('**Never.**'))
+        for brand in ('1 Brand kit (permanent)', '00_Brand-Assets'):
+            with self.subTest(brand=brand):
+                self.assertIn(brand, rule)
+                self.assertIn(brand, never)
+                self.assertNotIn(brand, library.TREE)
+                for folder in (brand, brand + '/logos', '05_Brand-Kit/' + brand):
+                    self.assertTrue(library.folder_errors(folder), folder)
+                    with self.assertRaises(ValueError):
+                        library.file_plan([], folder + '/2026-W52_logo_v1.png', 'a' * 64, 1, 'asset', 'test')
 
 
 if __name__ == '__main__':
