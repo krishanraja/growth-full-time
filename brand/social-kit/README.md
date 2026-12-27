@@ -1,8 +1,8 @@
-# Full Time social kit: The Switch, revision 1
+# Full Time social kit: The Switch, revision 2
 
 The design system for Full Time's organic social posts: take_clip frame 0 and mid frame, the variant cut, Pundit v Pundit rows, morning cards, the match ad end card, share card, thumbnail and the profile grid. Every artboard is a pure function of its slots, rendered at true pixel size.
 
-**Approved.** Krish, 27 October 2026: "I like it. Looks good."
+**Revision 2 is the approved one.** Krish, 27 December 2026, on the whole board: "yes, approve the Full Time social board". It carries the look he approved for Full Time from pictures on 25 December 2026 ("The rest you can upgrade"): Ancizar Serif 700, upright only, in place of the old serif; plain sentence-case labels at 28 to 36px in place of small tracked capitals; dimmed tabs as dark tabs; a new thumbnail. Revision 1 (27 October 2026) is history, and layers made under it are refused: render them again.
 
 The rules are [spec.md](spec.md), copied verbatim from the approved board. [LOCK.json](LOCK.json) holds the SHA-256 of `spec.md`, `templates.js` and `slots.json` with the approval. `tests/test_social_kit.py` fails CI if any of them changes, and `render.js`, `take_clip.js` and the engine refuse to render. A change to the look is a new revision: show Krish the board, and only after his approval update the files, `revision` and the hashes in `LOCK.json` together.
 
@@ -34,7 +34,7 @@ The checkout is the first argument, else `FULL_TIME_REPO`, else `../full-time` b
 node brand/social-kit/render.js
 ```
 
-Needs Node with Playwright (`require('playwright')`) and Google Fonts (Instrument Serif, Schibsted Grotesk) over the network. It writes `local/brand-kit/board.html`, the frames to `local/brand-kit/frames/` under Growth Build library names for `05_Brand-Kit` (`2026-W44_social-kit-<frame>_v1.png`: the approval week and the revision), and `local/brand-kit/manifest.json` with each output's bytes and SHA-256. It exits 1 on a changed locked file, missing assets, text outside the 9:16 safe area, text overflow, banned copy or a broken grid rule. Check a name with `python3 growth.py library name 05_Brand-Kit/<name>`; the Librarian files the frames in Drive. The render is deterministic: on 27 October 2026 all 21 frames matched the approved board byte for byte.
+Needs Node with Playwright (`require('playwright')`) and Google Fonts (Ancizar Serif, Schibsted Grotesk) over the network. It writes `local/brand-kit/board.html`, the frames to `local/brand-kit/frames/` under Growth Build library names for `05_Brand-Kit` (`2026-W44_social-kit-<frame>_v1.png`: the approval week and the revision), and `local/brand-kit/manifest.json` with each output's bytes and SHA-256. It exits 1 on a changed locked file, missing assets, text outside the 9:16 safe area, text overflow, banned copy or a broken grid rule. Check a name with `python3 growth.py library name 05_Brand-Kit/<name>`; the Librarian files the frames in Drive. The render is deterministic: on 27 October 2026 all 21 frames matched the approved board byte for byte.
 
 `BRAND_KIT_DIR` moves `local/brand-kit` elsewhere (it must hold `assets/`).
 
@@ -56,3 +56,12 @@ Needs Node with Playwright (`require('playwright')`) and Google Fonts (Instrumen
 3. **The video.** Add `"size": "1080x1920"`, `"layers": "<that folder>"` and `"instance": "<instance.json>"` to the render manifest (one segment, matching the instance's `audio`), then `python3 growth.py assets render <manifest.json>`. FFmpeg holds frame 0 for the first second, then shows the plates in caption order over the published audio at 30 frames a second, and draws the lime fill growing with the audio in the track's rectangle. Every renderer check still applies (hashes, quote exactness, bounds, the AI label on every layer, creative ID rules, holds), and the receipt carries the layer and instance hashes and the kit's lock.
 
 The motion beyond the cut (the tab blink, the seal stamp, the art band rising) and the end card are not in the video yet.
+
+## Making a new revision
+
+A change to the look is a new revision, and only Krish approves one. To draw a board before its lock exists, copy this folder somewhere outside the repository, give the copy a `LOCK.json` with the new hashes that says plainly it is not approved, and run the copy's `render.js` with `BRAND_KIT_DIR` set. Do not change the `LOCK.json` here to do it. Show him the whole board, then, only with his yes:
+
+1. Set `LOCK.json` to the new `revision`, with his exact words in `approval`, the date in `approved_on`, and the new SHA-256 of `spec.md`, `templates.js` and `slots.json` (LF line endings).
+2. In `tests/test_social_kit.py`, change the revision, his words, the date and any label that changed. Leave the 4 KB limit, the no-fonts rule, the lime rule and the tamper test as they are.
+3. Update the lines that name the revision in this file, `AGENTS.md` and `docs/QUALITY_MANUAL.md`, and add the change to `CHANGES.md`.
+4. Render, then file the frames in Drive through the Librarian under the new revision's names. Never overwrite an older revision's files.

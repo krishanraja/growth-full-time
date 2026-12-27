@@ -5,6 +5,12 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2026-12-27 The social kit is approved as The Switch, revision 2. Krish, on the whole board sent on 26 December:
+  "yes, approve the Full Time social board". Revision 2 sets names, scores and quotes in Ancizar Serif 700 (upright only),
+  turns the small tracked capital labels into plain sentence-case labels at 28 to 36px, draws a dimmed tab as a dark
+  tab, and redraws the thumbnail. `brand/social-kit/LOCK.json` now holds revision 2 and his words; revision 1 (27
+  October) is history. Layers made under revision 1 are refused and have to be rendered again. This approves the
+  look only: it releases nothing, lifts neither hold, and no ruling in `rulings.json` changed.
 - 2026-12-26 Two sections of full-time's `docs/22-vision-and-beta.md` were read again and their fingerprints moved
   (full-time pull request 166). They now say that PostHog sees only testers who said yes to the consent banner. The
   release bar, who is invited and what may be claimed did not change, so no copy rule changed. Both holds remain.

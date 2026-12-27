@@ -58,7 +58,7 @@ Krish approved [docs/ENGINE-V2.md](docs/ENGINE-V2.md) on 27 October 2026: "appro
 14. **"Automate within platform rules."** Only official APIs, only actions each platform allows, and every action type needs his ruling first, recorded in `engagement-actions.json` and known in code. Follow or unfollow automation, mass liking, unsolicited DMs, follow-for-follow, engagement bait and bought followers stay banned in code.
 15. **Google Analytics comes from Control Center** ("just get google analytics data from control center, much easier", superseding "Direct read-only API" the same day): its daily directive carries the week's landings once Control Center builds the read (`briefs/2026-10-27-control-center-measurement.md`). Krish sets nothing up; the direct readers in `docs/GA4-ACCESS.md` stay as unused fallbacks.
 
-Later rulings the same day: the social kit "The Switch, revision 1" is approved ("I like it. Looks good."), pinned in `brand/social-kit/LOCK.json`; its "AI Pundit" disclosure is enough ("Ai pundit is fine").
+Later rulings the same day: the social kit "The Switch" is approved; revision 2 is the current one ("yes, approve the Full Time social board", Krish, 27 December), pinned in `brand/social-kit/LOCK.json`; its "AI Pundit" disclosure is enough ("Ai pundit is fine").
 
 ### How the rulings run in code
 

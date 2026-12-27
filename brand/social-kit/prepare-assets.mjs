@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The Switch, revision 1: make the kit's assets from a Full Time product checkout.
+// The Switch, revision 2: make the kit's assets from a Full Time product checkout.
 //
 //   node brand/social-kit/prepare-assets.mjs [full-time checkout] [--instance take.json ...]
 //

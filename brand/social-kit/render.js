@@ -1,4 +1,5 @@
-// The Switch, revision 1: the approved Full Time social kit (brand/social-kit/README.md).
+// The Switch, revision 2: the Full Time social kit (brand/social-kit/README.md).
+// Revision 2 changes the type (Ancizar Serif 700, upright; plain sentence-case labels) and the thumbnail.
 // node brand/social-kit/render.js
 //   reads   local/brand-kit/assets/ (made by prepare-assets.mjs)
 //   writes  local/brand-kit/board.html, local/brand-kit/frames/<library name>.png at true pixel size,
@@ -37,69 +38,69 @@ const frameName = (L, id) => `${isoWeek(L.approved_on)}_social-kit-${id.toLowerC
 
 const CSS = `
 :root{--ground:#1c1611;--ground2:#15110d;--raise:#261f19;--ink:#f1e9da;--ink2:#b9ac98;--ink3:#998c7a;--hair:rgba(241,233,218,.13);
---lime:oklch(0.88 0.24 138);--serif:'Instrument Serif',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif}
+--lime:oklch(0.88 0.24 138);--serif:'Ancizar Serif',serif;--sans:'Schibsted Grotesk',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--ground2);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 body.only{background:#000}
-.it{font-style:italic}.serif{font-family:var(--serif);font-weight:400}.sans{font-family:var(--sans)}
+.it{font-style:normal}.serif{font-family:var(--serif);font-weight:700;font-variant-numeric:lining-nums;letter-spacing:-.015em}.sans{font-family:var(--sans)}
 .hy{margin:0 -.075em 0 -.05em}
-.cap{font-family:var(--sans);font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.cap{font-family:var(--sans);font-weight:600;white-space:nowrap}
 .ab{position:relative;overflow:hidden;color:var(--ink);font-family:var(--sans)}
 .abs{position:absolute}
 .strip{position:absolute;display:flex;background:var(--ground)}
 .tab{flex:1;position:relative;display:flex;align-items:center;padding-left:.5em;font-weight:700;color:rgba(241,233,218,.7)}
-.tab.lit{flex:2.1;color:var(--ink)}.tab.lit b{font-weight:600;letter-spacing:.14em;margin-right:.36em;opacity:.9}
+.tab.lit{flex:2.1;color:var(--ink)}.tab.lit b{font-weight:700;margin-right:.36em;opacity:.9}
 .tab.on{color:rgba(241,233,218,.85)}
-.tab.off{opacity:.38}
+.tab.off{background:#2b241d!important;color:rgba(241,233,218,.72)}
 .seal{position:absolute}.seal img{position:absolute;inset:0;width:100%;height:100%}
 .seal .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.seal .ft{font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ink2);padding-left:.3em;white-space:nowrap}
-.seal .sc{font-family:var(--serif);line-height:.86;color:var(--ink);white-space:nowrap}
+.seal .ft{font-weight:700;color:var(--ink);white-space:nowrap}
+.seal .sc{font-family:var(--serif);font-weight:750;letter-spacing:-.03em;font-variant-numeric:lining-nums;line-height:.86;color:var(--ink);white-space:nowrap}
 .seal .dash{display:inline-block;transform:translateY(-.06em);margin:0 .06em}
-.seal .dt{font-weight:600;letter-spacing:.24em;color:var(--ink3);padding-left:.24em;white-space:nowrap}
+.seal .dt{font-weight:600;color:var(--ink);white-space:nowrap}
 .capt{font:700 64px/1.12 var(--sans);letter-spacing:-.01em;color:var(--ink)}
 .capt .now{text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px}
 .capt .next{color:rgba(241,233,218,.4)}
 .ov .zone{background:repeating-linear-gradient(135deg,rgba(21,17,13,.78) 0 14px,rgba(21,17,13,.5) 14px 28px)}
-.ov .zl{font:700 30px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:rgba(0,0,0,.6);padding:8px 14px}
+.ov .zl{font:700 30px var(--sans);color:var(--ink);background:rgba(0,0,0,.6);padding:8px 14px}
 .ov .sl{font:700 24px var(--sans);background:var(--ink);color:var(--ground);padding:3px 10px;white-space:nowrap}
 /* board */
 .board{width:1640px;margin:0 auto;padding:64px 64px 120px}
 .hd{padding-bottom:8px}
-.hd .k,.board h2{font:600 14px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
-.hd h1{font:400 96px/1 var(--serif);margin-top:10px}.hd h1 em{font-style:italic}
+.hd .k{font:500 20px var(--sans);color:var(--ink);margin-top:14px}.board h2{font:600 20px var(--sans);color:var(--ink)}
+.hd h1{font:700 96px/1 var(--serif);letter-spacing:-.015em}.hd h1 em{font-style:normal}
 .board section{margin-top:56px}
 .board h2{margin-bottom:20px;padding-top:16px;border-top:1px solid var(--hair)}
 .row{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-bottom:32px}
 .col{display:flex;flex-direction:column;gap:20px}
 .fr{margin:0;display:flex;flex-direction:column;gap:10px}
 .fr .box{position:relative;overflow:hidden;outline:1px solid var(--hair)}
-figcaption{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:13px;color:var(--ink2)}
+figcaption{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font-size:14px;color:var(--ink2)}
 figcaption b{color:var(--ink);font-weight:600}
-figcaption em{font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--hair);padding:2px 6px;color:var(--ink2)}
+figcaption em{font-style:normal;font-size:14px;border-left:1px solid var(--hair);padding-left:10px;color:var(--ink2)}
 .two{display:grid;grid-template-columns:740px 1fr;gap:48px}
-.spec h3{font:400 28px var(--serif);margin:26px 0 10px}
+.spec h3{font:700 28px var(--serif);letter-spacing:-.015em;margin:26px 0 10px}
 .spec p,.spec li{font-size:15px;line-height:1.55;color:var(--ink2)}
 .spec ul,.spec ol{padding-left:20px}.spec li{margin-bottom:6px}
 .spec b{color:var(--ink);font-weight:600}
 .tbl{border-collapse:collapse;width:100%;font-size:14px}
 .tbl td,.tbl th{border-top:1px solid var(--hair);padding:7px 10px 7px 0;vertical-align:top;color:var(--ink2);text-align:left}
-.tbl th{font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.tbl th{font-weight:600;font-size:14px;color:var(--ink2)}
 .tbl td:first-child{color:var(--ink);font-weight:600}
 .ch td{vertical-align:middle}.ch td:nth-child(2){white-space:nowrap}.ch .sw{display:block;width:22px;height:22px}
-.sf{font-family:var(--serif);font-size:19px;color:var(--ink)}.sf em,em.sf{font-style:italic}
+.sf{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--ink)}.sf em,em.sf{font-style:normal}
 `;
 
 const page = slots => `<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Switch r1</title>
+<title>The Switch r2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Ancizar+Serif:wght@300..900&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>${CSS}</style></head><body><div id="root"></div>
 <script>window.SLOTS=${JSON.stringify(slots)};</script>
 <script>
 window.__ready = (async () => {
-  await Promise.all(["400 100px 'Instrument Serif'","italic 400 100px 'Instrument Serif'","500 30px 'Schibsted Grotesk'","600 30px 'Schibsted Grotesk'","700 30px 'Schibsted Grotesk'","800 30px 'Schibsted Grotesk'"].map(f => document.fonts.load(f)));
+  await Promise.all(["700 100px 'Ancizar Serif'","500 30px 'Schibsted Grotesk'","600 30px 'Schibsted Grotesk'","700 30px 'Schibsted Grotesk'","800 30px 'Schibsted Grotesk'"].map(f => document.fonts.load(f)));
   await document.fonts.ready;
   const s = document.createElement('script'); s.textContent = ${JSON.stringify(read('templates.js'))}; document.body.appendChild(s);
   const only = new URLSearchParams(location.search).get('only');
