@@ -1,20 +1,11 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `8d50a83776` and from fulltime.fm on 2026-12-26T06:08:14+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `04ca05e16d` and from fulltime.fm on 2026-12-27T01:39:10+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
-
-## STOP: Full Time's rules changed
-
-A rules section this engine checks against has changed or is no longer canon. No pack passes until
-a person reads the new words and updates RULES and RULES_BASIS in growth.py (AGENTS.md, rule 2).
-
-| Section | Now | Engine was written for |
-|---|---|---|
-| `docs/product-state.json commercialState` | a54c8da4f66121ea | 93b4389fcdd995a9 |
 
 ## Push gate: HOLD
 
-No published show verified for 2026-12-25, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
+No published show verified for 2026-12-26, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
 
 ## The rail at fulltime.fm
 
@@ -31,6 +22,14 @@ Read these again before drafting anything:
 
 - changed: `AGENTS.md`
 - changed: `NOW.md`
+- changed: `docs/00-product.md`
+- changed: `docs/01-brand.md`
+- changed: `docs/09-growth.md`
+- changed: `docs/11-legal.md`
+- changed: `docs/12-roadmap.md`
+- changed: `docs/19-release-state.md`
+- changed: `docs/22-vision-and-beta.md`
+- changed: `docs/product-state.json`
 
 ## Krish's actions
 
@@ -58,17 +57,17 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 | D5: Paid creators (up to £600) and one paid test (up to £300) | pending | no | no |
 | D6: FPL "Beat the AI Pundits" league, framed as a game, never as forecast performance | pending | no | no |
 | D7: Close the PostHog and Google Analytics consent item | pending | no | no |
-| ORGANIC: Organic brand posts recruit pilot-beta testers before the December release, gated per take | approved | no | no |
+| ORGANIC: Organic brand posts recruit pilot-beta testers before release, gated per take | approved | no | no |
 | RELEASE: The product release decision | pending | no | no |
 
 ## Latest decisions (full-time `docs/12-roadmap.md`)
 
+- 2026-12-26 - The nightly run may spend about $6 on models each match day
+- 2026-12-25 - The club-colour split look
 - 2026-10-26 - Solo analysis first; paid conversation after quality and adoption
 - 2026-10-16 - A pilot beta for fans, a December target, one feedback inbox
 - 2026-09-27 - Premier League only, one match, no scroll
 - 2026-09-05 - Publish the pundits that passed
-- 2026-09-04 - Launch by founder override
-- 2026-08-10 - One documentation hierarchy
 
 ## The Reporter feed
 
@@ -92,9 +91,21 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `8d50a83776` 2026-12-26 docs(canon): sync the canon block to v2026.12.25.4 (#160)
-- `d58c335d5a` 2026-12-26 docs(steward): 2026-12-26 re-stamp head, fix NOW.md audit
+- `04ca05e16d` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
+- `2fc650276c` 2026-12-27 Full Time in its own look: the clubs and the score fill the screen (#165)
+- `c90a9ba15a` 2026-12-27 docs(canon): sync the canon block to v2026.12.26.7 (#168)
+- `ac37bac95a` 2026-12-26 docs(steward): 2026-12-26 re-stamp NOW.md head
+- `8b4f07edd3` 2026-12-26 docs(closeout): fold closeout notes into NOW.md
+- `57549400b3` 2026-12-26 Documents: the next step, what is live, and what the beta numbers can see (#166)
+- `d7451bf3b6` 2026-12-26 docs(closeout): fold closeout notes into NOW.md
+- `342aab1fb4` 2026-12-26 Count listeners who arrive from a shared link, switched off (#163)
+- `eee3d8d4a4` 2026-12-26 docs(closeout): fold closeout notes into NOW.md
+- `353a0fd89b` 2026-12-26 Ask before analytics loads: the consent banner (#164)
+- `d6138df94f` 2026-12-26 docs(closeout): fold closeout notes into NOW.md
+- `340b6137d0` 2026-12-26 docs: why the match data stopped, and what restoring it costs (#161)
+- `9c0cc91e3a` 2026-12-26 docs(closeout): fold closeout notes into NOW.md
+- `552ae8dee0` 2026-12-26 Preview the show, not the site, when a show is shared (#162)
 
 ## Work in flight (open pull requests)
 
-- none
+- #167 Stop each nightly run at $6 of model spend (`claude/nightly-run-limit-2026-12-26`, updated 2026-12-26)

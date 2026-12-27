@@ -1,38 +1,108 @@
 {
   "canon": {
-    "AGENTS.md": "3597d1dc23e29f06",
-    "NOW.md": "5c6ae586f0b0159a",
-    "docs/00-product.md": "c75cb8563a1479f9",
-    "docs/01-brand.md": "e576c665a24397bc",
+    "AGENTS.md": "25d3bc13dab4e19c",
+    "NOW.md": "180a7ec45f331510",
+    "docs/00-product.md": "509744feda11308a",
+    "docs/01-brand.md": "91fd658ff354a5e9",
     "docs/07-marketing.md": "9fdffd71650aa466",
-    "docs/09-growth.md": "1393e9a1c58797f5",
-    "docs/11-legal.md": "c35fbb274303d9e4",
-    "docs/12-roadmap.md": "7eed4b9583eb543c",
-    "docs/19-release-state.md": "f373d9a5f065be25",
+    "docs/09-growth.md": "52f677fa4869c951",
+    "docs/11-legal.md": "4c1aa151884df999",
+    "docs/12-roadmap.md": "23f69fcffa96f1d4",
+    "docs/19-release-state.md": "d2d449691fe9adfd",
     "docs/21-go-to-market-agent.md": "9c2f236d902a0e87",
-    "docs/22-vision-and-beta.md": "c13b2c970f887239",
-    "docs/product-state.json": "bc543963b9d71a09"
+    "docs/22-vision-and-beta.md": "09a47c7f2700d6b9",
+    "docs/product-state.json": "86de9ef62e6fba0f"
   },
   "canon_added": [],
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
     "AGENTS.md",
-    "NOW.md"
+    "NOW.md",
+    "docs/00-product.md",
+    "docs/01-brand.md",
+    "docs/09-growth.md",
+    "docs/11-legal.md",
+    "docs/12-roadmap.md",
+    "docs/19-release-state.md",
+    "docs/22-vision-and-beta.md",
+    "docs/product-state.json"
   ],
   "commits": [
     {
-      "date": "2026-12-26T00:35:10Z",
-      "sha": "8d50a83776",
-      "subject": "docs(canon): sync the canon block to v2026.12.25.4 (#160)"
+      "date": "2026-12-27T00:21:33Z",
+      "sha": "04ca05e16d",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
     },
     {
-      "date": "2026-12-26T00:15:32Z",
-      "sha": "d58c335d5a",
-      "subject": "docs(steward): 2026-12-26 re-stamp head, fix NOW.md audit"
+      "date": "2026-12-27T00:20:29Z",
+      "sha": "2fc650276c",
+      "subject": "Full Time in its own look: the clubs and the score fill the screen (#165)"
+    },
+    {
+      "date": "2026-12-27T00:10:31Z",
+      "sha": "c90a9ba15a",
+      "subject": "docs(canon): sync the canon block to v2026.12.26.7 (#168)"
+    },
+    {
+      "date": "2026-12-26T23:47:18Z",
+      "sha": "ac37bac95a",
+      "subject": "docs(steward): 2026-12-26 re-stamp NOW.md head"
+    },
+    {
+      "date": "2026-12-26T23:18:33Z",
+      "sha": "8b4f07edd3",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-26T23:18:17Z",
+      "sha": "57549400b3",
+      "subject": "Documents: the next step, what is live, and what the beta numbers can see (#166)"
+    },
+    {
+      "date": "2026-12-26T22:08:54Z",
+      "sha": "d7451bf3b6",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-26T22:07:41Z",
+      "sha": "342aab1fb4",
+      "subject": "Count listeners who arrive from a shared link, switched off (#163)"
+    },
+    {
+      "date": "2026-12-26T20:07:52Z",
+      "sha": "eee3d8d4a4",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-26T20:05:55Z",
+      "sha": "353a0fd89b",
+      "subject": "Ask before analytics loads: the consent banner (#164)"
+    },
+    {
+      "date": "2026-12-26T19:18:34Z",
+      "sha": "d6138df94f",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-26T19:18:22Z",
+      "sha": "340b6137d0",
+      "subject": "docs: why the match data stopped, and what restoring it costs (#161)"
+    },
+    {
+      "date": "2026-12-26T18:44:04Z",
+      "sha": "9c0cc91e3a",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-26T18:41:33Z",
+      "sha": "552ae8dee0",
+      "subject": "Preview the show, not the site, when a show is shared (#162)"
     }
   ],
   "decisions": [
+    "2026-12-26 - The nightly run may spend about $6 on models each match day",
+    "2026-12-25 - The club-colour split look",
     "2026-10-26 - Solo analysis first; paid conversation after quality and adoption",
     "2026-10-16 - A pilot beta for fans, a December target, one feedback inbox",
     "2026-09-27 - Premier League only, one match, no scroll",
@@ -61,11 +131,18 @@
     }
   ],
   "notes": [],
-  "open_pulls": [],
-  "previous_sha": "84f103778fe00921c5610e7f17310c5ddc00085f",
+  "open_pulls": [
+    {
+      "branch": "claude/nightly-run-limit-2026-12-26",
+      "number": 167,
+      "title": "Stop each nightly run at $6 of model spend",
+      "updated": "2026-12-26T22:32:45Z"
+    }
+  ],
+  "previous_sha": "8d50a83776e681cfd57da6ef2f19123e9b227de0",
   "push": {
     "open": false,
-    "why": "no published show verified for 2026-12-25, yesterday in London (latest listed coverage 2026-10-19)"
+    "why": "no published show verified for 2026-12-26, yesterday in London (latest listed coverage 2026-10-19)"
   },
   "rail": [
     {
@@ -134,12 +211,12 @@
     "docs/07-marketing.md ## Release gate": "a031d5892eb1c5c1",
     "docs/21-go-to-market-agent.md ## Autonomy boundary": "caceb8bda193b0e3",
     "docs/21-go-to-market-agent.md ## Final gate": "2a29c238153db173",
-    "docs/22-vision-and-beta.md ## The December release bar": "d66cb4f3684f7e42",
-    "docs/22-vision-and-beta.md ## The pilot beta": "dca94cccd872cc16",
+    "docs/22-vision-and-beta.md ## The December release bar": "561582cf082a83ae",
+    "docs/22-vision-and-beta.md ## The pilot beta": "407f231b046263e6",
     "docs/product-state.json claims": "7cedc8282c3b45eb",
     "docs/product-state.json commercialState": "a54c8da4f66121ea"
   },
-  "rules_ok": false,
+  "rules_ok": true,
   "rulings": {
     "D1": {
       "in_force": false,
@@ -187,6 +264,6 @@
       "status": "pending"
     }
   },
-  "sha": "8d50a83776e681cfd57da6ef2f19123e9b227de0",
-  "synced_at": "2026-12-26T06:08:14+00:00"
+  "sha": "04ca05e16d400e932b95b4d4907dd9743a24797f",
+  "synced_at": "2026-12-27T01:39:10+00:00"
 }
