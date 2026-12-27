@@ -2,7 +2,7 @@
 repo: krishanraja/growth-full-time
 product: Full Time growth engine
 as_of: 2026-12-27
-head: 0fe21eb
+head: ba12255
 lifecycle: building
 production_url: none
 state_doc: README.md
@@ -28,6 +28,7 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 **Held since October, with no new show to share.** Krish held the engine on 29 October 2026 (Ruling, Krish, 2026-10-29: Not ready means a held activation state). `activation.json` and Control Center both say held, so nothing wakes it, posts, spends or asks. Two things must happen before a release can move the number: Full Time publishes again, and a share can be counted.
 
+- Full Time's look is now read from the folder `1 Brand kit (permanent)` in the venture's Drive folder, which holds the look live on fulltime.fm since 26 December 2026. `00_Brand-Assets` is named as retired. Both are read only: rule LIB6 names both, and its test fails if either could be filed into. The October Canva prompt builds the replaced look, so its brief says not to run it. Nothing in Drive or Canva changed, and both holds stand. (2026-12-27)
 - The social kit is The Switch, revision 2, approved by Krish on 27 December 2026 from the whole board ("yes, approve the Full Time social board") and locked. It carries Full Time's new look: Ancizar Serif 700 upright, plain sentence-case labels, dark dimmed tabs and a new thumbnail. It releases nothing: both holds stand. (2026-12-27)
 - The open list, the measurement pages and the share brief now match full-time as of 26 December. The share count is built there and switched off, the reason full-time's match data is refused is known, and the preview of a shared link passes on all four published shows. The engine is still held. Model spend: $0. (2026-12-26)
 - **The protocol copy is the final 1.62.0 text** (Control Center a8b8e849, bundle 3f32d6b8). This engine's code did not need to change: it reads all of Krish's answers in one call, which now returns up to 1,000 since the last read. The hold is unchanged. (2026-12-26)
@@ -35,12 +36,12 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 - **The protocol copy is 1.62.0, and a released report can carry the forecast beside the North Star number.** With nothing measured it says "unknown", and a `reading_stale` hold says no total was ever read. A held report still carries one NOT_READY hold and neither new part. (2026-12-26)
 - **The two watches are built and have nothing to read yet.** `python3 growth.py audience arguments` lists what fans are arguing about, and the week's fixtures are ranked by it after the derbies. `python3 growth.py audience rivals` says which rival posts travelled at twice that show's usual or more. Both read files saved by hand; neither reads the network, posts or asks. (2026-12-26)
 - **The weekly forecast is built and answers "unknown" for every step, because no weekly count has been supplied.** `python3 growth.py forecast` works out the shares, and the listeners who share, that each step of the ladder still ahead needs. A released weekly report carries its next step; a held one does not. (2026-12-26)
-- **On release day the weekly plan and the matchday pack can reach Krish's list.** A released workspace report now carries the queued plan first and then the packs, proved only against the local stand-in. A held report still carries no proposals and one NOT_READY hold. (2026-12-26)
 - **The held loop works.** A hand-started run on 14 November reached Control Center as `held`, with one NOT_READY hold and no proposals. No workspace run has ever reached it.
 - **The engine side is built and tested:** specs, gates, format locks, the take_clip renderer, attribution's reader, the insight and revenue desks, and humour and divergent checks that stay dormant until Control Center serves them. Render steps for the other three formats are not built (`docs/OPEN.md`).
 
 ## What changed recently
 
+- 2026-12-27 The Librarian and Card Maker cards, AGENTS.md ruling 9, docs/ENGINE-V2.md, the open list, Krish's Canva action (a session writes a new prompt from the kit first) and the failure register. Still to do elsewhere: the new folder should be recorded in krishanraja/filearchives if that repository does not already say so; this session could not read it.
 - 2026-12-27 brand/social-kit (templates, renderer, board, rules, README and LOCK.json), its tests, and the lines in AGENTS.md, docs/QUALITY_MANUAL.md and CHANGES.md that name the revision. Layers made under revision 1 are refused.
 - 2026-12-26 The fingerprints of two sections of full-time's `docs/22-vision-and-beta.md` moved after they were read. The release bar did not change, and no copy rule or ruling changed.
 - 2026-12-26 The `row` render step (F5a) was left, because it assumes two AI Pundits on one match and Krish is still deciding what the show should be.
@@ -52,7 +53,6 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 - 2026-12-22 The first version of the rule, written earlier the same day, refused any launch beside a season or year, and missed "launch on 3 February", "launches January 2027", "arrive in January" and "opens to all fans in spring". The line that said every other month and year was refused was not yet true. A pull request whose push check finishes last now merges itself too; before, it sat green and unmerged.
 - 2026-12-22 The sync with full-time failed at 01:33 UTC because two rules sections there had new words. The bar and the "do not claim" list did not change; only the date did. The earlier sweep of the same day missed this and called every copied part current, which a Control Center release then made untrue.
 - 2026-12-22 Repository sweep: the reading of full-time retries its push when main moves, and is described as about three times a day, not hourly. Links, configuration and both task prompts carry the name growth-full-time; the engine id stays growth-fulltime. The two hosted tasks keep the old prompts until Krish pastes the new ones.
-- 2026-12-21 Documentation sweep: the North Star line moved from the week of 9 November to this week, the README opens with the outcome and the hold, and every open item names whose move it is. The protocol copy's real version (1.38.0, not 1.22.0) is recorded.
 
 ## What is next and what is waiting on Krish
 
