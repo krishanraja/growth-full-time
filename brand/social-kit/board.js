@@ -12,7 +12,7 @@ const chRows = ORDER.map(id => { const p = P[id]; const r = ORDER[6 - p.n];
   return `<tr><td><i class="sw" style="background:${p.paper}"></i></td><td>CH ${p.n}</td><td class="sf">The ${p.name.replace('-', '<span class="hy">-</span>')}</td><td>${id}</td><td>${p.paper}</td><td>CH ${P[r].n}</td><td>${fitName(id, 876, 240)}px</td><td>Send to your mate who <span class="sf">${p.mate}</span></td></tr>`; }).join('');
 
 const html = `<div class="board">
-<header class="hd"><h1>The Switch, revision 2</h1><div class="k">Full Time, social design system</div></header>
+<header class="hd"><h1>The Switch, revision 3</h1><div class="k">Full Time, social design system</div></header>
 
 <section><h2>take_clip · 9:16 · frame 0, mid frame, safe zones, slot map</h2>
 <div class="row">${fr('take_first_zen',.33,'take_clip · frame 0 · CH 1',[SL])}${fr('take_mid',.33,'take_clip · mid frame · CH 1',[SL])}${fr('take_first_safe',.33,'take_clip · frame 0 · safe zones')}${fr('take_slots',.33,'take_clip · frame 0 · slot map')}</div>

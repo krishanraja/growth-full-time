@@ -1,13 +1,18 @@
 {
   "kit": "The Switch",
-  "revision": 2,
+  "revision": 3,
   "approved_by": "Krish",
-  "approval": "yes, approve the Full Time social board",
+  "approval": "yes, approve the Full Time social board with the new logo",
   "approved_on": "2026-12-27",
   "hashing": "sha256 of each file's bytes with CRLF read as LF, so a Windows checkout hashes the same",
   "files": {
     "spec.md": "94769a5767d3e41d0c7141e13aadd08635aaa15b914c4e2b9aedd5ebada6ca94",
-    "templates.js": "a4100529683f2808dc8ce1569f20981edea3ef9c4e5bdae66253e0077cd32071",
+    "templates.js": "0afa221a4975f99f8575133fcb2f1e08d6fe2f5003a445684a97de45c1869895",
     "slots.json": "4cad598650dc5e91b8c4b0b1032911f32bf595102a28d4df678659d56a960bba"
+  },
+  "logo": {
+    "file": "src/assets/full-time-mark-disc.png",
+    "repository": "krishanraja/full-time",
+    "sha256": "2d79976f274888af53b12e6dfa2d3c23e6e782a6fc15e7ee928e99d39237ebdb"
   }
 }

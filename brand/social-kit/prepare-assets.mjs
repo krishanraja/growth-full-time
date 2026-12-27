@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The Switch, revision 2: make the kit's assets from a Full Time product checkout.
+// The Switch, revision 3: make the kit's assets from a Full Time product checkout.
 //
 //   node brand/social-kit/prepare-assets.mjs [full-time checkout] [--instance take.json ...]
 //
@@ -21,12 +21,15 @@ import { fileURLToPath } from 'node:url';
 
 const KIT = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(KIT, '..', '..');
+const LOCK = JSON.parse(readFileSync(join(KIT, 'LOCK.json'), 'utf8'));
 const OUT = resolve(process.env.BRAND_KIT_DIR || join(ROOT, 'local', 'brand-kit'), 'assets');
 
 // The product files render.ts used, as copied for the approved board.
 const SOURCES = ['pundit-cover.ts', 'match-seal.ts', 'match-atmosphere.ts', 'colour.ts', 'club-colours.ts',
   'premier-league.ts', 'pundit/types.ts'];
-const STATIC = [['public/podcast-cover.png', 'podcast-cover.png'], ['src/assets/full-time-wordmark-trim.png', 'full-time-wordmark-trim.png']];
+// The kit's mark is the product's mark on a dark disc, not its podcast cover: the cover carries the name
+// under the mark. It keeps the name podcast-cover.png here because the locked templates read that name.
+const STATIC = [['src/assets/full-time-mark-disc.png', 'podcast-cover.png'], ['src/assets/full-time-wordmark-trim.png', 'full-time-wordmark-trim.png']];
 // The four real published matches on the approved board (slots.json), with the drop each seal is seeded from.
 const MATCHES = [
   { date: '2026-10-19', drop: '519f3f12-1f7d-411a-9021-9f128ffd8496', home: 'Tottenham', away: 'Coventry', score: [3, 1] },
@@ -111,6 +114,10 @@ try {
     if (!existsSync(from)) fail(`the checkout has no ${rel}`);
     copyFileSync(from, join(OUT, name));
     record[rel] = sha256(readFileSync(from));
+    if (name === 'podcast-cover.png' && record[rel] !== LOCK.logo.sha256) {
+      rmSync(join(OUT, name));
+      fail(`${rel} is not the logo Krish approved for this kit. A new logo needs a new revision (README.md).`);
+    }
   }
   const git = spawnSync('git', ['-C', repo, 'rev-parse', 'HEAD'], { encoding: 'utf8' });
   writeFileSync(join(OUT, 'SOURCE.json'), JSON.stringify({ full_time_commit: git.status === 0 ? git.stdout.trim() : null,

@@ -21,7 +21,7 @@ All of these are built and run in tests. Only the reading of full-time runs live
 ### Take clips
 
 - **Bar.** One AI Pundit's exact words from a published show, 45 seconds at most, in the look Krish approved. Ready means three no-edit "post it" verdicts on three matches, every check in `formats/take_clip/recipe.json` passed, cost and minutes measured (ruling 7, 27 October).
-- **Good.** The look: The Switch, revision 2, "yes, approve the Full Time social board" (Krish, 27 December; `brand/social-kit/LOCK.json`). There is no approved clip to copy.
+- **Good.** The look: The Switch, revision 3, "yes, approve the Full Time social board with the new logo" (Krish, 27 December; `brand/social-kit/LOCK.json`). There is no approved clip to copy.
 - **Bad.** No take clip has been judged. The nearest is the Arsenal match ad, rejected by 27 October for "artificial faces, lip sync, excessive smiles and weak banter" ([handover](../HANDOVER-2026-10-27-CREATIVES.md)). A take clip has no faces to get wrong: it uses the published audio and the kit's artwork.
 - **Check.** Blocks the merge: `python3 -m unittest discover -s tests -v` runs `tests/test_social_kit.py` and `tests/test_assets.py`. They fail if a locked kit file changes, a quote is not exact or a rendered clip is the wrong size. They use made-up shows. They do not check that captions keep time, or that anyone would send the clip.
 - **Judge.** A fresh session that made nothing scores it against [COPY.md](../COPY.md). Krish's verdict is the only one that counts.

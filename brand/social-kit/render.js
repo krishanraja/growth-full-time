@@ -1,5 +1,6 @@
-// The Switch, revision 2: the Full Time social kit (brand/social-kit/README.md).
-// Revision 2 changes the type (Ancizar Serif 700, upright; plain sentence-case labels) and the thumbnail.
+// The Switch, revision 3: the Full Time social kit (brand/social-kit/README.md).
+// Revision 2 changed the type (Ancizar Serif 700, upright; plain sentence-case labels) and the thumbnail.
+// Revision 3 changes only the logo: the side-eye football, on a dark disc.
 // node brand/social-kit/render.js
 //   reads   local/brand-kit/assets/ (made by prepare-assets.mjs)
 //   writes  local/brand-kit/board.html, local/brand-kit/frames/<library name>.png at true pixel size,
