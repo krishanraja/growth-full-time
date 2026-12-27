@@ -68,8 +68,8 @@ session pack --kind orchestrator --check` is the whole reading list, 36 KB or le
    carries no proposals and one NOT_READY hold. Otherwise a creative saved in
    step 6 that passed every gate is proposed behind the post wall with its exact
    words; a held one goes in as a hold with its code. Nothing is sent, posted or
-   spent. Queued G1 and G2 gates stay local until they are folded into this
-   report (EXECUTION-PLAN.md, follow-ups). Without a bearer it exits with
+   spent. A released report also carries the queued weekly plan (G1) and then the
+   matchday packs (G2), leaving out any that ran out or no longer stands. Without a bearer it exits with
    `missing_token`: say that reporting was unavailable; step 3 already saved the
    run locally.
 8. Return a short checkpoint: the gate, Krish's actions today in plain words,

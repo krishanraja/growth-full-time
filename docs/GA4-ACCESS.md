@@ -40,6 +40,10 @@ someone switches it on, and neither is on Krish's list.
   on fulltime.fm, with counsel's check. Reading aggregate reports does not close
   it, and nothing here changes what fulltime.fm collects or asks visitors. D7 must
   still close in the product before the first public post.
+- **Weeks before and after 26 December 2026 do not compare.** Since that day a banner
+  asks first, and Google Analytics loads only after a yes. Landings from then on count
+  only people who agreed. A fall that week is not a fall in visitors. Counsel has not
+  checked the banner, so D7 stays open.
 
 ## Fallback routes, not in use
 

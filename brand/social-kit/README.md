@@ -1,10 +1,8 @@
-# Full Time social kit: The Switch, revision 2 (built, not yet approved)
+# Full Time social kit: The Switch, revision 2
 
 The design system for Full Time's organic social posts: take_clip frame 0 and mid frame, the variant cut, Pundit v Pundit rows, morning cards, the match ad end card, share card, thumbnail and the profile grid. Every artboard is a pure function of its slots, rendered at true pixel size.
 
-**Revision 1 is the approved one.** Krish, 27 October 2026: "I like it. Looks good."
-
-**Revision 2 is built here and waits for his yes.** It carries the look Krish approved for Full Time from pictures on 25 December 2026 ("The rest you can upgrade"): Ancizar Serif 700, upright only, in place of the old serif; plain sentence-case labels at 28 to 36px in place of small tracked capitals; dimmed tabs as dark tabs; a new thumbnail. He has seen five of its frames (morning card, share card, take first frame, end card, thumbnail). He has not seen the row, the variant cut, the mid frame or the grid. `LOCK.json` still holds revision 1 and his October words, so until he sees the whole board and says yes, `tests/test_social_kit.py` fails on the changed files and `render.js`, `take_clip.js` and the engine refuse to render. That is the lock working. The one step left is in "Lock revision 2" below.
+**Revision 2 is the approved one.** Krish, 27 December 2026, on the whole board: "yes, approve the Full Time social board". It carries the look he approved for Full Time from pictures on 25 December 2026 ("The rest you can upgrade"): Ancizar Serif 700, upright only, in place of the old serif; plain sentence-case labels at 28 to 36px in place of small tracked capitals; dimmed tabs as dark tabs; a new thumbnail. Revision 1 (27 October 2026) is history, and layers made under it are refused: render them again.
 
 The rules are [spec.md](spec.md), copied verbatim from the approved board. [LOCK.json](LOCK.json) holds the SHA-256 of `spec.md`, `templates.js` and `slots.json` with the approval. `tests/test_social_kit.py` fails CI if any of them changes, and `render.js`, `take_clip.js` and the engine refuse to render. A change to the look is a new revision: show Krish the board, and only after his approval update the files, `revision` and the hashes in `LOCK.json` together.
 
@@ -59,13 +57,11 @@ Needs Node with Playwright (`require('playwright')`) and Google Fonts (Ancizar S
 
 The motion beyond the cut (the tab blink, the seal stamp, the art band rising) and the end card are not in the video yet.
 
-## Lock revision 2 (the one step left, after Krish's yes)
+## Making a new revision
 
-Revision 2 is not approved. Show Krish the whole board first (`board.html`, or the 21 frames), then, only with his yes:
+A change to the look is a new revision, and only Krish approves one. To draw a board before its lock exists, copy this folder somewhere outside the repository, give the copy a `LOCK.json` with the new hashes that says plainly it is not approved, and run the copy's `render.js` with `BRAND_KIT_DIR` set. Do not change the `LOCK.json` here to do it. Show him the whole board, then, only with his yes:
 
-1. Set `LOCK.json` to `"revision": 2`, with his exact words in `approval`, the date in `approved_on`, and the new SHA-256 of `spec.md`, `templates.js` and `slots.json` (LF line endings).
-2. In `tests/test_social_kit.py`: `LockTests` expects `('The Switch', 2)` and his new words and date; `Base.write_layers` uses revision 2 and the label `CH 1, AI Pundit`. Leave the 4 KB limit, the no-fonts rule, the lime rule and the tamper test as they are.
-3. Update the first line of this file, the `AGENTS.md` and `docs/QUALITY_MANUAL.md` lines that name revision 1, and add the change to `CHANGES.md`.
-4. Render, then file the frames in Drive through the Librarian as `_v2` names. Never overwrite the `_v1` files. Layers made under revision 1 are refused by the engine; render them again.
-
-To draw the board before the lock exists, copy this folder somewhere outside the repository, give the copy a `LOCK.json` with the new hashes that says plainly it is not approved, and run the copy's `render.js` with `BRAND_KIT_DIR` set. Do not change the `LOCK.json` here to do it.
+1. Set `LOCK.json` to the new `revision`, with his exact words in `approval`, the date in `approved_on`, and the new SHA-256 of `spec.md`, `templates.js` and `slots.json` (LF line endings).
+2. In `tests/test_social_kit.py`, change the revision, his words, the date and any label that changed. Leave the 4 KB limit, the no-fonts rule, the lime rule and the tamper test as they are.
+3. Update the lines that name the revision in this file, `AGENTS.md` and `docs/QUALITY_MANUAL.md`, and add the change to `CHANGES.md`.
+4. Render, then file the frames in Drive through the Librarian under the new revision's names. Never overwrite an older revision's files.

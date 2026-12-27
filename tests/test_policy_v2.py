@@ -135,8 +135,8 @@ class RulingsFileTests(unittest.TestCase):
 
     def test_organic_and_release_entries(self):
         organic, release = self.rulings['ORGANIC'], self.rulings['RELEASE']
-        self.assertEqual(organic['title'], 'Organic brand posts recruit pilot-beta testers before the December '
-                                           'release, gated per take')
+        self.assertEqual(organic['title'], 'Organic brand posts recruit pilot-beta testers before release, '
+                                           'gated per take')
         self.assertEqual((organic['status'], organic['date'], organic['words'], organic['evidence']),
                          ('approved', '2026-10-27', WORDS, HEADING))
         self.assertEqual((organic['requires'], organic['unlocks']), (['D1'], []))

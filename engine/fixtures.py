@@ -11,7 +11,8 @@ Two routes, and neither guesses a fixture:
 
 Names are the product's (API-Football's, which the rail uses), so a fixture lines up with
 the rail and the club colours. Rank puts the derbies first (RIVALRIES, a starting table
-Krish may strike from at G1), then kickoff. The result is local/fixtures/latest.json with
+Krish may strike from at G1), then the fixtures whose clubs fans are arguing about most
+(audience.arguments, when any were read), then kickoff. The result is local/fixtures/latest.json with
 its read_at, which engine.crew.fixtures_fresh checks before anything is ranked or timed.
 """
 import datetime as dt
@@ -96,25 +97,31 @@ def week_window(day):
     return start, start + dt.timedelta(days=6)
 
 
-def rank(rows, start, end):
-    """The week's fixtures, in the window (London), derbies first then kickoff, ranked 1 up."""
+def rank(rows, start, end, arguments=()):
+    """The week's fixtures, in the window (London), ranked 1 up: derbies first, then the most live
+    arguments about either club (audience.arguments), then kickoff. With none read, kickoff decides."""
+    about = [(a['name'], {club(c) for c in a.get('clubs') or []}) for a in arguments]
+
+    def live(row):
+        return [name for name, clubs in about if clubs & {row['home'], row['away']}]
+
     def day(row):
         return instant(row['kickoff']).astimezone(LONDON).date()
     keep = [r for r in rows if start <= day(r) <= end]
     seen, out = set(), []
-    for r in sorted(keep, key=lambda r: (not r['rivalry'], instant(r['kickoff']), r['home'])):
+    for r in sorted(keep, key=lambda r: (not r['rivalry'], -len(live(r)), instant(r['kickoff']), r['home'])):
         if r['fixture_ref'] in seen:
             continue
         seen.add(r['fixture_ref'])
-        out.append({**r, 'rank': len(out) + 1})
+        out.append({**r, 'rank': len(out) + 1, **({'arguments': live(r)} if live(r) else {})})
     return out
 
 
-def save(local, reply, day, source_note=None, read_at=None):
+def save(local, reply, day, source_note=None, read_at=None, arguments=()):
     """Check, rank and keep a reply as local/fixtures/latest.json (and a dated copy)."""
     rows, source = normalise(reply)
     start, end = week_window(day)
-    ranked = rank(rows, start, end)
+    ranked = rank(rows, start, end, arguments)
     data = {'read_at': read_at or now(), 'source': source_note or source,
             'window': {'start': start.isoformat(), 'end': end.isoformat(), 'timezone': 'Europe/London'},
             'fixtures': ranked}
@@ -135,7 +142,7 @@ def token(local):
     return value or None
 
 
-def fetch(local, day, opener=urllib.request.urlopen):
+def fetch(local, day, opener=urllib.request.urlopen, arguments=()):
     """football-data.org v4 for the London week holding day. Never prints the token."""
     secret = token(local)
     if not secret:
@@ -155,7 +162,7 @@ def fetch(local, day, opener=urllib.request.urlopen):
         raise ValueError(f'football-data.org answered {error.code}') from None
     except (urllib.error.URLError, OSError, ValueError):
         raise ValueError('football-data.org could not be read') from None
-    return save(local, body, day, 'football-data.org v4')
+    return save(local, body, day, 'football-data.org v4', arguments=arguments)
 
 
 def latest(local):

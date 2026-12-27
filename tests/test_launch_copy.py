@@ -406,8 +406,36 @@ SUBJECTS = (
     'The wait is over. It')
 REFUSED = 'names a launch or release time (22 release bar: no new date is set)'
 
+# Full-time's commercialState since 22 December 2026: no public release date, and only Krish sets a target.
+TARGETS = (
+    'The target release is January 2027.', 'The release target has moved to spring.', 'We are aiming for February.',
+    'Full Time has a new target date.', 'We\u2019re targeting the new year.', 'The launch window is open.',
+    'Our target month is March.', 'Full Time is on track for spring.', 'The AI Pundits are aiming for January.',
+    'Targeting a public release.', 'fulltime.fm is aiming for February', 'A new launch target is set.')
+TARGET_FOOTBALL = (
+    'United missed their top transfer target.', 'City are aiming for the top four.', 'A target man who cannot head it.',
+    'His release clause is the whole story.', 'We are aiming for the January window, says nobody at Spurs.',
+    'The target date for his return has slipped again.', 'Arsenal had one shot on target this season.',
+    'Chelsea are targeting January signings.', 'An AI Pundit says Leeds are on track for a good spring.',
+    'We asked an AI Pundit who United should target.')
+
 
 class LaunchCopyTest(unittest.TestCase):
+    def test_a_release_target_is_refused_with_or_without_a_date(self):
+        for line in TARGETS:
+            with self.subTest(line=line):
+                self.assertTrue(launch_copy.names_a_target(line))
+                self.assertTrue(any('names a release target' in e for e in growth.check_pack(
+                    {'kind': 'daily', 'items': [{'platform': 'tiktok', 'text': line}]}, {})))
+
+    def test_football_targets_pass(self):
+        for line in TARGET_FOOTBALL + FOOTBALL + MORE_FOOTBALL:
+            with self.subTest(line=line):
+                self.assertFalse(launch_copy.names_a_target(line))
+
+    def test_the_full_version_is_the_product(self):
+        self.assertTrue(launch_copy.names_a_date('The full version lands in the new year.'))
+
     def test_a_launch_with_a_month_season_or_year_is_refused(self):
         for line in PROMISES:
             with self.subTest(line=line):

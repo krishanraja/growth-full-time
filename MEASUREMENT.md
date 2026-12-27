@@ -86,6 +86,7 @@ journey before calling its output measured.
 | brand_post_new_listeners | The same completion rule with a brand creative ID and no valid fan token |
 | untokenised_new_listeners | First completions with neither a valid token nor a creative ID on the first visit |
 | shares_created | Fan tokens minted in the window, independent of the number of recipients |
+| sharing_listeners | Distinct devices that agreed to be counted and minted at least one token in the window (`fulltime:distinct-sharers:v1`), counted inside Product. One person on two devices counts as two, so the forecast's listeners who share are devices, not people (`engine/forecast.py`). Until Product switches its counting on and one full week has closed, it reads missing |
 | wrong_fact_reports | Verified inbound reports in the exact window; absent inbox access is missing |
 | ga4_users, ga4_sessions | GA4's stated users/sessions in its source window, separate from listening outcomes |
 | posthog_active_users, pageviews, events | Coarse source counters, never substitutes for completers |
@@ -170,6 +171,8 @@ total.
 **Google Analytics 4 landings: `ga4_landing_new_users` and `ga4_landing_sessions`.**
 Google Analytics 4 runs on fulltime.fm (measurement ID `G-W2QL8RKFJ1`, page views
 only). Consent item D7 is still open, and reading aggregates does not close it.
+Since 26 December 2026 it counts only visitors who said yes on the consent banner,
+so a later week is never compared with an earlier one.
 New users and sessions by session source, medium, campaign and manual ad content
 (`utm_content`) are a leading web signal by creative ID: they show which posts sent
 people to the site, not who listened. They are web sessions, never listeners. No

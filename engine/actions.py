@@ -15,7 +15,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
-from . import activation, gates, policy, reporting, spec
+from . import activation, gates, policy, reporting
 from .clock import LONDON
 from .records import instant
 
@@ -78,14 +78,11 @@ def _next_ruling(rulings):
 def _unposted(local, today, state, directive, now):
     """Only unexpired, exact live approvals can become manual posting reminders."""
     if (not activation.explicitly_active(directive) or activation.local_state() != 'released'
-            or not state or state.get('rules_ok') is not True
-            or policy.sync_age(state, now) or not policy.organic_in_force(state)
-            or (state.get('rulings', {}).get('D7') or {}).get('in_force') is not True):
+            or not gates.live_ready(state, now)):
         return []
     rail = policy.current_rail(state.get('rail'), today)
     if not rail:
         return []
-    identities = (state.get('brand_identities') or {}).values()
     out = []
     for _, gate in gates._gates(local):
         if gate.get('kind') != 'g2' or gate.get('decision') != 'approved' or gate.get('checked') is not True:
@@ -102,13 +99,8 @@ def _unposted(local, today, state, directive, now):
             continue
         for item in payload['items']:
             cid, channel = item['creative_id'], item['channel']
-            if cid in (gate.get('receipts') or {}) or not any(
-                    policy.identity_verified(x, spec.CHANNEL_PLATFORM.get(channel), now) for x in identities):
+            if cid in (gate.get('receipts') or {}) or not gates.live_item_open(item, state, rail, now):
                 continue
-            if item['format_id'] != 'match_ad':
-                take = {**item, 'pundits': item.get('pundits') or [item.get('pundit')]}
-                if policy.take_gate(take, {**state, 'rail': rail}, now):
-                    continue
             out.append((proposal['proposal_id'], cid, channel))
     return out
 
@@ -118,13 +110,17 @@ def _week(day):
     return f'{year}-W{week:02d}'
 
 
-def compute(local, today, state=None, rulings=None, directive=None, now=None, owner=None, setup_shown=SETUP_SHOWN):
+def compute(local, today, state=None, rulings=None, directive=None, now=None, owner=None, setup_shown=SETUP_SHOWN,
+            asked=None):
     """{'krish': [...], 'engine': [...], 'minutes': his minutes today, 'over_budget': bool}.
+    `asked`, when given, holds the proposal ids this report carries: he is sent only to those.
     Each action is {'id', 'kind', 'minutes', 'text'}; kind is decision, post or setup."""
     local = Path(local)
     now = now or dt.datetime.now(dt.timezone.utc)
     krish, engine = [], []
-    open_gates = [g for _, g in gates._gates(local) if not g.get('settled_at')]
+    open_gates = [g for _, g in gates._gates(local) if not g.get('settled_at')
+                  and (g['proposal']['proposal_id'] in asked if asked is not None
+                       else not gates.expired(g['proposal'], now))]
     for kind, minutes, text in (
             ('g2', 10, 'Review the matchday pack in Control Center. Clear records a verdict for each item. '
                        'Proof packs are for review only.'),

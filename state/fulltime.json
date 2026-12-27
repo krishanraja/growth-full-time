@@ -1,53 +1,44 @@
 {
   "canon": {
-    "AGENTS.md": "d674d02be2db424d",
-    "NOW.md": "a941441efb9372a6",
-    "docs/00-product.md": "c75cb8563a1479f9",
-    "docs/01-brand.md": "e576c665a24397bc",
+    "AGENTS.md": "25d3bc13dab4e19c",
+    "NOW.md": "d7cbeeef2f09e547",
+    "docs/00-product.md": "509744feda11308a",
+    "docs/01-brand.md": "91fd658ff354a5e9",
     "docs/07-marketing.md": "9fdffd71650aa466",
-    "docs/09-growth.md": "1393e9a1c58797f5",
-    "docs/11-legal.md": "c35fbb274303d9e4",
-    "docs/12-roadmap.md": "7eed4b9583eb543c",
-    "docs/19-release-state.md": "f373d9a5f065be25",
+    "docs/09-growth.md": "52f677fa4869c951",
+    "docs/11-legal.md": "4c1aa151884df999",
+    "docs/12-roadmap.md": "23f69fcffa96f1d4",
+    "docs/19-release-state.md": "d2d449691fe9adfd",
     "docs/21-go-to-market-agent.md": "9c2f236d902a0e87",
-    "docs/22-vision-and-beta.md": "c13b2c970f887239",
-    "docs/product-state.json": "bc543963b9d71a09"
+    "docs/22-vision-and-beta.md": "09a47c7f2700d6b9",
+    "docs/product-state.json": "86de9ef62e6fba0f"
   },
   "canon_added": [],
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
-    "AGENTS.md",
-    "NOW.md",
-    "docs/00-product.md",
-    "docs/01-brand.md",
-    "docs/12-roadmap.md",
-    "docs/19-release-state.md",
-    "docs/product-state.json"
+    "NOW.md"
   ],
   "commits": [
     {
-      "date": "2026-12-24T15:58:01Z",
-      "sha": "f46c68323c",
+      "date": "2026-12-27T07:58:13Z",
+      "sha": "ab452af232",
       "subject": "docs(closeout): fold closeout notes into NOW.md"
     },
     {
-      "date": "2026-12-24T15:57:47Z",
-      "sha": "713344018a",
-      "subject": "Keep possession the league publishes in tenths, so the scheduled evidence intake can finish (#157)"
+      "date": "2026-12-27T07:58:00Z",
+      "sha": "a54cdf720c",
+      "subject": "feat: stop a nightly run at $6 of model spend (#167)"
     },
     {
-      "date": "2026-12-24T14:46:47Z",
-      "sha": "0fa357f5b7",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-24T14:46:33Z",
-      "sha": "5cce7a3e6d",
-      "subject": "Add the quality manual, prove its checks and correct the current documents (#156)"
+      "date": "2026-12-27T05:10:47Z",
+      "sha": "5e67f463b4",
+      "subject": "chore(north-star): 0 against 214 this week, U5"
     }
   ],
   "decisions": [
+    "2026-12-26 - The nightly run may spend about $6 on models each match day",
+    "2026-12-25 - The club-colour split look",
     "2026-10-26 - Solo analysis first; paid conversation after quality and adoption",
     "2026-10-16 - A pilot beta for fans, a December target, one feedback inbox",
     "2026-09-27 - Premier League only, one match, no scroll",
@@ -77,10 +68,10 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "ab67339a19989b4757c7f2866a27d682b11ab1ab",
+  "previous_sha": "04ca05e16d400e932b95b4d4907dd9743a24797f",
   "push": {
     "open": false,
-    "why": "no published show verified for 2026-12-23, yesterday in London (latest listed coverage 2026-10-19)"
+    "why": "no published show verified for 2026-12-26, yesterday in London (latest listed coverage 2026-10-19)"
   },
   "rail": [
     {
@@ -149,12 +140,12 @@
     "docs/07-marketing.md ## Release gate": "a031d5892eb1c5c1",
     "docs/21-go-to-market-agent.md ## Autonomy boundary": "caceb8bda193b0e3",
     "docs/21-go-to-market-agent.md ## Final gate": "2a29c238153db173",
-    "docs/22-vision-and-beta.md ## The December release bar": "d66cb4f3684f7e42",
-    "docs/22-vision-and-beta.md ## The pilot beta": "dca94cccd872cc16",
+    "docs/22-vision-and-beta.md ## The December release bar": "561582cf082a83ae",
+    "docs/22-vision-and-beta.md ## The pilot beta": "407f231b046263e6",
     "docs/product-state.json claims": "7cedc8282c3b45eb",
     "docs/product-state.json commercialState": "a54c8da4f66121ea"
   },
-  "rules_ok": false,
+  "rules_ok": true,
   "rulings": {
     "D1": {
       "in_force": false,
@@ -202,6 +193,6 @@
       "status": "pending"
     }
   },
-  "sha": "f46c68323cd88a750ad4293fe353323ae2647d9e",
-  "synced_at": "2026-12-24T18:53:33+00:00"
+  "sha": "ab452af2324ccb27d118b18afa742c924b990a33",
+  "synced_at": "2026-12-27T08:57:31+00:00"
 }

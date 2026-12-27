@@ -1,6 +1,10 @@
 # Brief for full-time: share links that can be counted (27 October 2026)
 
-**Updated 22 December 2026. Held pending approval.** Product owns the
+**Updated 26 December 2026. Items 2 to 5 are built in full-time and switched
+off** (full-time pull request 163, `docs/29-share-count.md`). The share button
+of item 1 is still to be built, so no link carries a token yet. The preview of
+item 6 is live. The consent banner of item 7 is live, and counsel has not
+checked it. Product owns the
 player, first-touch join and aggregate export. Growth owns the
 [reader and its tests](../docs/SHARE-READINESS.md). This handoff grants
 no permission to collect data, post or launch.

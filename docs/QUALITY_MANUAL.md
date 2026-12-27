@@ -4,7 +4,7 @@
 
 **What 11 out of 10 means.** One clip is cut from each of the four published editions and mixed with four clips from real football accounts. Five fans say which one they would send to a named friend. Ours are chosen at least as often, and Krish gives a no-edit "post it" on three different matches. His three verdicts are ruling 7 in [AGENTS.md](../AGENTS.md). The fan test is this manual's proposal and has never been run.
 
-**Where it stands, 24 December 2026.** Nothing here reaches a fan. Krish has held the engine since 29 October (`activation.json`). No post, no count and no verdict on a clip is recorded. The newest published show covers 19 October. Since 23 December no pack can pass, because a rule in full-time changed and nobody has read the new words here (`state/FULLTIME-NOW.md`).
+**Where it stands, 26 December 2026.** Nothing here reaches a fan. Krish has held the engine since 29 October (`activation.json`). No post, no count and no verdict on a clip is recorded. The newest published show covers 19 October. No pack could pass from 23 to 26 December, because a rule in full-time had changed; its new words have now been read here.
 
 ## How to use this
 
@@ -21,7 +21,7 @@ All of these are built and run in tests. Only the reading of full-time runs live
 ### Take clips
 
 - **Bar.** One AI Pundit's exact words from a published show, 45 seconds at most, in the look Krish approved. Ready means three no-edit "post it" verdicts on three matches, every check in `formats/take_clip/recipe.json` passed, cost and minutes measured (ruling 7, 27 October).
-- **Good.** The look: The Switch, revision 1, "I like it. Looks good." (Krish, 27 October; `brand/social-kit/LOCK.json`). There is no approved clip to copy.
+- **Good.** The look: The Switch, revision 2, "yes, approve the Full Time social board" (Krish, 27 December; `brand/social-kit/LOCK.json`). There is no approved clip to copy.
 - **Bad.** No take clip has been judged. The nearest is the Arsenal match ad, rejected by 27 October for "artificial faces, lip sync, excessive smiles and weak banter" ([handover](../HANDOVER-2026-10-27-CREATIVES.md)). A take clip has no faces to get wrong: it uses the published audio and the kit's artwork.
 - **Check.** Blocks the merge: `python3 -m unittest discover -s tests -v` runs `tests/test_social_kit.py` and `tests/test_assets.py`. They fail if a locked kit file changes, a quote is not exact or a rendered clip is the wrong size. They use made-up shows. They do not check that captions keep time, or that anyone would send the clip.
 - **Judge.** A fresh session that made nothing scores it against [COPY.md](../COPY.md). Krish's verdict is the only one that counts.
@@ -56,9 +56,9 @@ All of these are built and run in tests. Only the reading of full-time runs live
 - **Bar.** Each item carries the exact words, the tracked link and the fingerprint of the file, and its show is still published. A live pack needs a show for yesterday in London. Nothing counts toward ready unless Krish decided it.
 - **Good.** The three-match run in `tests/test_integration_v2.py`, made of invented shows. No real pack is recorded in this repository.
 - **Bad.** Until 22 December a fresh sync could turn a match from the archive into a live request (20c6e67).
-- **Check.** Blocks the merge: `python3 -m unittest discover -s tests -v` runs `tests/test_pack.py`, `tests/test_share_readiness.py` and `tests/test_integration_v2.py`. They do not cover the spend approval or the realism proof on a match ad: a session can still type either as passed.
+- **Check.** Blocks the merge: `python3 -m unittest discover -s tests -v` runs `tests/test_pack.py`, `tests/test_share_readiness.py`, `tests/test_integration_v2.py` and `tests/test_release_day.py`. They do not cover the spend approval or the realism proof on a match ad: a session can still type either as passed.
 - **Judge.** Krish, on one list, with post, change or bin for each item. He did not make it.
-- **Last result.** Never measured. The report to Control Center does not carry packs yet ([EXECUTION-PLAN.md](../EXECUTION-PLAN.md), "Follow-ups from the v2 merge").
+- **Last result.** Never measured with Krish. 26 December: in tests, a released report carries the plan and then the pack, and a held one carries nothing (`tests/test_release_day.py`). No real pack has been asked.
 - **Raise it.** Take the four proof clips through `python3 growth.py pack propose` on Krish's machine. Then make `realism_proof` need a record, the way `engine/listening.py` does for sound.
 - **Stop when.** He answers a pack inside his twenty minutes a day. After that, send fewer items.
 
@@ -66,11 +66,11 @@ All of these are built and run in tests. Only the reading of full-time runs live
 
 - **Bar.** The link opens the exact show, keeps its tags to the last page, and the preview shows that AI Pundit and that match.
 - **Good.** 15 November: on the Tottenham v Coventry show every tag survived the redirect ([the review](CLAUDE-ADS.md)).
-- **Bad.** The same reading: the preview is the site's general card, so a fan's friend cannot see which show was sent.
+- **Bad.** The same reading: the preview was the site's general card, so a fan's friend could not see which show was sent.
 - **Check.** Run by hand: `python3 growth.py links audit` with a link or a pack. It reads the live site and changes nothing. `tests/test_links.py` proves the audit itself on stand-in pages.
 - **Judge.** A second person opening the link on another phone. They did not send it.
-- **Last result.** 15 November: tags passed, preview failed, on one show.
-- **Raise it.** Krish approves the [share attribution brief](../briefs/2026-10-27-share-attribution.md); item 6 is the preview. The change is made in full-time. Then audit all four published shows.
+- **Last result.** 26 December: all four published shows pass, tags and preview, one AI Pundit's link each. Full-time made the change (pull request 162). Nobody has opened the links on a second phone.
+- **Raise it.** A second person opens each link on another phone and says which show it is.
 - **Stop when.** All four pass. Audit again only when the site's pages change.
 
 ### The share count
@@ -78,10 +78,10 @@ All of these are built and run in tests. Only the reading of full-time runs live
 - **Bar.** One weekly total from full-time for exactly Monday to Sunday in London, with its source. Missing is never zero, and website visits are never listeners ([MEASUREMENT.md](../MEASUREMENT.md)).
 - **Good.** `examples/attribution-export.example.json`, which is made up.
 - **Bad.** The 14 December checkpoint of 225 passed with no reading ([NOW.md](../NOW.md)).
-- **Check.** Blocks the merge: `python3 -m unittest discover -s tests -v` runs `tests/test_attribution.py` and `tests/test_share_readiness.py`. They prove the reader. They cannot prove full-time counts the right people.
+- **Check.** Blocks the merge: `python3 -m unittest discover -s tests -v` runs `tests/test_attribution.py`, `tests/test_share_readiness.py` and `tests/test_forecast.py`. They prove the reader. They cannot prove full-time counts the right people.
 - **Judge.** Full-time's own direct count for the same week. The two must agree before the number is used.
-- **Last result.** Unknown against 310 for the week of 21 December.
-- **Raise it.** The same brief: full-time adds a share token, the seven-day join and the weekly export. Nothing in this repository can raise the number before that.
+- **Last result.** Unknown against 310 for the week of 21 December. 26 December: `python3 growth.py forecast` answers "unknown" for every step still ahead, because no count has been supplied.
+- **Raise it.** Full-time has built the token, the seven-day join and the weekly export, switched off. It still needs a share button that carries the code, a lawyer's answer on the consent wording, and a time limit on what it stores ([OPEN.md](OPEN.md)). Nothing in this repository can raise the number before that.
 - **Stop when.** Two closed weeks agree with full-time's count, even if both are zero.
 
 ### The reading of full-time
@@ -91,8 +91,8 @@ All of these are built and run in tests. Only the reading of full-time runs live
 - **Bad.** 22 December: a sweep of the repository called every copied rule current while two had changed ([NOW.md](../NOW.md)).
 - **Check.** Run by hand: `python3 growth.py doctor` says whether the rules match. `.github/workflows/sync.yml`, scheduled hourly and run about three times a day, goes red when they do not. Tests on a pull request prove the stop on made-up text; they do not go red because the live rules moved.
 - **Judge.** A person who reads the changed section in full-time before the fingerprint moves. Moving it unread defeats the check.
-- **Last result.** 24 December, 03:25 UTC: STOP, one of eleven sections changed (`state/FULLTIME-NOW.md`).
-- **Raise it.** Read the new `commercialState`, change `RULES` in `growth.py` where the meaning changed, then `RULES_BASIS`. Commit 3fafc05 is the pattern. Then list the exact changed words in the STOP message, so the reader need not search.
+- **Last result.** 26 December: `commercialState` read at full-time commit 8d50a83, and all eleven sections match again. Two lines had changed, and one of them asked for a new copy rule ([CHANGES.md](../CHANGES.md)). The STOP had stood for three days.
+- **Raise it.** List the exact changed words in the STOP message, so the reader need not search. It took a clone of full-time and its history to find two lines.
 - **Stop when.** The reading says no rule changed. A stop is the check working; never loosen it.
 
 ## The loop
@@ -105,9 +105,8 @@ All of these are built and run in tests. Only the reading of full-time runs live
 ## Focus on
 
 1. A current show and a share count, both in full-time. Without them no clip can move the number ([the checkpoint](SHARE-READINESS.md)).
-2. Read the changed rule in full-time, so a pack can pass again (`state/FULLTIME-NOW.md`).
-3. Three clean verdicts on take clips, the only format with a built renderer ([OPEN.md](OPEN.md)).
-4. Krish's one verdict on the Liverpool advert, waiting since 27 October ([OPEN.md](OPEN.md)).
+2. Three clean verdicts on take clips, the only format with a built renderer ([OPEN.md](OPEN.md)).
+3. Krish's one verdict on the Liverpool advert, waiting since 27 October ([OPEN.md](OPEN.md)).
 
 ## Avoid
 
@@ -123,6 +122,7 @@ All of these are built and run in tests. Only the reading of full-time runs live
 
 | Date | What got through | The check that stops it now |
 |---|---|---|
+| 26 December 2026 | "We are aiming for February" and "The release target has moved to spring" passed the copy rules, though only Krish sets a target and none is set | `tests/test_launch_copy.py` |
 | 24 December 2026 | A session could type "listening verdict: passed" and it counted; take clips did not ask for one at all | `tests/test_listening.py` |
 | 24 December 2026 | A matchday pack asking only for a verdict passed while full-time's rules had changed; the older draft check already refused | `tests/test_pack.py` |
 | 24 December 2026 | The failure register said 116 entries and 78 enforced when the registry held 119 and 81 | `tests/test_invariants.py` compares the counts |
@@ -137,7 +137,7 @@ All of these are built and run in tests. Only the reading of full-time runs live
 
 - **Full-time:** a published show for yesterday, the share token and the weekly export. All of it waits on full-time sessions.
 - **Krish:** release the hold; approve the two briefs in [OPEN.md](OPEN.md); one verdict on the Liverpool advert, about three minutes with headphones. The verdict and the approvals cost nothing. Releasing the hold lets the daily credits session, once switched back on, spend credits he has already paid for ([CREDITS-SESSION.md](CREDITS-SESSION.md)).
-- **A session:** the changed rule in full-time. Then clips from the four published editions, on Krish's machine.
+- **A session:** clips from the four published editions, on Krish's machine.
 - **Not built:** the renderers for the pundit row, the morning card and the match ad. The recipes exist in `formats`; nothing can make a finished file from them ([OPEN.md](OPEN.md)).
 - **Not proven:** that a fan would send any of this to a friend. No fan has been asked.
 - **Not proven:** that a listening record is true. The engine checks that it exists and covers the exact audio.

@@ -1,20 +1,11 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `f46c68323c` and from fulltime.fm on 2026-12-24T18:53:33+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `ab452af232` and from fulltime.fm on 2026-12-27T08:57:31+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
-
-## STOP: Full Time's rules changed
-
-A rules section this engine checks against has changed or is no longer canon. No pack passes until
-a person reads the new words and updates RULES and RULES_BASIS in growth.py (AGENTS.md, rule 2).
-
-| Section | Now | Engine was written for |
-|---|---|---|
-| `docs/product-state.json commercialState` | a54c8da4f66121ea | 93b4389fcdd995a9 |
 
 ## Push gate: HOLD
 
-No published show verified for 2026-12-23, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
+No published show verified for 2026-12-26, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
 
 ## The rail at fulltime.fm
 
@@ -29,13 +20,7 @@ No published show verified for 2026-12-23, yesterday in London (latest listed co
 
 Read these again before drafting anything:
 
-- changed: `AGENTS.md`
 - changed: `NOW.md`
-- changed: `docs/00-product.md`
-- changed: `docs/01-brand.md`
-- changed: `docs/12-roadmap.md`
-- changed: `docs/19-release-state.md`
-- changed: `docs/product-state.json`
 
 ## Krish's actions
 
@@ -63,17 +48,17 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 | D5: Paid creators (up to £600) and one paid test (up to £300) | pending | no | no |
 | D6: FPL "Beat the AI Pundits" league, framed as a game, never as forecast performance | pending | no | no |
 | D7: Close the PostHog and Google Analytics consent item | pending | no | no |
-| ORGANIC: Organic brand posts recruit pilot-beta testers before the December release, gated per take | approved | no | no |
+| ORGANIC: Organic brand posts recruit pilot-beta testers before release, gated per take | approved | no | no |
 | RELEASE: The product release decision | pending | no | no |
 
 ## Latest decisions (full-time `docs/12-roadmap.md`)
 
+- 2026-12-26 - The nightly run may spend about $6 on models each match day
+- 2026-12-25 - The club-colour split look
 - 2026-10-26 - Solo analysis first; paid conversation after quality and adoption
 - 2026-10-16 - A pilot beta for fans, a December target, one feedback inbox
 - 2026-09-27 - Premier League only, one match, no scroll
 - 2026-09-05 - Publish the pundits that passed
-- 2026-09-04 - Launch by founder override
-- 2026-08-10 - One documentation hierarchy
 
 ## The Reporter feed
 
@@ -97,10 +82,9 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `f46c68323c` 2026-12-24 docs(closeout): fold closeout notes into NOW.md
-- `713344018a` 2026-12-24 Keep possession the league publishes in tenths, so the scheduled evidence intake can finish (#157)
-- `0fa357f5b7` 2026-12-24 docs(closeout): fold closeout notes into NOW.md
-- `5cce7a3e6d` 2026-12-24 Add the quality manual, prove its checks and correct the current documents (#156)
+- `ab452af232` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
+- `a54cdf720c` 2026-12-27 feat: stop a nightly run at $6 of model spend (#167)
+- `5e67f463b4` 2026-12-27 chore(north-star): 0 against 214 this week, U5
 
 ## Work in flight (open pull requests)
 

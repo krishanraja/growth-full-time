@@ -7,22 +7,29 @@ HANDOVER-*.md, docs/ENGINE.md and MEASUREMENT.md.
 1. Verify persistent private history; run `python3 growth.py run weekly --require-existing-history`.
 2. Read a whole seven-day window, its actual source dates and mature cohorts.
    Never add daily unique counts or call switch-intent an actual comparison.
+   Run `python3 growth.py forecast`: the shares and the listeners who share that
+   each step still ahead needs, at last week's measured rates. "unknown" names the
+   count that is missing; never fill it in. A released weekly report carries its
+   next step.
 3. **What works** (crew/what_works, a fresh session that made nothing): the learning
    register from Krish's verdicts, read-only Buffer analytics on the Full Time
    allowlist and Control Center's ga4_landings. "Confirmed" needs pre-registration,
    no overlapping test, two matchweeks, 20 events per arm and |z| of 2 or more;
    anything less is directional. Underpowered tests stay inconclusive. Read results
    through COPY.md's test record and [the listening standard](../docs/LISTENING-STANDARD.md).
-4. **This week's plan (G1):** `python3 growth.py fixtures fetch` (or import), rank
-   the fixtures, write the spec from last week's `local/specs/*.signed.json` (or
+4. **This week's plan (G1):** save what fans are arguing about (kind `argument`, with
+   its clubs, date and source) in `local/audience/trends.json`: a subject, never a
+   fan's words or name. `python3 growth.py fixtures fetch` (or import) ranks the
+   fixtures with it. `python3 growth.py audience rivals` says which subjects travelled
+   for rival shows; take the subject, never their words or clips. Then write the spec from last week's `local/specs/*.signed.json` (or
    `specs/examples/synthetic-week.json`) and `learnings_applied`, and pin each format's
    `lock_version` with `python3 growth.py formats lock --format <id>`: an `"unlocked"`
    spec passes `spec check` but can never earn readiness,
    then `python3 growth.py spec check FILE` and
    `python3 growth.py spec propose FILE --expires-at <Sunday 23:59 London> --queue`.
-   It stays queued locally: the report does not carry G1 yet (EXECUTION-PLAN.md,
-   "Follow-ups from the v2 merge"). When it does, it is the one plan ask, and a
-   credits ask (`spend`) follows only after G1 is signed, never beside it.
+   Once Krish has released the engine, the next workspace report puts it on his
+   list, before any matchday pack; a held report carries nothing. It is the one plan
+   ask, and a credits ask (`spend`) follows only after G1 is signed, never beside it.
 5. **Library:** reconcile Growth Build (`python3 growth.py library reconcile` on a
    fresh listing with its read_at). Files outside the tree, orphans, duplicates and
    misnamed files must be zero, or a LIBRARY hold leads the report. Refresh

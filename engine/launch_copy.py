@@ -2,6 +2,9 @@
 
 December was the target until 21 December 2026 and nothing has replaced it (full-time docs/22, the
 release bar), so any month, season or year beside a Full Time launch is a promise nobody has made.
+On 22 December full-time went further: there is no public release date at all, and only Krish sets a new
+target (docs/product-state.json, commercialState). So a release target is refused too, with a date or
+without one (TARGETS).
 Football uses the same words: clubs launch title charges, strikers launch runs of goals, kits launch
 in July. So the date alone is not enough. A line is refused when either is true:
 
@@ -38,7 +41,7 @@ _DATE = (r'\b(?:' + _LEAD + r'(?:' + _DAY + r'\s+)?' + _MONTH + r'\b(?:,?\s+' + 
 _THING = (r'(?:(?:our|the|your|a|an|this|every|each|all|six|new) )'
           r'(?:(?:new|free|full|first|whole|daily|weekly|public|open|official|ai|pundits?|podcast|football|fan|fans|'
           r'mobile|web|iphone|android|club|six) ){0,3}'
-          r'(?:app|apps|pundits|podcasts?|shows?|network|beta|site|website|platform|service|public release|full release)\b')
+          r'(?:app|apps|pundits|podcasts?|shows?|network|beta|site|website|platform|service|version|public release|full release)\b')
 _PRODUCT = (r'(?:(?:Full[ -]?Time|FULL[ -]?TIME)(?: by Mindmaker)?|(?:AI|ai|Ai)[ -](?i:pundits?)|(?i:' + _THING + r'))')
 _POSSESSIVE = r'(?:\'s|\u2019s|\'|\u2019)?'
 # Words that may stand between the product and its verb without changing who is launching.
@@ -104,6 +107,20 @@ RULES = [re.compile(p) for p in (
     # The wait for it ends: "The wait for the AI Pundits ends in January".
     r'\b(?i:wait|waiting|countdown)\s+(?i:for|to)\s+(?:(?i:the|our|all|six|new)\s+){0,3}' + _PRODUCT + _GAP
     + r'\b(?i:ends?|ending|over|finish(?:es)?|stops?)' + _AUDIENCE + r'{0,3}' + _SEP + _DATE,
+)]
+
+# A target for the release, dated or not: only Krish sets one, and none is set. A transfer target, a target
+# man and a side aiming for the top four are football's and pass, because each rule needs a release, a
+# launch, or Full Time itself doing the aiming.
+_AIMING = _I % (r'(?:aim(?:s|ing)?|hop(?:e|es|ing)|plan(?:s|ning)?|shoot(?:s|ing)?|push(?:es|ing)?)\s+(?:for|on)|'
+                r'target(?:s|ing)?|working (?:to|towards?)|on (?:track|course) for')
+TARGETS = [re.compile(p) for p in (
+    r'\b(?i:release|launch|roll-?out)\s+(?i:targets?|windows?|timelines?|timetables?|months?)\b',
+    r'\b(?i:target(?:ed|ing)?)\s+(?:(?i:for|a|an|the|our|its|public|full|open|official|new|first)\s+){0,4}(?i:release|launch|roll-?out)\b',
+    r'\b(?:(?:Full[ -]?Time|FULL[ -]?TIME)\b' + _POSSESSIVE + r'|(?i:we|our|we[\'\u2019](?:ve|re|ll))\b)' + _GAP
+    + r'\b(?i:target)\s+(?i:date|month)\b',
+    r'\b(?:' + _PRODUCT + r'|(?i:we|we[\'\u2019]re))(?:\s+(?i:is|are|now|still|all))*\s+' + _AIMING + r'\s+(?:' + _DATE
+    + r'|(?i:(?:the|early|late|mid)[\s-]+){0,3}' + _SEASON + r'\b)' + _NOT_FOOTBALL,
 )]
 
 # Any launch beside a date, whoever is launching. The first date list is the rule of 22 December 2026 as it
@@ -232,6 +249,12 @@ def _launches(text):
         while m:
             yield m
             m = rx.search(text, m.start() + 1)
+
+
+def names_a_target(text):
+    """True when the copy says Full Time has a release target, or aims at a time."""
+    text = re.sub(r'(?i)\bfulltime\.fm\b', 'Full Time', text)
+    return any(rx.search(text) for rx in TARGETS)
 
 
 def names_a_date(text):

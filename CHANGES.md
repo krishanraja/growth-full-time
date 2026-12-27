@@ -5,13 +5,39 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
-- 2026-12-25 The social kit is rebuilt as The Switch, revision 2, and waits for Krish's yes. Krish, 25 December
-  2026, on the pictures of Full Time's new look: "The rest you can upgrade". Revision 2 sets names, scores and quotes
-  in Ancizar Serif 700 (upright only), turns the small tracked capital labels into plain sentence-case labels at 28 to
-  36px, draws a dimmed tab as a dark tab, and redraws the thumbnail. He has seen five of its frames and not the row,
-  the variant cut, the mid frame or the grid, so `brand/social-kit/LOCK.json` still holds revision 1 and his October
-  words. Until he sees the whole board and says yes, the kit's lock tests fail and the engine refuses to render; the
-  one step left is in `brand/social-kit/README.md`, "Lock revision 2". No ruling in `rulings.json` changed.
+- 2026-12-27 The social kit is approved as The Switch, revision 2. Krish, on the whole board sent on 26 December:
+  "yes, approve the Full Time social board". Revision 2 sets names, scores and quotes in Ancizar Serif 700 (upright only),
+  turns the small tracked capital labels into plain sentence-case labels at 28 to 36px, draws a dimmed tab as a dark
+  tab, and redraws the thumbnail. `brand/social-kit/LOCK.json` now holds revision 2 and his words; revision 1 (27
+  October) is history. Layers made under revision 1 are refused and have to be rendered again. This approves the
+  look only: it releases nothing, lifts neither hold, and no ruling in `rulings.json` changed.
+- 2026-12-26 Two sections of full-time's `docs/22-vision-and-beta.md` were read again and their fingerprints moved
+  (full-time pull request 166). They now say that PostHog sees only testers who said yes to the consent banner. The
+  release bar, who is invited and what may be claimed did not change, so no copy rule changed. Both holds remain.
+- 2026-12-26 A released report now carries the queued weekly plan (G1) and then the matchday packs (G2), so
+  they reach Krish's list. A pack is read again before it is asked: changed rules, a show that is no longer
+  current, an unverified identity or a missing D7 holds it. A held report still carries nothing. No ruling changed.
+- 2026-12-26 `growth.py forecast` works out the shares, and the listeners who share, that each step of the ladder
+  needs at last week's measured rates. A count that was not measured answers "unknown". MEASUREMENT.md names one
+  new weekly count for full-time to supply, `sharing_listeners`.
+- 2026-12-26 The protocol copy is Control Center's 1.62.0. A released workspace report carries the forecast on the
+  North Star objective and, for an old or absent reading, a `reading_stale` hold, only where Control Center serves
+  them. A held report carries neither.
+- 2026-12-26 Two watches, on files saved by hand: `growth.py audience arguments` (what fans argue about, which now
+  also ranks the week's fixtures after the derbies) and `growth.py audience rivals` (which rival posts travelled
+  at twice that show's usual or more). The `row` render step was left: it assumes one show format.
+- 2026-12-26 Full Time's changed words were read, and packs can pass the rules check again.
+  Two lines of `commercialState` changed on 22 December. There is now no public release date at all, and only
+  Krish sets a new target; so copy that names a release target or aims at a time is refused
+  (`engine/launch_copy.py`). The product no longer says that each edition publishes on its own automated checks, so
+  no copy may claim it. The ORGANIC ruling's title now says "before release", because December will be missed; his
+  words, its date and its evidence are unchanged. No ruling changed, and both holds remain.
+- 2026-12-26 Krish chose, from the planning session's options, "Readiness behind the holds." for Full Time's part of
+  the growth plan. The option read: "Build everything that makes release day productive, with the pause and both
+  holds untouched, so nothing wakes, asks or goes out. For Full Time the product work (shows and share counting)
+  comes first, and your answer here is recorded as lifting 'do not polish' for this plan." The rows are in
+  `docs/GET-GOING.md`. It releases nothing and approves no ruling.
+
 - 2026-12-24 A clip cannot count toward ready until a person has listened. The engine now reads a recorded
   listening verdict (`engine/listening.py`, docs/LISTENING-STANDARD.md) and refuses a pack that claims one nobody
   recorded. A matchday pack is also refused while Full Time's rules have changed and nobody has read them; before,

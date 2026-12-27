@@ -1,6 +1,6 @@
 # Failure register
 
-Status: current, 24 December 2026. Owner: the engine; only Krish changes a ruling.
+Status: current, 26 December 2026. Owner: the engine; only Krish changes a ruling.
 
 Every failure, correction and rule this repository has met, with the code that enforces it and the test that proves it. It covers R01 to R50, the 22 rules that existed only as documents, the GET-GOING steps 0 to 5, the Growth Build library rules and the new hard invariants of [ENGINE-V2.md](ENGINE-V2.md), section 4.
 
@@ -10,7 +10,7 @@ This page mirrors [`invariants/registry.json`](../invariants/registry.json). Whe
 python3 -c "from engine import invariants; print(invariants.check())"
 ```
 
-**Where it stands:** 121 entries. 84 enforced, 24 open, 4 product items, 5 owner items, 4 human judgment.
+**Where it stands:** 122 entries. 85 enforced, 24 open, 4 product items, 5 owner items, 4 human judgment.
 
 **What each status means.**
 
@@ -145,5 +145,6 @@ Ruling numbers follow AGENTS.md (ruling 6: readiness; ruling 7: match ads and To
 | INV-TEST-PLAN | A test plan is worked out on judge()'s own bar (two matchweeks, 20 events per arm, z of 2) from declared rates, and is never evidence or written to the register. | 2026-11-15 | docs/CLAUDE-ADS.md | `engine.learning.plan` | `tests.test_learning.Planning.test_the_planned_weeks_meet_judges_bar_at_the_expected_counts` |
 | INV-RULES-STOP | No draft and no matchday pack passes while a rule this engine copied from full-time has changed and nobody has read the new words. | 2026-12-24 | AGENTS.md, "Read before a job", step 2 | `engine.pack.check` | `tests.test_pack.RulesStopTests.test_no_matchday_pack_passes_while_full_times_rules_have_changed` |
 | INV-LAUNCH-DATE | Public copy never puts a month, season or year on a Full Time launch. A launch beside a date is refused unless it is plainly football's own. | 2026-12-22 | 3fafc05; 31e3cb0; ff5a0bd | `engine.launch_copy.names_a_date` | `tests.test_launch_copy.LaunchCopyTest.test_an_ordinary_or_disguised_subject_is_refused` Softer wordings with no launch word ("Something new arrives in January") are not read; a person reads every draft. |
+| INV-RELEASE-TARGET | Public copy never says Full Time has a release target, or aims at a time. Only Krish sets one, and none is set. | 2026-12-26 | full-time docs/product-state.json, commercialState (22 December 2026) | `engine.launch_copy.names_a_target` | `tests.test_launch_copy.LaunchCopyTest.test_a_release_target_is_refused_with_or_without_a_date` It reads release, launch and target words. A hint with none of them ("Not long now") is not read; a person reads every draft. |
 
 Kept as regressions and untouched by v2: R02, R05, R06, R07, R09, R13, R14, R15, R18, R20, R22, R23, R25, R26, R27 and R36 to R40.

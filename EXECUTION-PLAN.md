@@ -90,16 +90,15 @@ request against `engine/reporting.py` and `engine/control_center.py`, proved
 against the stand-in in `tests/test_control_center.py`, and none is needed
 while the engine is held (a held report carries no proposals).
 
-1. **G1 and G2 in the report.** `engine/gates.py` queues the weekly spec (G1),
-   the matchday pack (G2) and a Codex card's allowance spend, and the loop
-   settles his answers to them, but `reporting.build` does not carry
-   `gates.pending()`, so they never reach his list. Fold them in as proposals
-   once the report can carry a `stage`.
-2. **Stages and `parent_proposal_id`.** v2 raised the report to 1.1.0 for
-   `stage` (plan, go_live, check_in) and checked each stage's wall
-   (`protocol_errors`). Main's report goes as 1.0.0, 1.16.0 or 1.20.0 and
-   carries no stage. Add stages inside main's version choice, never as a
-   second version rule.
+1. **G1 and G2 in the report.** *Built 2026-12-26.* A released workspace report
+   carries the weekly spec (G1), then the matchday packs (G2), from
+   `gates.askable()`. A pack is read again against today's rules, show, identity
+   and consent before it is asked. An ask that ran out is left out, and an answer
+   he gave before it ran out still counts. A Codex card's allowance spend is not
+   in this queue and is still not carried.
+2. **Stages and `parent_proposal_id`.** *Built 2026-12-26 for the plan.* A stage
+   raises the report to 1.1.0 inside main's one version choice
+   (`reporting.report_version`). Check-ins (`stage: "check_in"`) are not built.
 3. **One ask at a time on the engine's side.** v2 kept what waits on Krish's
    list in the ledger (`still_waiting`, `waiting`), deferred a second ask of a
    kind already waiting (`one_ask`) and never re-asked an answered digest

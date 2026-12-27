@@ -2,8 +2,8 @@
 
 G1 (the weekly spec) and G2 (one matchday pack) are prepared by `growth.py spec
 propose --queue` and `growth.py pack propose --queue` into local/engine/gates/. Each
-gate stays local until a report explicitly includes it. The current loop does
-not attach queued gates. A G2 answer on its current digest becomes one verdict per item in local/engine/verdicts.jsonl
+gate stays local until a workspace report carries it: the plan first, then the packs
+(askable, below; a held report carries none). A G2 answer on its current digest becomes one verdict per item in local/engine/verdicts.jsonl
 (engine/formats.py, g2_verdicts), and readiness is counted from that ledger alone. A
 signed G1 is kept as local/specs/<run>.signed.json. Krish posts by hand; the permalinks
 read back from Buffer (engine/buffer_read.py, receipts) are kept in
@@ -140,10 +140,82 @@ def _gates(local):
     return out
 
 
-def pending(local):
-    """Every undecided gate's proposal, G1 first, for reporting.build."""
+def _pending(local):
     open_gates = [g for _, g in _gates(local) if not g.get('settled_at')]
-    return [g['proposal'] for g in sorted(open_gates, key=lambda g: (g['kind'], g['proposal']['proposal_id']))]
+    return sorted(open_gates, key=lambda g: (g['kind'], g['proposal']['proposal_id']))
+
+
+def pending(local):
+    """Every undecided gate's proposal, G1 first, an ask that has run out included: his answer to it may
+    still be on its way, and Control Center serves an answer once. askable() is what a report carries."""
+    return [g['proposal'] for g in _pending(local)]
+
+
+def expired(proposal, at):
+    try:
+        return instant(proposal.get('expires_at')) <= at
+    except (ValueError, TypeError):
+        return True     # every G1 and G2 expires, so one that does not say when is not asked
+
+
+def live_ready(state, at):
+    """Whether a live post may be put to Krish at all today: rules read, a fresh sync, ORGANIC and D7."""
+    return (bool(state) and state.get('rules_ok') is True and not policy.sync_age(state, at)
+            and policy.organic_in_force(state) and (state.get('rulings', {}).get('D7') or {}).get('in_force') is True)
+
+
+def live_item_open(item, state, rail, at):
+    """Whether one live pack item still stands: its brand identity is verified and its show is on the
+    current rail (yesterday in London). A match ad needs only that the rail has a show."""
+    from . import spec
+    identities = (state.get('brand_identities') or {}).values()
+    if not rail or not any(policy.identity_verified(x, spec.CHANNEL_PLATFORM.get(item['channel']), at) for x in identities):
+        return False
+    if item['format_id'] == 'match_ad':
+        return True
+    take = {**item, 'pundits': item.get('pundits') or [item.get('pundit')]}
+    return not policy.take_gate(take, {**state, 'rail': rail}, at)
+
+
+def _pack_refusal(gate, state, at):
+    """Why this matchday pack is not asked now, or ''. What was true when it was queued is read again."""
+    if (state or {}).get('rules_ok') is not True:
+        return "Full Time's rules changed and nobody has read them"
+    if gate.get('checked') is not True:
+        return 'it did not pass the pack check'
+    try:
+        payload = json.loads(gate['proposal']['exact_payload'])
+        if payload.get('mode') != 'live':
+            return ''
+        if not live_ready(state, at):
+            return 'a live pack needs a fresh sync, ORGANIC and D7 in force'
+        rail = policy.current_rail(state.get('rail'), at.astimezone(LONDON).date())
+        if not all(live_item_open(item, state, rail, at) for item in payload['items']):
+            return 'an item\'s show is no longer current, or its brand identity is not verified'
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return 'it could not be read'
+    return ''
+
+
+def askable(local, state, at):
+    """What a released workspace report puts to Krish: {'proposals', 'holds'}. The weekly plan comes before
+    the matchday packs, an ask that has run out is dropped, and a pack that no longer stands is a hold."""
+    out = {'proposals': [], 'holds': []}
+    for gate in _pending(local):
+        proposal = gate['proposal']
+        if expired(proposal, at):
+            continue
+        why = _pack_refusal(gate, state, at) if gate['kind'] == 'g2' else ''
+        if why:
+            out['holds'].append(('APPROVAL', f'{proposal["proposal_id"]} was not asked: {why}.'))
+        else:
+            out['proposals'].append(proposal)
+    return out
+
+
+def pack_creatives(local):
+    """Every creative that has been in a matchday pack. It is decided there, never asked again alone."""
+    return {cid for _, gate in _gates(local) if gate.get('kind') == 'g2' for cid, _ in _pack_items(gate)}
 
 
 def _decision(pid, decided):
