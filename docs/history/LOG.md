@@ -11,6 +11,18 @@ Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's l
 
 From "What changed recently":
 
+- 2026-12-22 Repository sweep: the reading of full-time retries its push when main moves, and is described as about three times a day, not hourly. Links, configuration and both task prompts carry the name growth-full-time; the engine id stays growth-fulltime. The two hosted tasks keep the old prompts until Krish pastes the new ones.
+
+From "Where it is right now":
+
+- **The weekly forecast is built and answers "unknown" for every step, because no weekly count has been supplied.** `python3 growth.py forecast` works out the shares, and the listeners who share, that each step of the ladder still ahead needs. A released weekly report carries its next step; a held one does not. (2026-12-26)
+
+## 2026-12-27
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
+From "What changed recently":
+
 - 2026-12-21 Documentation sweep: the North Star line moved from the week of 9 November to this week, the README opens with the outcome and the hold, and every open item names whose move it is. The protocol copy's real version (1.38.0, not 1.22.0) is recorded.
 
 From "Where it is right now":
