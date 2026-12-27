@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `ab452af232` and from fulltime.fm on 2026-12-27T08:57:31+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `efc92babdb` and from fulltime.fm on 2026-12-27T16:19:31+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
@@ -21,6 +21,8 @@ No published show verified for 2026-12-26, yesterday in London (latest listed co
 Read these again before drafting anything:
 
 - changed: `NOW.md`
+- changed: `docs/01-brand.md`
+- changed: `docs/19-release-state.md`
 
 ## Krish's actions
 
@@ -34,7 +36,7 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 - Create the Full Time handles on YouTube (a Brand Account), TikTok and Instagram (Business) first, with one handle everywhere and the brand inbox, never a personal email. Then reserve Threads, X, Facebook and a WhatsApp Channel. (30 min, one-off)
 - Connect the three Full Time channels to Buffer and put their Buffer channel IDs in local/buffer-channels.json (copy examples/buffer-channels.example.json). (10 min, one-off)
 - Start a Control Center session with briefs/2026-10-27-control-center-measurement.md, so its directive carries ga4_landings and registers the two new objective keys. (2 min, one-off)
-- Run the Cowork prompt in briefs/2026-10-27-cowork-canva-brand-kit.md on your PC: the Full Time brand kit and six templates in Canva, built from the approved social kit. (20 min, one-off)
+- Ask a session for a new Canva prompt made from Drive Full Time/1 Brand kit (permanent), then run it in Cowork on your PC: the Full Time brand kit and six templates in Canva. Do not run the October prompt in briefs/; it builds the look you replaced. (20 min, one-off)
 - Let a session on your PC run scripts/baseline.py over your Codex and Claude logs, so the 20x cost target has a real baseline. (5 min, one-off)
 
 ## Rulings the playbook needs
@@ -82,10 +84,14 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `ab452af232` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
-- `a54cdf720c` 2026-12-27 feat: stop a nightly run at $6 of model spend (#167)
-- `5e67f463b4` 2026-12-27 chore(north-star): 0 against 214 this week, U5
+- `efc92babdb` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
+- `1427fda3bd` 2026-12-27 Give Full Time its own logo, the side-eye football (#173)
+- `90769ea837` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
+- `08dcb204c6` 2026-12-27 docs: record that the direct database reads are closed on the live site (#171)
+- `ab5ddcf5be` 2026-12-27 Take the hidden author and account notes out of the logo pictures (#172)
+- `3e0183ec62` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
+- `5722abe1a1` 2026-12-27 fix: refuse direct database reads of unreleased shows (#170)
 
 ## Work in flight (open pull requests)
 
-- none
+- #174 Put the real next step back in the project notes (`claude/next-step-restored-2026-12-27`, updated 2026-12-27)
