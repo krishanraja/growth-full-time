@@ -1,11 +1,11 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `efc92babdb` and from fulltime.fm on 2026-12-27T16:19:31+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `cad8bde8eb` and from fulltime.fm on 2026-12-28T01:17:49+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
 
-No published show verified for 2026-12-26, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
+No published show verified for 2026-12-27, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
 
 ## The rail at fulltime.fm
 
@@ -20,8 +20,9 @@ No published show verified for 2026-12-26, yesterday in London (latest listed co
 
 Read these again before drafting anything:
 
+- changed: `AGENTS.md`
 - changed: `NOW.md`
-- changed: `docs/01-brand.md`
+- changed: `docs/12-roadmap.md`
 - changed: `docs/19-release-state.md`
 
 ## Krish's actions
@@ -55,12 +56,12 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Latest decisions (full-time `docs/12-roadmap.md`)
 
+- 2026-12-27 - A public night may go out with one to five shows
 - 2026-12-26 - The nightly run may spend about $6 on models each match day
 - 2026-12-25 - The club-colour split look
 - 2026-10-26 - Solo analysis first; paid conversation after quality and adoption
 - 2026-10-16 - A pilot beta for fans, a December target, one feedback inbox
 - 2026-09-27 - Premier League only, one match, no scroll
-- 2026-09-05 - Publish the pundits that passed
 
 ## The Reporter feed
 
@@ -84,14 +85,13 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `efc92babdb` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
-- `1427fda3bd` 2026-12-27 Give Full Time its own logo, the side-eye football (#173)
-- `90769ea837` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
-- `08dcb204c6` 2026-12-27 docs: record that the direct database reads are closed on the live site (#171)
-- `ab5ddcf5be` 2026-12-27 Take the hidden author and account notes out of the logo pictures (#172)
-- `3e0183ec62` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
-- `5722abe1a1` 2026-12-27 fix: refuse direct database reads of unreleased shows (#170)
+- `cad8bde8eb` 2026-12-28 docs(canon): sync the canon block to v2026.12.27.5 (#177)
+- `88b4fa786a` 2026-12-28 docs(steward): 2026-12-28 re-stamp head, fix NOW.md audit
+- `99060312c1` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
+- `d64a2d0baf` 2026-12-27 Stop a public night before it spends when too few voices are approved (#175)
+- `5f2a29c425` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
+- `a847026ebf` 2026-12-27 Put the real next step back in the project notes (#174)
 
 ## Work in flight (open pull requests)
 
-- #174 Put the real next step back in the project notes (`claude/next-step-restored-2026-12-27`, updated 2026-12-27)
+- #176 A public night can start with one approved voice (`claude/wizardly-dijkstra-g4r8vg-fewer-voices`, updated 2026-12-27)

@@ -1,14 +1,14 @@
 {
   "canon": {
-    "AGENTS.md": "25d3bc13dab4e19c",
-    "NOW.md": "7d5a5bbdae2b828a",
+    "AGENTS.md": "59de2cde14606a78",
+    "NOW.md": "c338dd49e5334ef3",
     "docs/00-product.md": "509744feda11308a",
     "docs/01-brand.md": "575992f74ec4bdd0",
     "docs/07-marketing.md": "9fdffd71650aa466",
     "docs/09-growth.md": "52f677fa4869c951",
     "docs/11-legal.md": "4c1aa151884df999",
-    "docs/12-roadmap.md": "23f69fcffa96f1d4",
-    "docs/19-release-state.md": "f1331f859828d25f",
+    "docs/12-roadmap.md": "00d05c6ae57e2ad1",
+    "docs/19-release-state.md": "a0503391ee9cf302",
     "docs/21-go-to-market-agent.md": "9c2f236d902a0e87",
     "docs/22-vision-and-beta.md": "09a47c7f2700d6b9",
     "docs/product-state.json": "86de9ef62e6fba0f"
@@ -17,48 +17,45 @@
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
+    "AGENTS.md",
     "NOW.md",
-    "docs/01-brand.md",
+    "docs/12-roadmap.md",
     "docs/19-release-state.md"
   ],
   "commits": [
     {
-      "date": "2026-12-27T16:09:25Z",
-      "sha": "efc92babdb",
+      "date": "2026-12-28T00:18:54Z",
+      "sha": "cad8bde8eb",
+      "subject": "docs(canon): sync the canon block to v2026.12.27.5 (#177)"
+    },
+    {
+      "date": "2026-12-28T00:02:25Z",
+      "sha": "88b4fa786a",
+      "subject": "docs(steward): 2026-12-28 re-stamp head, fix NOW.md audit"
+    },
+    {
+      "date": "2026-12-27T19:18:47Z",
+      "sha": "99060312c1",
       "subject": "docs(closeout): fold closeout notes into NOW.md"
     },
     {
-      "date": "2026-12-27T16:08:57Z",
-      "sha": "1427fda3bd",
-      "subject": "Give Full Time its own logo, the side-eye football (#173)"
+      "date": "2026-12-27T19:18:33Z",
+      "sha": "d64a2d0baf",
+      "subject": "Stop a public night before it spends when too few voices are approved (#175)"
     },
     {
-      "date": "2026-12-27T14:18:37Z",
-      "sha": "90769ea837",
+      "date": "2026-12-27T16:26:47Z",
+      "sha": "5f2a29c425",
       "subject": "docs(closeout): fold closeout notes into NOW.md"
     },
     {
-      "date": "2026-12-27T14:18:20Z",
-      "sha": "08dcb204c6",
-      "subject": "docs: record that the direct database reads are closed on the live site (#171)"
-    },
-    {
-      "date": "2026-12-27T14:18:17Z",
-      "sha": "ab5ddcf5be",
-      "subject": "Take the hidden author and account notes out of the logo pictures (#172)"
-    },
-    {
-      "date": "2026-12-27T13:07:49Z",
-      "sha": "3e0183ec62",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-27T13:02:56Z",
-      "sha": "5722abe1a1",
-      "subject": "fix: refuse direct database reads of unreleased shows (#170)"
+      "date": "2026-12-27T16:26:33Z",
+      "sha": "a847026ebf",
+      "subject": "Put the real next step back in the project notes (#174)"
     }
   ],
   "decisions": [
+    "2026-12-27 - A public night may go out with one to five shows",
     "2026-12-26 - The nightly run may spend about $6 on models each match day",
     "2026-12-25 - The club-colour split look",
     "2026-10-26 - Solo analysis first; paid conversation after quality and adoption",
@@ -91,16 +88,16 @@
   "notes": [],
   "open_pulls": [
     {
-      "branch": "claude/next-step-restored-2026-12-27",
-      "number": 174,
-      "title": "Put the real next step back in the project notes",
-      "updated": "2026-12-27T16:13:05Z"
+      "branch": "claude/wizardly-dijkstra-g4r8vg-fewer-voices",
+      "number": 176,
+      "title": "A public night can start with one approved voice",
+      "updated": "2026-12-27T23:56:28Z"
     }
   ],
-  "previous_sha": "ab452af2324ccb27d118b18afa742c924b990a33",
+  "previous_sha": "efc92babdbea47a7409d93fb194dc5f4fdee9b12",
   "push": {
     "open": false,
-    "why": "no published show verified for 2026-12-26, yesterday in London (latest listed coverage 2026-10-19)"
+    "why": "no published show verified for 2026-12-27, yesterday in London (latest listed coverage 2026-10-19)"
   },
   "rail": [
     {
@@ -222,6 +219,6 @@
       "status": "pending"
     }
   },
-  "sha": "efc92babdbea47a7409d93fb194dc5f4fdee9b12",
-  "synced_at": "2026-12-27T16:19:31+00:00"
+  "sha": "cad8bde8eb5ed7e103cbafda4e634058b1a259df",
+  "synced_at": "2026-12-28T01:17:49+00:00"
 }
