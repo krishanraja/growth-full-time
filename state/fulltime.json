@@ -1,14 +1,14 @@
 {
   "canon": {
     "AGENTS.md": "59de2cde14606a78",
-    "NOW.md": "c338dd49e5334ef3",
+    "NOW.md": "94558f613b517571",
     "docs/00-product.md": "509744feda11308a",
     "docs/01-brand.md": "575992f74ec4bdd0",
     "docs/07-marketing.md": "9fdffd71650aa466",
     "docs/09-growth.md": "52f677fa4869c951",
     "docs/11-legal.md": "4c1aa151884df999",
-    "docs/12-roadmap.md": "00d05c6ae57e2ad1",
-    "docs/19-release-state.md": "a0503391ee9cf302",
+    "docs/12-roadmap.md": "c89a8736f01b537b",
+    "docs/19-release-state.md": "e91f4caf4d111633",
     "docs/21-go-to-market-agent.md": "9c2f236d902a0e87",
     "docs/22-vision-and-beta.md": "09a47c7f2700d6b9",
     "docs/product-state.json": "86de9ef62e6fba0f"
@@ -17,41 +17,35 @@
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
-    "AGENTS.md",
     "NOW.md",
     "docs/12-roadmap.md",
     "docs/19-release-state.md"
   ],
   "commits": [
     {
-      "date": "2026-12-28T00:18:54Z",
-      "sha": "cad8bde8eb",
-      "subject": "docs(canon): sync the canon block to v2026.12.27.5 (#177)"
-    },
-    {
-      "date": "2026-12-28T00:02:25Z",
-      "sha": "88b4fa786a",
-      "subject": "docs(steward): 2026-12-28 re-stamp head, fix NOW.md audit"
-    },
-    {
-      "date": "2026-12-27T19:18:47Z",
-      "sha": "99060312c1",
+      "date": "2026-12-28T07:18:47Z",
+      "sha": "d0af5a360c",
       "subject": "docs(closeout): fold closeout notes into NOW.md"
     },
     {
-      "date": "2026-12-27T19:18:33Z",
-      "sha": "d64a2d0baf",
-      "subject": "Stop a public night before it spends when too few voices are approved (#175)"
+      "date": "2026-12-28T07:18:26Z",
+      "sha": "b3cb54123f",
+      "subject": "Remove one outdated line about presenter voices from the status page (#178)"
     },
     {
-      "date": "2026-12-27T16:26:47Z",
-      "sha": "5f2a29c425",
+      "date": "2026-12-28T05:10:49Z",
+      "sha": "b5da3b7220",
+      "subject": "chore(north-star): 0 against 268 this week, U5"
+    },
+    {
+      "date": "2026-12-28T01:18:58Z",
+      "sha": "50787d036e",
       "subject": "docs(closeout): fold closeout notes into NOW.md"
     },
     {
-      "date": "2026-12-27T16:26:33Z",
-      "sha": "a847026ebf",
-      "subject": "Put the real next step back in the project notes (#174)"
+      "date": "2026-12-28T01:18:44Z",
+      "sha": "853f24cfcd",
+      "subject": "A public night can start with one approved voice (#176)"
     }
   ],
   "decisions": [
@@ -86,15 +80,8 @@
     }
   ],
   "notes": [],
-  "open_pulls": [
-    {
-      "branch": "claude/wizardly-dijkstra-g4r8vg-fewer-voices",
-      "number": 176,
-      "title": "A public night can start with one approved voice",
-      "updated": "2026-12-27T23:56:28Z"
-    }
-  ],
-  "previous_sha": "efc92babdbea47a7409d93fb194dc5f4fdee9b12",
+  "open_pulls": [],
+  "previous_sha": "cad8bde8eb5ed7e103cbafda4e634058b1a259df",
   "push": {
     "open": false,
     "why": "no published show verified for 2026-12-27, yesterday in London (latest listed coverage 2026-10-19)"
@@ -219,6 +206,6 @@
       "status": "pending"
     }
   },
-  "sha": "cad8bde8eb5ed7e103cbafda4e634058b1a259df",
-  "synced_at": "2026-12-28T01:17:49+00:00"
+  "sha": "d0af5a360c739dd073d694a1d92c48ab35449d4e",
+  "synced_at": "2026-12-28T08:17:22+00:00"
 }

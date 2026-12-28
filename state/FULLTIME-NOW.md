@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `cad8bde8eb` and from fulltime.fm on 2026-12-28T01:17:49+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `d0af5a360c` and from fulltime.fm on 2026-12-28T08:17:22+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
@@ -20,7 +20,6 @@ No published show verified for 2026-12-27, yesterday in London (latest listed co
 
 Read these again before drafting anything:
 
-- changed: `AGENTS.md`
 - changed: `NOW.md`
 - changed: `docs/12-roadmap.md`
 - changed: `docs/19-release-state.md`
@@ -85,13 +84,12 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `cad8bde8eb` 2026-12-28 docs(canon): sync the canon block to v2026.12.27.5 (#177)
-- `88b4fa786a` 2026-12-28 docs(steward): 2026-12-28 re-stamp head, fix NOW.md audit
-- `99060312c1` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
-- `d64a2d0baf` 2026-12-27 Stop a public night before it spends when too few voices are approved (#175)
-- `5f2a29c425` 2026-12-27 docs(closeout): fold closeout notes into NOW.md
-- `a847026ebf` 2026-12-27 Put the real next step back in the project notes (#174)
+- `d0af5a360c` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `b3cb54123f` 2026-12-28 Remove one outdated line about presenter voices from the status page (#178)
+- `b5da3b7220` 2026-12-28 chore(north-star): 0 against 268 this week, U5
+- `50787d036e` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `853f24cfcd` 2026-12-28 A public night can start with one approved voice (#176)
 
 ## Work in flight (open pull requests)
 
-- #176 A public night can start with one approved voice (`claude/wizardly-dijkstra-g4r8vg-fewer-voices`, updated 2026-12-27)
+- none
