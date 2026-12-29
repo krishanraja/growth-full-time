@@ -1,11 +1,11 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `d0af5a360c` and from fulltime.fm on 2026-12-28T08:17:22+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `8f12d8b5f1` and from fulltime.fm on 2026-12-29T02:29:56+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
 
-No published show verified for 2026-12-27, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
+No published show verified for 2026-12-28, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
 
 ## The rail at fulltime.fm
 
@@ -21,8 +21,12 @@ No published show verified for 2026-12-27, yesterday in London (latest listed co
 Read these again before drafting anything:
 
 - changed: `NOW.md`
+- changed: `docs/00-product.md`
+- changed: `docs/09-growth.md`
+- changed: `docs/11-legal.md`
 - changed: `docs/12-roadmap.md`
 - changed: `docs/19-release-state.md`
+- changed: `docs/product-state.json`
 
 ## Krish's actions
 
@@ -55,12 +59,12 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Latest decisions (full-time `docs/12-roadmap.md`)
 
+- 2026-12-28 - You're on goes live as a fourth tab
+- 2026-12-28 - The Reporter's voice passes, the show does not
 - 2026-12-27 - A public night may go out with one to five shows
 - 2026-12-26 - The nightly run may spend about $6 on models each match day
 - 2026-12-25 - The club-colour split look
 - 2026-10-26 - Solo analysis first; paid conversation after quality and adoption
-- 2026-10-16 - A pilot beta for fans, a December target, one feedback inbox
-- 2026-09-27 - Premier League only, one match, no scroll
 
 ## The Reporter feed
 
@@ -84,11 +88,34 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `d0af5a360c` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `b3cb54123f` 2026-12-28 Remove one outdated line about presenter voices from the status page (#178)
-- `b5da3b7220` 2026-12-28 chore(north-star): 0 against 268 this week, U5
-- `50787d036e` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `853f24cfcd` 2026-12-28 A public night can start with one approved voice (#176)
+- `8f12d8b5f1` 2026-12-28 docs(harness): maintain repository administration (#195)
+- `e74a9e1e04` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `5360f58c28` 2026-12-28 Record why the next show uses a different match (#194)
+- `363976d3a8` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `1c2f007e55` 2026-12-28 Give back the round a free check uses (#193)
+- `67e26e1a0f` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `4dbeea177d` 2026-12-28 Read an unknown delivery label neutrally (#192)
+- `ffc273a9b0` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `b7bc7e03ec` 2026-12-28 Let the release step accept a one-minute Reporter show (#191)
+- `fc2d200f5a` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `6b5d3d8c56` 2026-12-28 Accept a Reporter show read at 165 words a minute (#190)
+- `ea3c5e3df7` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `38f3fa29fc` 2026-12-28 Ask the writer once more after an unusable answer (#188)
+- `d839acf117` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `022f088c77` 2026-12-28 Show the Reporter's writer the script Krish accepted (#187)
+- `af594ad4bc` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `204d49b5c3` 2026-12-28 You're on: a football phone-in as the app's fourth tab (#185)
+- `b9e7c002d3` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `602a0b24c8` 2026-12-28 Keep new shows in the private folder Krish approved (#186)
+- `8b8e24be82` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `c3d6d6c021` 2026-12-28 Read the second source's scores when a row omits its competition (#183)
+- `54f7c89644` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `91df4e0980` 2026-12-28 Say why the second score check gave no answer (#182)
+- `3a54ff9ba3` 2026-12-28 Refill missed match days and retry brief faults (#181)
+- `2d5afa5be1` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `bc014e1ae3` 2026-12-28 Tell the Reporter's match as one story, on the approved voice model (#180)
+- `3f2bb8c970` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
+- `329cefac99` 2026-12-28 docs: the Reporter's voice passes, the show does not (#179)
 
 ## Work in flight (open pull requests)
 
