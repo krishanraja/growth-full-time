@@ -1,6 +1,6 @@
 {
   "canon": {
-    "AGENTS.md": "59de2cde14606a78",
+    "AGENTS.md": "6ff505f23012d6af",
     "NOW.md": "995af06b5b781efe",
     "docs/00-product.md": "1c9bff9624d184ab",
     "docs/01-brand.md": "575992f74ec4bdd0",
@@ -17,154 +17,13 @@
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
-    "NOW.md",
-    "docs/00-product.md",
-    "docs/09-growth.md",
-    "docs/11-legal.md",
-    "docs/12-roadmap.md",
-    "docs/19-release-state.md",
-    "docs/product-state.json"
+    "AGENTS.md"
   ],
   "commits": [
     {
-      "date": "2026-12-28T17:53:06Z",
-      "sha": "8f12d8b5f1",
-      "subject": "docs(harness): maintain repository administration (#195)"
-    },
-    {
-      "date": "2026-12-28T15:03:24Z",
-      "sha": "e74a9e1e04",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-28T15:03:04Z",
-      "sha": "5360f58c28",
-      "subject": "Record why the next show uses a different match (#194)"
-    },
-    {
-      "date": "2026-12-28T14:17:07Z",
-      "sha": "363976d3a8",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-28T14:16:53Z",
-      "sha": "1c2f007e55",
-      "subject": "Give back the round a free check uses (#193)"
-    },
-    {
-      "date": "2026-12-28T13:58:38Z",
-      "sha": "67e26e1a0f",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-28T13:58:23Z",
-      "sha": "4dbeea177d",
-      "subject": "Read an unknown delivery label neutrally (#192)"
-    },
-    {
-      "date": "2026-12-28T13:55:43Z",
-      "sha": "ffc273a9b0",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-28T13:55:24Z",
-      "sha": "b7bc7e03ec",
-      "subject": "Let the release step accept a one-minute Reporter show (#191)"
-    },
-    {
-      "date": "2026-12-28T13:53:26Z",
-      "sha": "fc2d200f5a",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-28T13:53:11Z",
-      "sha": "6b5d3d8c56",
-      "subject": "Accept a Reporter show read at 165 words a minute (#190)"
-    },
-    {
-      "date": "2026-12-28T13:29:40Z",
-      "sha": "ea3c5e3df7",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-28T13:29:12Z",
-      "sha": "38f3fa29fc",
-      "subject": "Ask the writer once more after an unusable answer (#188)"
-    },
-    {
-      "date": "2026-12-28T13:24:06Z",
-      "sha": "d839acf117",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-28T13:23:53Z",
-      "sha": "022f088c77",
-      "subject": "Show the Reporter's writer the script Krish accepted (#187)"
-    },
-    {
-      "date": "2026-12-28T13:22:28Z",
-      "sha": "af594ad4bc",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-28T13:19:16Z",
-      "sha": "204d49b5c3",
-      "subject": "You're on: a football phone-in as the app's fourth tab (#185)"
-    },
-    {
-      "date": "2026-12-28T13:12:50Z",
-      "sha": "b9e7c002d3",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-28T13:12:33Z",
-      "sha": "602a0b24c8",
-      "subject": "Keep new shows in the private folder Krish approved (#186)"
-    },
-    {
-      "date": "2026-12-28T13:05:35Z",
-      "sha": "8b8e24be82",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-28T13:03:03Z",
-      "sha": "c3d6d6c021",
-      "subject": "Read the second source's scores when a row omits its competition (#183)"
-    },
-    {
-      "date": "2026-12-28T12:57:07Z",
-      "sha": "54f7c89644",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-28T12:56:36Z",
-      "sha": "91df4e0980",
-      "subject": "Say why the second score check gave no answer (#182)"
-    },
-    {
-      "date": "2026-12-28T12:48:42Z",
-      "sha": "3a54ff9ba3",
-      "subject": "Refill missed match days and retry brief faults (#181)"
-    },
-    {
-      "date": "2026-12-28T12:44:42Z",
-      "sha": "2d5afa5be1",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-28T12:44:11Z",
-      "sha": "bc014e1ae3",
-      "subject": "Tell the Reporter's match as one story, on the approved voice model (#180)"
-    },
-    {
-      "date": "2026-12-28T12:42:40Z",
-      "sha": "3f2bb8c970",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-28T12:41:41Z",
-      "sha": "329cefac99",
-      "subject": "docs: the Reporter's voice passes, the show does not (#179)"
+      "date": "2026-12-29T03:19:49Z",
+      "sha": "99cd6071cb",
+      "subject": "docs(canon): sync the canon block to v2026.12.28.2 (#196)"
     }
   ],
   "decisions": [
@@ -202,7 +61,7 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "d0af5a360c739dd073d694a1d92c48ab35449d4e",
+  "previous_sha": "8f12d8b5f1c39c798c17c4ae0e9db1c7f1bc76d7",
   "push": {
     "open": false,
     "why": "no published show verified for 2026-12-28, yesterday in London (latest listed coverage 2026-10-19)"
@@ -327,6 +186,6 @@
       "status": "pending"
     }
   },
-  "sha": "8f12d8b5f1c39c798c17c4ae0e9db1c7f1bc76d7",
-  "synced_at": "2026-12-29T02:29:56+00:00"
+  "sha": "99cd6071cbeed859d190f491096a7647b970cd69",
+  "synced_at": "2026-12-29T11:15:10+00:00"
 }

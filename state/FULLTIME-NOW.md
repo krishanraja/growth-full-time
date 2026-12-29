@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `8f12d8b5f1` and from fulltime.fm on 2026-12-29T02:29:56+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `99cd6071cb` and from fulltime.fm on 2026-12-29T11:15:10+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
@@ -20,13 +20,7 @@ No published show verified for 2026-12-28, yesterday in London (latest listed co
 
 Read these again before drafting anything:
 
-- changed: `NOW.md`
-- changed: `docs/00-product.md`
-- changed: `docs/09-growth.md`
-- changed: `docs/11-legal.md`
-- changed: `docs/12-roadmap.md`
-- changed: `docs/19-release-state.md`
-- changed: `docs/product-state.json`
+- changed: `AGENTS.md`
 
 ## Krish's actions
 
@@ -88,34 +82,7 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `8f12d8b5f1` 2026-12-28 docs(harness): maintain repository administration (#195)
-- `e74a9e1e04` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `5360f58c28` 2026-12-28 Record why the next show uses a different match (#194)
-- `363976d3a8` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `1c2f007e55` 2026-12-28 Give back the round a free check uses (#193)
-- `67e26e1a0f` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `4dbeea177d` 2026-12-28 Read an unknown delivery label neutrally (#192)
-- `ffc273a9b0` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `b7bc7e03ec` 2026-12-28 Let the release step accept a one-minute Reporter show (#191)
-- `fc2d200f5a` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `6b5d3d8c56` 2026-12-28 Accept a Reporter show read at 165 words a minute (#190)
-- `ea3c5e3df7` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `38f3fa29fc` 2026-12-28 Ask the writer once more after an unusable answer (#188)
-- `d839acf117` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `022f088c77` 2026-12-28 Show the Reporter's writer the script Krish accepted (#187)
-- `af594ad4bc` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `204d49b5c3` 2026-12-28 You're on: a football phone-in as the app's fourth tab (#185)
-- `b9e7c002d3` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `602a0b24c8` 2026-12-28 Keep new shows in the private folder Krish approved (#186)
-- `8b8e24be82` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `c3d6d6c021` 2026-12-28 Read the second source's scores when a row omits its competition (#183)
-- `54f7c89644` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `91df4e0980` 2026-12-28 Say why the second score check gave no answer (#182)
-- `3a54ff9ba3` 2026-12-28 Refill missed match days and retry brief faults (#181)
-- `2d5afa5be1` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `bc014e1ae3` 2026-12-28 Tell the Reporter's match as one story, on the approved voice model (#180)
-- `3f2bb8c970` 2026-12-28 docs(closeout): fold closeout notes into NOW.md
-- `329cefac99` 2026-12-28 docs: the Reporter's voice passes, the show does not (#179)
+- `99cd6071cb` 2026-12-29 docs(canon): sync the canon block to v2026.12.28.2 (#196)
 
 ## Work in flight (open pull requests)
 
