@@ -28,7 +28,7 @@ reconcile a fan token to that first finish without exporting any identity.
    - share-arrived new listener: as above. A first finished show is actual playback completion, not a switch or a load;
    - brand-post new listener: the same join for a first touch carrying a `utm_content` creative ID and no valid `s`;
    - untokenised new listener: a new finished listener whose first touch carried neither a valid `s` nor a creative ID;
-   - a new listener whose first touch carried `s` or a creative ID but whose first finished show came more than 7 days later is in none of the three.
+   - a new listener whose first finished show came more than 7 days after the first visit is in none of the three, however they arrived.
 5. **A weekly aggregate export.** Supply `attributed_new_completers`,
    `brand_post_new_listeners`, `untokenised_new_listeners` and `shares_created`
    in the [version 1 contract](../MEASUREMENT.md). Use whole London weeks

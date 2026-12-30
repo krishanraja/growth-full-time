@@ -78,24 +78,22 @@ Nothing is sold: the offer is the listen. Levers move by take and path only.
 - **Effort:** one link, one action, a mobile path that works; Shorts links are
   not assumed clickable (PLAYBOOK.md, Work order 5).
 
-A lever needing a product change (share metadata, exact-edition landing, a
-way back) is a brief for full-time. Return listening (`returners_7d`) is the
-product's continuity; it is never sold.
+A lever needing a product change (share metadata, exact-edition landing, a way back) is a brief for full-time.
+Return listening (`returners_7d`) is the product's continuity; it is never sold.
 
 ## Core Four on this engine's channels ($100M Leads)
 
 | Lane | Here | Status |
 |---|---|---|
-| Warm one-to-one | Personal invites, Krish's contacts | Excluded |
+| Warm one-to-one | Personal invites, Krish's contacts | Excluded for this engine. Krish invites testers himself (full-time `docs/22-vision-and-beta.md`) |
 | Warm one-to-many | Opted-in email; a brand channel's own followers | Permitted when permission and gates pass |
 | Cold one-to-one | Cold email, DMs, press or creator pitches | Excluded |
 | Cold one-to-many, organic | TikTok, Reels and Shorts daily, derived cards elsewhere (ruling 2) | Active per take once a format is ready (rulings 1 and 7) |
 | Cold one-to-many, paid | Ads, boosts, paid creators, prizes | Paid creators and prizes excluded; one paid ad test waits on D5 (needs D7) and Krish's approval of its spend (2026-11-15) |
 | Others to many (referrals) | Listeners sharing a take | The North Star |
 
-"Hope is not a channel": draft share text a listener can send as is, brief
-exact-edition share previews to full-time, and measure `shares_attempted` and
-`attributed_new_completers`. One motion at a time is PLAYBOOK.md, Work order 5.
+"Hope is not a channel": draft share text a listener can send as is, and brief exact-edition share previews to full-time.
+A link this engine wrote counts as a brand post; only the product's own share button makes a fan's link. Measure `shares_attempted` and `attributed_new_completers`. One motion at a time is PLAYBOOK.md, Work order 5.
 
 ## Proof: what may appear in public copy (Phase 6 hierarchy)
 
@@ -112,6 +110,8 @@ testimonials or ratings (rung 8; none is approved). Argument (rung 9) appears
 only in an AI Pundit's quoted words; unsupported assertion (rung 10) never.
 The creative record (creative ID, drop, AI Pundit, source commit, asset
 receipt with transcript timestamps) is this engine's proof card.
+
+**You're on**, the phone-in tab, may be described only as it works: a fan records fifteen seconds on their own phone, names three mates and sends the video. Never say Full Time stores or hears a voice, that the host settles arguments, or that fans are using it. The video carries no link, so it cannot move this engine's number.
 
 ## Diagnose a weak draft: the persuasion chain
 

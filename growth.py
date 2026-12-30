@@ -100,7 +100,8 @@ UA = {'User-Agent': 'growth-fulltime (+https://github.com/krishanraja/growth-ful
 LOCAL = os.path.join(HERE, 'local')
 
 KINDS = ('daily', 'radar', 'numbers', 'conversion', 'report')
-# 'whatsapp' is a listener sharing a link of their own accord; 'whatsapp_channel' is
+# 'whatsapp' is share text for a listener to send. Its link carries a creative id, not a
+# fan's code, so the product counts an arrival as a brand post (COPY.md, Core Four); 'whatsapp_channel' is
 # Full Time's own brand broadcast, which Krish posts by hand (ruling 2 of 27 October).
 PLATFORMS = ('invite', 'whatsapp', 'email', 'tiktok', 'youtube', 'instagram', 'x', 'reddit',
              'threads', 'facebook', 'whatsapp_channel',
@@ -192,6 +193,11 @@ AVOID = [  # 07 Copy bank, "Avoid"
      'names a launch or release time (product-state notAvailable: there is no public release date)'),
     (re.compile(r'subscri(?:be|ption) (?:for|to pro)|\bpro plan\b|free forever|\bpaid plan\b', re.I),
      'promises a paid plan or a price (07 promise boundaries)'),
+    (re.compile(r'(?:full time|the host|sam)\s+(?:settles?|has settled|will settle|hears?|listens? to|stores?|keeps?)\s+'
+                r'(?:the |your |every |a |any )?(?:argument|debate|row|voice|call|recording)s?|'
+                r"settles? (?:the|your|every|any) (?:argument|debate)|fans are (?:already )?(?:using|calling|phoning)", re.I),
+     'promises what You\u2019re on does not do: it stores and hears no fan\u2019s voice, settles no argument, '
+     'and no use is recorded (product-state currentGaps, You\u2019re on)'),
 ]
 BETTING = re.compile(r'\b(?:betting|acca|accumulators?|bookies?|bookmakers?|wager|punters?|bet ?slips?|'
                      r'tipsters?|bet on|odds-on)\b|(?<!against )(?<!against the )(?<!against all )\bodds\b', re.I)
@@ -1107,6 +1113,10 @@ def self_test():
         'An AI Pundit on the winger they released in January',
         'City launch a title charge this season, says an AI Pundit',
         'An AI Pundit on the launch of the new kit this season')))
+    t('a false claim about You\u2019re on is refused', all(bad(x, 'You\u2019re on') for x in (
+        'Full Time settles the argument with an AI Pundit', 'The host hears your voice, then an AI Pundit talks',
+        'Fans are calling the AI Pundits')))
+    t('what You\u2019re on does is allowed', not bad('Record fifteen seconds, then hear an AI Pundit', 'You\u2019re on'))
     t('a price is refused on a fan channel', bad('AI Pundit shows for £2', 'price'))
     t('the build story may state the cost', not bad('About $2 of model spend per run of six AI Pundit shows', 'price', platform='hn', needs='D4'))
     t('betting language is refused', bad('AI Pundit acca tips', 'betting'))

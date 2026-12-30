@@ -4,7 +4,7 @@ Kind `daily`, 06:15 London. The v2 loop (docs/ENGINE-V2.md): the engine reads, c
 and prepares; Krish answers in Control Center and posts by hand in Buffer (ruling 3).
 Run `python3 growth.py sync` first when working interactively; `python3 growth.py run morning
 --require-existing-history` includes it for a scheduled run. Read
-AGENTS.md, the newest HANDOVER-*.md and docs/ENGINE.md first; `python3 growth.py
+AGENTS.md, NOW.md and docs/ENGINE.md first; `python3 growth.py
 session pack --kind orchestrator --check` is the whole reading list, 36 KB or less.
 
 1. Verify the existing persistent project and private ledger are available. Never

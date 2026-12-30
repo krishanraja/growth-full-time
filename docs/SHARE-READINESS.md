@@ -8,10 +8,10 @@ against 225 for 14–20 December. The target for the open week of 21–27 Decemb
 is 310. Neither the shortfall nor the share of all new listeners can be computed.
 
 ## Product’s next step
-**Updated 26 December 2026.** The question this page asked is answered: the
-match-data plan does exclude this season. [Full-time's finding][matchdata] gives
-the evidence and four options, and recommends renewing the API-Football plan.
-The next step is Krish's decision on that plan. The share count is built and
+**Updated 30 December 2026.** The question this page asked is answered: the
+match-data plan did exclude this season. Krish renewed it and the data came back on
+28 December ([full-time's record][matchdata]). The next step is one show that passes
+its checks and that Krish approves after hearing it. The share count is built and
 switched off. The rest of this page is the record of 22 December.
 
 A fresh show and the [weekly export](../briefs/2026-10-27-share-attribution.md)

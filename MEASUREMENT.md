@@ -84,7 +84,7 @@ journey before calling its output measured.
 | shares_attempted | Observed share intents; never label this delivered private messages |
 | attributed_new_completers | Distinct first completions within seven days of a first visit with a valid fan token |
 | brand_post_new_listeners | The same completion rule with a brand creative ID and no valid fan token |
-| untokenised_new_listeners | First completions with neither a valid token nor a creative ID on the first visit |
+| untokenised_new_listeners | First completions, within seven days of the first visit, with neither a valid token nor a creative ID on the first visit |
 | shares_created | Fan tokens minted in the window, independent of the number of recipients |
 | sharing_listeners | Distinct devices that agreed to be counted and minted at least one token in the window (`fulltime:distinct-sharers:v1`), counted inside Product. One person on two devices counts as two, so the forecast's listeners who share are devices, not people (`engine/forecast.py`). Until Product switches its counting on and one full week has closed, it reads missing |
 | wrong_fact_reports | Verified inbound reports in the exact window; absent inbox access is missing |
@@ -146,15 +146,18 @@ two documents say the same thing:
 A later share link never changes the first touch: someone who first arrived from
 search and opened a fan's link two days later counts as untokenised, not
 share-arrived. The seven-day boundary is inclusive. A finish one second later does not
-qualify. A first finished show requires actual playback completion. The product mints the token, stores the first touch and runs the
-join inside its own source; the export carries only the weekly count. Until the
-product builds the token and the join, this objective is reported as missing with
+qualify. A first finished show means the player
+reached the end of a published show; a listener who skips to the end is counted
+too, so the number can include a show that was not heard in full. The product mints the token, stores the first touch and runs the
+join inside its own source; the export carries only the weekly count. The product
+has built the token and the join and has them switched off (full-time
+`docs/29-share-count.md`). Until its first export this objective is reported as missing with
 the reason "no product export yet". A new listener whose first touch carried
 neither a valid token nor a brand post's creative ID never counts, even when they
 are probably word of mouth: the export reports them apart as
-`untokenised_new_listeners`. A new listener whose first touch carried a token or a
-creative ID, but whose first finished show came more than 7 days later, is in none
-of the three counts. Shares made outside Full Time, such as a platform's own clip
+`untokenised_new_listeners`. A new listener whose first finished show came more
+than 7 days after the first visit is in none of the three counts, however they
+arrived. Shares made outside Full Time, such as a platform's own clip
 tool, are invisible and are never estimated into the number. `shares_created`
 counts the tokens minted in the window, so share yield (arrivals per share) can be
 read beside the count.
@@ -170,7 +173,7 @@ total.
 
 **Google Analytics 4 landings: `ga4_landing_new_users` and `ga4_landing_sessions`.**
 Google Analytics 4 runs on fulltime.fm (measurement ID `G-W2QL8RKFJ1`, page views
-only). Consent item D7 is still open, and reading aggregates does not close it.
+only). The consent banner is live; consent item D7 stays open until a lawyer has checked it.
 Since 26 December 2026 it counts only visitors who said yes on the consent banner,
 so a later week is never compared with an earlier one.
 New users and sessions by session source, medium, campaign and manual ad content
@@ -188,7 +191,8 @@ first session, and each session, has exactly one source, medium, campaign and
 content within the one window.
 
 **Export shapes.** The product export is a version 1 observation export, as above,
-with these four metrics and the optional per-creative brand-post rows for
+with `attributed_new_completers`, `brand_post_new_listeners`,
+`untokenised_new_listeners`, `shares_created` and `sharing_listeners`, and the optional per-creative brand-post rows for
 a complete Monday–Sunday London week. A rolling request needs its own exact
 seven-day query
 (`examples/attribution-export.example.json`, synthetic):

@@ -108,7 +108,8 @@ stay local and the report carries nothing. After release, a workspace report
 
 ## Proof zero: the shows already published
 
-The four published editions (19 and 20 September, 11 and 19 October) sit in past
+The published editions (20 September, 11 and 19 October; the one for 19 September left the
+site overnight on 29 to 30 December 2026) sit in past
 weeks, and a pack must sit inside its own week's spec. So proof zero uses one
 **proof-mode** spec per past week: copy the example, set `run_id` (for example
 `fulltime:2026-W43`), the Monday-to-Sunday `window` holding the match, `"mode": "proof"`,
