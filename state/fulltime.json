@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "6ff505f23012d6af",
-    "NOW.md": "995af06b5b781efe",
+    "NOW.md": "87d93b882130bc04",
     "docs/00-product.md": "1c9bff9624d184ab",
     "docs/01-brand.md": "575992f74ec4bdd0",
     "docs/07-marketing.md": "9fdffd71650aa466",
@@ -16,8 +16,16 @@
   "canon_added": [],
   "canon_from_index": true,
   "canon_removed": [],
-  "changed_since_last_sync": [],
-  "commits": [],
+  "changed_since_last_sync": [
+    "NOW.md"
+  ],
+  "commits": [
+    {
+      "date": "2026-12-30T01:24:11Z",
+      "sha": "d12f725447",
+      "subject": "docs(steward): 2026-12-30 fix NOW.md audit, re-stamp head"
+    }
+  ],
   "decisions": [
     "2026-12-28 - You're on goes live as a fourth tab",
     "2026-12-28 - The Reporter's voice passes, the show does not",
@@ -164,6 +172,6 @@
       "status": "pending"
     }
   },
-  "sha": "99cd6071cbeed859d190f491096a7647b970cd69",
-  "synced_at": "2026-12-30T00:47:55+00:00"
+  "sha": "d12f725447f6fbf04afddac2c4a5d3434174d127",
+  "synced_at": "2026-12-30T07:59:24+00:00"
 }

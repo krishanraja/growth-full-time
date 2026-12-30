@@ -1,6 +1,6 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `99cd6071cb` and from fulltime.fm on 2026-12-30T00:47:55+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `d12f725447` and from fulltime.fm on 2026-12-30T07:59:24+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Push gate: HOLD
@@ -14,6 +14,12 @@ No published show verified for 2026-12-29, yesterday in London (latest listed co
 | Tottenham 3-1 Coventry | 2026-10-19 | 1 of 6 | The Reporter |
 | Crystal Palace 3-1 Nottingham Forest | 2026-10-11 | 1 of 6 | The Reporter |
 | Manchester City 5-3 Sunderland | 2026-09-20 | 1 of 6 | The Romantic |
+
+## Canon changed since the last sync
+
+Read these again before drafting anything:
+
+- changed: `NOW.md`
 
 ## Krish's actions
 
@@ -75,7 +81,7 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- none since the last sync
+- `d12f725447` 2026-12-30 docs(steward): 2026-12-30 fix NOW.md audit, re-stamp head
 
 ## Work in flight (open pull requests)
 
