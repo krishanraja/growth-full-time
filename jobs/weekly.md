@@ -1,8 +1,8 @@
 # Weekly review
 
 Kind `report`, Monday 08:00 London. Run `python3 growth.py sync` first when working interactively; `python3 growth.py run weekly
---require-existing-history` includes it for a scheduled run. Read AGENTS.md, the newest
-HANDOVER-*.md, docs/ENGINE.md and MEASUREMENT.md.
+--require-existing-history` includes it for a scheduled run. Read AGENTS.md,
+NOW.md, docs/ENGINE.md and MEASUREMENT.md.
 
 1. Verify persistent private history; run `python3 growth.py run weekly --require-existing-history`.
 2. Read a whole seven-day window, its actual source dates and mature cohorts.

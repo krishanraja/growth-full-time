@@ -44,11 +44,11 @@ PERSON_PART = re.compile(r'email|phone|mobile|cookie|fingerprint|useragent|'
                          r'session|advertising|pseudo|install|instance|contact)(id|identifier|key|hash)')
 NO_EXPORT = {
     'attributed_new_completers':
-        'No product export yet: the share token, the first touch and its join to a first finished show '
-        'within 7 days are not built in the product (MEASUREMENT.md, share attribution).',
+        'No product export yet: the count of first finished shows within 7 days of a shared link is built '
+        'in the product and switched off (full-time docs/29-share-count.md).',
     'brand_post_new_listeners':
         'No product export yet: first finished listens by brand-post creative ID (utm_content) are not '
-        'exported by the product yet (MEASUREMENT.md, share attribution).'}
+        'exported while the product\'s count is switched off (full-time docs/29-share-count.md).'}
 
 
 def _growth():

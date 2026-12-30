@@ -55,7 +55,7 @@ The live rail is in state/FULLTIME-NOW.md, read several times a day. On 21 Decem
 four matches with one AI Pundit each, the newest still from 19 October. Promotion
 stays HOLD until a destination meets the four-of-six rail gate and
 all other product, release, identity and consent gates pass. A ready pipeline
-preflight is not the complete December release bar.
+preflight is not the complete release bar.
 
 ## Operating loop
 

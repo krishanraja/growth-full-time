@@ -1,5 +1,7 @@
 # Brief for full-time: record the organic per-take ruling in the decision log (27 October 2026)
 
+**Done on 30 December 2026.** Krish confirmed the ruling that day ("Posts may invite (Recommended)") and full-time's decision log carries the heading. The rest of this page is the record.
+
 For a full-time session, once Krish approves. Growth does not change the product; this is the handoff that puts two of his rulings into force.
 
 ## Why

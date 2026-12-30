@@ -1,5 +1,7 @@
 # Engine v2 handover, 27 October 2026
 
+> **Record, not current.** Kept as written on its date. Where things stand now is [NOW.md](NOW.md); how the engine works is [docs/ENGINE.md](docs/ENGINE.md).
+
 Start with [NOW.md](NOW.md), then [docs/ENGINE.md](docs/ENGINE.md), the 6 KB map a fresh
 session starts from. The plan Krish approved ("approved, do it all") is
 [docs/ENGINE-V2.md](docs/ENGINE-V2.md); its steps and their state are in

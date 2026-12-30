@@ -24,7 +24,7 @@
     },
     {
       "id": "briefs",
-      "text": "Approve the two product briefs (share attribution and rail supply) so a full-time session can build them.",
+      "text": "Approve questions 1 to 3 of briefs/2026-10-27-rail-supply.md, so a full-time session can find out why only one of the six AI Pundits passed on each published match. The other brief, the share count, is already built and switched off.",
       "minutes": 5,
       "done_when": "manual",
       "done_on": null

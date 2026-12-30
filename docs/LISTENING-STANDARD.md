@@ -2,7 +2,7 @@
 
 Ruling (Krish, 2026-10-22): the Reporter audition B is the reference for a faster, natural and opinionated product delivery. Apply this learning to both the product and growth repositories. This is a direction for production, not a claim that an unheard full episode passed.
 
-The product owns the canonical [spoken production and listening standard](https://github.com/krishanraja/full-time/blob/main/docs/24-listening-standard.md). Its initial implementation is a candidate pending merge and deployment. Until sync can retrieve it, retain that gap explicitly. Never claim a local branch is live product truth.
+The product owns the canonical [spoken production and listening standard](https://github.com/krishanraja/full-time/blob/main/docs/24-listening-standard.md). Read it there: it is in force and it changes. Since 28 December 2026 The Reporter tells one match as one story in one to three minutes, and Krish has said the published 19 October show is hard to enjoy and follow.
 
 ## What changes in this engine
 
@@ -35,10 +35,10 @@ One private file per audio file: `local/listening/<audio SHA-256>.json`. The SHA
 
 ## Boundaries that still apply
 
-No new paid generation, video or channel publication follows from this standard. Keep release, verified brand identity, consent, exact edition links and the minimum four published AI Pundits gate. A single improved Reporter cannot be sold as a ready six-persona experience.
+No new paid generation, video or channel publication follows from this standard. Keep release, verified brand identity, consent, exact edition links and the gate that applies: the per-take gate for one AI Pundit's clip, four published AI Pundits for a whole match (AGENTS.md). A single improved Reporter cannot be sold as a ready six-persona experience.
 
 Locked fictional advertising dialogue and casting remain protected. The prior remote-switch concept must retain its separately approved text, characters and performance-review sequence. Product uncertainty rules do not retroactively rewrite fictional satire; satire is not evidence that the live product already performs that scene.
 
 ## Execution order
 
-Finish and listen to the product Reporter remake first. Then audition the other five product personas on one suitable evidence pack. Approve their differences before full-length production. When enough editions genuinely pass and existing growth gates are satisfied, extract exact published clips. Compare two honest hooks and track completed listens, return listens and voluntary sharing. No invented audience proof or public quality guarantee.
+The product goes first: a Reporter show under the 28 December brief that Krish approves, then the other five voices. When enough editions genuinely pass and existing growth gates are satisfied, extract exact published clips. Compare two honest hooks and track completed listens, return listens and voluntary sharing. No invented audience proof or public quality guarantee.

@@ -276,7 +276,7 @@ ruling 3 he posts by hand, and nothing here sends, posts, spends or publishes. T
    claims a show exists for its match.
 4. Public acquisition also needs the product's separate release decision,
    verified brand identity and channel rulings. D1 alone does not waive the
-   December release bar. Never mark a ruling approved from a plan or test.
+   release bar. Never mark a ruling approved from a plan or test.
    The one exception is ORGANIC (Krish, 2026-10-27): organic brand posts, per
    take, before release. It opens no paid, founder or excluded channel.
 5. Full Time is a free pilot beta. No promises of daily or every-match shows,
