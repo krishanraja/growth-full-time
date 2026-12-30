@@ -2,7 +2,7 @@
 repo: krishanraja/growth-full-time
 product: Full Time growth engine
 as_of: 2026-12-30
-head: 6d976c8
+head: a5d33bf
 lifecycle: building
 production_url: none
 state_doc: README.md
@@ -28,6 +28,7 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 **Held since October, with no new show to share.** Krish held the engine on 29 October 2026 (Ruling, Krish, 2026-10-29: Not ready means a held activation state). `activation.json` and Control Center both say held, so nothing wakes it, posts, spends or asks. Two things must happen before a release can move the number: Full Time publishes again, and a share can be counted.
 
+- This engine and the product now say the same thing. Krish confirmed on 30 December that organic posts may recruit pilot testers before release, so D1 and ORGANIC are in force once the next sync reads full-time. Nothing is released: the engine is still on hold, a lawyer still has to check the consent banner (D7), and each post needs his yes. Today in full-time has a Share button, and its links are not counted yet. (2026-12-30)
 - The shared protocol copy now describes weekly Observatory coverage, current research and the public counts boundary. (2026-12-30)
 - The social kit is approved as The Switch, revision 3, with Full Time's new logo ("yes, approve the Full Time social board with the new logo", Krish, 27 December 2026). Only the logo changed, and the kit now refuses any other logo picture. (2026-12-27)
 - Full Time's look is now read from the folder `1 Brand kit (permanent)` in the venture's Drive folder, which holds the look live on fulltime.fm since 26 December 2026. `00_Brand-Assets` is named as retired. Both are read only: rule LIB6 names both, and its test fails if either could be filed into. The October Canva prompt builds the replaced look, so its brief says not to run it. Nothing in Drive or Canva changed, and both holds stand. (2026-12-27)
@@ -35,12 +36,12 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 - The open list, the measurement pages and the share brief now match full-time as of 26 December. The share count is built there and switched off, the reason full-time's match data is refused is known, and the preview of a shared link passes on all four published shows. The engine is still held. Model spend: $0. (2026-12-26)
 - **The protocol copy is the final 1.62.0 text** (Control Center a8b8e849, bundle 3f32d6b8). This engine's code did not need to change: it reads all of Krish's answers in one call, which now returns up to 1,000 since the last read. The hold is unchanged. (2026-12-26)
 - **The release steps now open with the one that decides whether Krish gets a plan.** The first run after release must be on Krish's machine with a weekly plan queued. MEASUREMENT.md also says that `sharing_listeners` counts devices, not people. (2026-12-26)
-- **The protocol copy is 1.62.0, and a released report can carry the forecast beside the North Star number.** With nothing measured it says "unknown", and a `reading_stale` hold says no total was ever read. A held report still carries one NOT_READY hold and neither new part. (2026-12-26)
 - **The held loop works.** A hand-started run on 14 November reached Control Center as `held`, with one NOT_READY hold and no proposals. No workspace run has ever reached it.
 - **The engine side is built and tested:** specs, gates, format locks, the take_clip renderer, attribution's reader, the insight and revenue desks, and humour and divergent checks that stay dormant until Control Center serves them. Render steps for the other three formats are not built (`docs/OPEN.md`).
 
 ## What changed recently
 
+- 2026-12-30 The state line still shows the week of 21 December. The ladder's figure for the week of 28 December is 419, and the count is still unmeasured. The rail holds three shows, not four, since the show for 19 September left the public list on 29 or 30 December.
 - 2026-12-27 brand/social-kit (LOCK.json, prepare-assets.mjs and the lines that name the revision), tests/test_social_kit.py, AGENTS.md, CHANGES.md and docs/QUALITY_MANUAL.md.
 - 2026-12-27 The Librarian and Card Maker cards, AGENTS.md ruling 9, docs/ENGINE-V2.md, the open list, Krish's Canva action (a session writes a new prompt from the kit first) and the failure register. Still to do elsewhere: the new folder should be recorded in krishanraja/filearchives if that repository does not already say so; this session could not read it.
 - 2026-12-27 brand/social-kit (templates, renderer, board, rules, README and LOCK.json), its tests, and the lines in AGENTS.md, docs/QUALITY_MANUAL.md and CHANGES.md that name the revision. Layers made under revision 1 are refused.
@@ -52,11 +53,10 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 - 2026-12-22 A fresh sync can no longer turn an archive match into a live proposal. Proof and live approvals have separate digests. A stale fan-share count stays in history and is null in the decision report. No ruling changed.
 - 2026-12-22 The rule from #62 only knew a short list of names for Full Time, so a launch by "our new app", "the shows" or "Full Time by Mindmaker" passed. On 3,125 launch lines the first rule refused, #62 let 2,600 through and this one lets none through. Softer wordings with an unknown subject and no launch word ("Something new arrives in January") are still not read.
 - 2026-12-22 The first version of the rule, written earlier the same day, refused any launch beside a season or year, and missed "launch on 3 February", "launches January 2027", "arrive in January" and "opens to all fans in spring". The line that said every other month and year was refused was not yet true. A pull request whose push check finishes last now merges itself too; before, it sat green and unmerged.
-- 2026-12-22 The sync with full-time failed at 01:33 UTC because two rules sections there had new words. The bar and the "do not claim" list did not change; only the date did. The earlier sweep of the same day missed this and called every copied part current, which a Control Center release then made untrue.
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-30): Check the protocol copy line on the next routine report. No publishing or spending decision changed.
+- Next (2026-12-30): Publish a new show in full-time, because no post or shared link has a fresh show to point to.
 - Waiting on full-time, behind the next show: switch the share count on. It is built and off. It first needs a lawyer's answer on the consent wording, a time limit and a way to delete the stored rows, Krish's yes to the live database change, and a share button that carries the code (full-time `docs/29-share-count.md`). Clears when the first weekly export gives a number, even zero.
 - Waiting on Krish, open on 2026-12-21, not yet filed: release the hold in `activation.json` and Control Center. The engine's own hold names what makes it ready: four of six AI Pundits on a match, the release decision, D7 consent, attribution, the workspace and D1. Clears when a daily report arrives as live instead of held.
 - Waiting on Krish, open on 2026-12-21, not yet filed: approve `briefs/2026-10-27-decision-log-rulings.md`, so D1 and ORGANIC come into force. Clears when full-time's `docs/12-roadmap.md` carries the heading.
