@@ -94,6 +94,7 @@ class StandIn:
         self.acks = []            # 1.20.0: the acks applied to self.instruction from live reports
         self.ack_counts = {'applied': 0, 'unknown': 0, 'stale': 0}
         self.served = {}          # capabilities.features
+        self.earlier = None       # features.earlier_answers: what the route answers for one question
         self.bundle = None        # the protocol_bundle capabilities serve, when they serve one
         self.refuse = {}          # (method, route) -> status
         self.force_conflict = False
@@ -156,6 +157,9 @@ class StandIn:
 
     def get_capabilities(self, h, route, query, body):
         return h._send(200, {'ok': True, 'features': self.served, **({'protocol_bundle': self.bundle} if self.bundle else {})})
+
+    def post_earlier(self, h, route, query, body):
+        return h._send(200, {'ok': True, 'answers': [self.earlier(q) for q in body['questions']]})
 
     def get_directive(self, h, route, query, body):
         payload = self._directive()
@@ -592,6 +596,29 @@ class EntryPointTests(unittest.TestCase):
         kills = [p for p in report['proposals'] if p['proposal_id'].startswith('fulltime:kill:')]
         self.assertEqual([p['wall'] for p in kills], ['strategy'])
         self.assertEqual(reporting.schema_errors(report), [])
+
+    def test_the_run_asks_what_he_already_decided_and_leaves_out_what_he_turned_down(self):
+        def answered(**over):
+            return lambda q: {'ref': q['ref'], 'status': 'found', 'matches': [
+                {'kind': 'your_proposal', 'outcome': 'declined', 'on': '2026-10-12', 'his_own': True, 'same': True,
+                 'proposal_id': 'older', 'reason_code': 'wrong_time', **over}]}
+        self.server.served = {'earlier_answers': True}
+        seen = []
+        for answer in (answered(), answered(reason_code='not_now')):
+            self.server.earlier = answer
+            self.server.reports.clear()
+            with tempfile.TemporaryDirectory() as root, patch.object(growth, 'LOCAL', root), \
+                    patch.object(growth, 'load_state', return_value=sample_state()):
+                code, text = self.run_cli(['cc', 'weekly', '--offline', '--synthetic'], {cc.TOKEN_ENV: TOKEN})
+            self.assertEqual(code, 0, text)
+            report = next(iter(self.server.reports.values()))
+            self.assertEqual(reporting.schema_errors(report), [])
+            seen.append(([p for p in report['proposals'] if p['wall'] == 'strategy' and p.get('stage') in (None, 'plan')
+                          and not p['title'].startswith('Weekly review: ')], report['activity'][-1]['line']))
+        (refused, line), (later, _) = seen
+        self.assertEqual(refused, [])
+        self.assertIn('which he already turned down on 2026-10-12', line)
+        self.assertTrue(later)
 
     def test_scheduled_workspace_run_refuses_a_fresh_ledger(self):
         with tempfile.TemporaryDirectory() as root, patch.object(growth, 'LOCAL', root):

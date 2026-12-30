@@ -52,6 +52,10 @@ Queued locally (`engine/gates.py`). A released workspace report carries the plan
 - G2, each matchday: a proof verdict never authorises a post. A live item needs current evidence and approval of that exact payload. Krish posts by hand.
 - No questions mid-turn: they go in `open_questions[]` and the session ends at the gate.
 
+## What Krish already decided
+
+Asked of Control Center before each report. A strategy question he refused, or one already waiting, is not asked again (`engine/earlier.py`).
+
 ## Sessions
 
 Kinds: scheduled (the CLI, no model), orchestrator, production (Codex, main checkout), review (lenses and rubric) and build (a task card). Budgets: `engine/config/budgets.json`; Krish's minutes stay at 20 a day or fewer. `engine/session.py` builds the pack (36 KB at most) and logs sessions. `engine/dispatch.py` checks task cards and guards the Codex allowance: refused above 80% or on an unknown reading, unless Krish approved that card's spend ask. Codex runs on `gpt-6.1-sol`.
