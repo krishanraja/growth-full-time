@@ -5,6 +5,13 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2026-12-30 D1 and ORGANIC come into force: organic posts may recruit pilot testers before release. Krish, asked which of two
+  rules stands: "Posts may invite (Recommended)". full-time's decision log now carries the heading. Five of its sections were read
+  again and their fingerprints moved. It also says release has no date until the bar is met ("No date until the bar is met
+  (Recommended)"). No copy rule changed. D7, the engine's hold and his yes to each post all remain.
+- 2026-12-30 The morning and weekly jobs read `NOW.md` and `docs/ENGINE.md` first, instead of old handover pages. Krish: "ensure
+  everything to do with this venture is coherent, clear, consistent". `jobs/` and `automations.json` changed together. The hosted
+  copies of the two prompts have to be pasted again.
 - 2026-12-30 Krish asked for “all documentation correct” for Observatory readers. Refreshed the shared Control Center protocol copy. No change to campaigns or permissions.
 - 2026-12-27 The social kit is The Switch, revision 3. Krish, on the whole board redrawn with the new logo: "yes, approve the Full Time social board with the new logo".
   Only the logo changed: the side-eye football he chose the same day, on a dark disc. The kit now refuses any other logo

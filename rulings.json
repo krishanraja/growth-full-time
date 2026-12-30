@@ -83,7 +83,7 @@
   },
   "RELEASE": {
    "title": "The product release decision",
-   "recommendation": "Decide in full-time when the December release bar is met. Until its heading is in docs/12-roadmap.md, public work outside ORGANIC stays held for RELEASE.",
+   "recommendation": "Decide in full-time when the release bar is met. Until its heading is in docs/12-roadmap.md, public work outside ORGANIC stays held for RELEASE.",
    "unlocks": [],
    "requires": [],
    "status": "pending",

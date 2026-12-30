@@ -12,7 +12,7 @@ is 310. Neither the shortfall nor the share of all new listeners can be computed
 match-data plan did exclude this season. Krish renewed it and the data came back on
 28 December ([full-time's record][matchdata]). The next step is one show that passes
 its checks and that Krish approves after hearing it. The share count is built and
-switched off. The rest of this page is the record of 22 December.
+switched off. Today has had a Share button since 30 December, and its links stay plain until counting is on. The rest of this page is the record of 22 December.
 
 A fresh show and the [weekly export](../briefs/2026-10-27-share-attribution.md)
 are separate requirements. Neither one releases an activation hold.

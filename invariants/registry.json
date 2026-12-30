@@ -40,7 +40,7 @@
   },
   {
    "id": "R05",
-   "rule": "Personal invites must carry utm_source=beta, because the December bar counts testers by that tag.",
+   "rule": "Personal invites must carry utm_source=beta, because the release bar counts testers by that tag.",
    "origin": "R05",
    "status": "enforced",
    "enforced_by": "growth.tracked",
@@ -684,7 +684,7 @@
    "status": "owner_item",
    "enforced_by": "growth.rulings_state",
    "test": null,
-   "remains": "D1 and ORGANIC are recorded; they come into force when full-time's decision log carries their heading (a handoff). D2, D3 and D7 wait for Krish."
+   "remains": "D1 and ORGANIC are recorded, and full-time's decision log has carried their heading since 30 December 2026. D2, D3 and D7 wait for Krish."
   },
   {
    "id": "GG3",

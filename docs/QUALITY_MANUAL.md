@@ -2,7 +2,7 @@
 
 **What this repository makes.** Match-week posts that bring football fans to Full Time's AI Pundit shows, and the count of how many came because a fan shared one. It drafts; Krish posts by hand.
 
-**What 11 out of 10 means.** One clip is cut from each of the four published editions and mixed with four clips from real football accounts. Five fans say which one they would send to a named friend. Ours are chosen at least as often, and Krish gives a no-edit "post it" on three different matches. His three verdicts are ruling 7 in [AGENTS.md](../AGENTS.md). The fan test is this manual's proposal and has never been run.
+**What 11 out of 10 means.** One clip is cut from each of four published editions and mixed with four clips from real football accounts. Five fans say which one they would send to a named friend. Ours are chosen at least as often, and Krish gives a no-edit "post it" on three different matches. His three verdicts are ruling 7 in [AGENTS.md](../AGENTS.md). The fan test is this manual's proposal and has never been run.
 
 **Where it stands, 26 December 2026.** Nothing here reaches a fan. Krish has held the engine since 29 October (`activation.json`). No post, no count and no verdict on a clip is recorded. The newest published show covers 19 October. No pack could pass from 23 to 26 December, because a rule in full-time had changed; its new words have now been read here.
 
@@ -26,7 +26,7 @@ All of these are built and run in tests. Only the reading of full-time runs live
 - **Check.** Blocks the merge: `python3 -m unittest discover -s tests -v` runs `tests/test_social_kit.py` and `tests/test_assets.py`. They fail if a locked kit file changes, a quote is not exact or a rendered clip is the wrong size. They use made-up shows. They do not check that captions keep time, or that anyone would send the clip.
 - **Judge.** A fresh session that made nothing scores it against [COPY.md](../COPY.md). Krish's verdict is the only one that counts.
 - **Last result.** Never measured. No verdict is recorded in this repository; the ledger is private, so read `python3 growth.py formats readiness --format take_clip` on Krish's machine.
-- **Raise it.** Make one clip from each of the four published editions ("Proof zero" in [the runbook](RUNBOOK-MATCHDAY.md)). It costs no generation. Then light each caption word as it is spoken ([OPEN.md](OPEN.md), "Caption timing and motion").
+- **Raise it.** Make one clip from each published edition (three are listed since 30 December) ("Proof zero" in [the runbook](RUNBOOK-MATCHDAY.md)). It costs no generation. Then light each caption word as it is spoken ([OPEN.md](OPEN.md), "Caption timing and motion").
 - **Stop when.** Three clean verdicts on three matches under one lock. A clip that needs a second round of fixes is dropped for another take.
 
 ### Sound
@@ -37,7 +37,7 @@ All of these are built and run in tests. Only the reading of full-time runs live
 - **Check.** Blocks the merge: `python3 -m unittest discover -s tests -v` runs `tests/test_listening.py`. It proves the engine refuses a pack that claims a listening verdict with no record, with only an excerpt heard, from a model, or with a hold still open (`engine/listening.py`). It cannot tell whether the person really listened. Nothing measures how loud or how late a mix is.
 - **Judge.** A person with headphones, before the clip goes to Krish. Never a model, never the session that cut the clip.
 - **Last result.** Never measured. No listening record exists in this repository; records are private, on Krish's machine.
-- **Raise it.** Hear the four published editions whole and record what was said, using the example in the standard. Then set a tested range for the ad mix's entry time and level (registry R46).
+- **Raise it.** Hear the three published editions whole and record what was said, using the example in the standard. Then set a tested range for the ad mix's entry time and level (registry R46).
 - **Stop when.** The listener passes it with no open hold. If the edition itself is dull, choose another edition; do not process the audio.
 
 ### Words
@@ -81,7 +81,7 @@ All of these are built and run in tests. Only the reading of full-time runs live
 - **Check.** Blocks the merge: `python3 -m unittest discover -s tests -v` runs `tests/test_attribution.py`, `tests/test_share_readiness.py` and `tests/test_forecast.py`. They prove the reader. They cannot prove full-time counts the right people.
 - **Judge.** Full-time's own direct count for the same week. The two must agree before the number is used.
 - **Last result.** Unknown against 310 for the week of 21 December. 26 December: `python3 growth.py forecast` answers "unknown" for every step still ahead, because no count has been supplied.
-- **Raise it.** Full-time has built the token, the seven-day join and the weekly export, switched off. It still needs a share button that carries the code, a lawyer's answer on the consent wording, and a time limit on what it stores ([OPEN.md](OPEN.md)). Nothing in this repository can raise the number before that.
+- **Raise it.** Full-time has built the token, the seven-day join and the weekly export, switched off. Today has had a share button since 30 December. It still needs a lawyer's answer on the consent wording, and a time limit on what it stores ([OPEN.md](OPEN.md)). Nothing in this repository can raise the number before that.
 - **Stop when.** Two closed weeks agree with full-time's count, even if both are zero.
 
 ### The reading of full-time
@@ -137,7 +137,7 @@ All of these are built and run in tests. Only the reading of full-time runs live
 
 - **Full-time:** a published show for yesterday, the share token and the weekly export. All of it waits on full-time sessions.
 - **Krish:** release the hold; approve the two briefs in [OPEN.md](OPEN.md); one verdict on the Liverpool advert, about three minutes with headphones. The verdict and the approvals cost nothing. Releasing the hold lets the daily credits session, once switched back on, spend credits he has already paid for ([CREDITS-SESSION.md](CREDITS-SESSION.md)).
-- **A session:** clips from the four published editions, on Krish's machine.
+- **A session:** clips from the published editions, on Krish's machine.
 - **Not built:** the renderers for the pundit row, the morning card and the match ad. The recipes exist in `formats`; nothing can make a finished file from them ([OPEN.md](OPEN.md)).
 - **Not proven:** that a fan would send any of this to a friend. No fan has been asked.
 - **Not proven:** that a listening record is true. The engine checks that it exists and covers the exact audio.

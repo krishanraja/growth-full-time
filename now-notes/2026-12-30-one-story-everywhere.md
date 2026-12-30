@@ -1,0 +1,4 @@
+Status: This engine and the product now say the same thing. Krish confirmed on 30 December that organic posts may recruit pilot testers before release, so D1 and ORGANIC are in force once the next sync reads full-time. Nothing is released: the engine is still on hold, a lawyer still has to check the consent banner (D7), and each post needs his yes. Today in full-time has a Share button, and its links are not counted yet.
+Changed: The state line still shows the week of 21 December. The ladder's figure for the week of 28 December is 419, and the count is still unmeasured. The rail holds three shows, not four, since the show for 19 September left the public list on 29 or 30 December.
+Next: Publish a new show in full-time, because no post or shared link has a fresh show to point to.
+North Star check (2026-12-30): holds.

@@ -113,7 +113,7 @@ PUNDITS = {'zen': 'The Reporter', 'gaffer': 'The Gaffer', 'stats': 'The Numbers 
 
 # The rail gate. A push sends a fan to a match only when at least this many of
 # the six AI Pundits made a show for it: the playbook's kill switch ("fewer
-# than 4 of 6 pundits by 07:00: hold that day's push") and the December bar's
+# than 4 of 6 pundits by 07:00: hold that day's push") and the release bar's
 # "a median of four of the six" (full-time docs/22-vision-and-beta.md).
 RAIL_MIN = 4
 
@@ -135,7 +135,10 @@ ALWAYS_CANON = ('docs/product-state.json', 'docs/22-vision-and-beta.md', 'docs/2
 # read again at 8d50a83 (26 Dec 2026; full-time changed it on 22 Dec in ab43071 and
 # 9ec9834): there is no public release date and only Krish sets a new target, so
 # launch_copy refuses a release target; and it no longer says that each edition
-# publishes on its own automated checks, so no copy may claim that. If any changes,
+# publishes on its own automated checks, so no copy may claim that. Five were read
+# again on 30 Dec 2026, when full-time recorded Krish's rulings of that day: organic
+# posts may recruit pilot testers (ORGANIC), and release has no date until the bar
+# is met. No copy rule changed: launch_copy still refuses a date. If any changes,
 # or stops being canon, no pack passes until a person reads the new words and
 # updates RULES and RULES_BASIS in an interactive session.
 RULES_SOURCES = (
@@ -143,11 +146,11 @@ RULES_SOURCES = (
     ('docs/01-brand.md', '## Review checklist'),                # marks, betting, living pundits
     ('docs/07-marketing.md', '## Copy bank'),                   # the avoid list
     ('docs/07-marketing.md', '## Current promise boundaries'),  # what may not be claimed
-    ('docs/07-marketing.md', '## Release gate'),                # invited testers only, until the bar
+    ('docs/07-marketing.md', '## Release gate'),                # pilot testers only, until the bar
     ('docs/21-go-to-market-agent.md', '## Autonomy boundary'),  # draft, never act
     ('docs/21-go-to-market-agent.md', '## Final gate'),         # the asset test
     ('docs/22-vision-and-beta.md', '## The pilot beta'),        # who, how, the inbox
-    ('docs/22-vision-and-beta.md', '## The December release bar'),
+    ('docs/22-vision-and-beta.md', '## The release bar'),
     ('docs/product-state.json', 'commercialState'),             # available now, and not
     ('docs/product-state.json', 'claims'),
 )
@@ -155,13 +158,13 @@ RULES_BASIS = {
     'docs/01-brand.md ## Voice': 'b918bf0fa1f8c81f',
     'docs/01-brand.md ## Review checklist': 'ba12511d5958b8b4',
     'docs/07-marketing.md ## Copy bank': '188f71fba7053425',
-    'docs/07-marketing.md ## Current promise boundaries': 'fde08f8ed8224c03',
-    'docs/07-marketing.md ## Release gate': 'a031d5892eb1c5c1',
+    'docs/07-marketing.md ## Current promise boundaries': '257c45fdbee610f7',
+    'docs/07-marketing.md ## Release gate': '33c82d0e38b7ec77',
     'docs/21-go-to-market-agent.md ## Autonomy boundary': 'caceb8bda193b0e3',
     'docs/21-go-to-market-agent.md ## Final gate': '2a29c238153db173',
-    'docs/22-vision-and-beta.md ## The pilot beta': '407f231b046263e6',
-    'docs/22-vision-and-beta.md ## The December release bar': '561582cf082a83ae',
-    'docs/product-state.json commercialState': 'a54c8da4f66121ea',
+    'docs/22-vision-and-beta.md ## The pilot beta': 'fc2660676a46e05e',
+    'docs/22-vision-and-beta.md ## The release bar': 'e8a64d9ad410f75b',
+    'docs/product-state.json commercialState': '2acc16952ee133fb',
     'docs/product-state.json claims': '7cedc8282c3b45eb',
 }
 
@@ -255,7 +258,7 @@ CREATIVE_ID = re.compile(r'^(INV|WA|EM|TT|YT|IG|X|RD|TH|FB|WC|LI|HN|PH|PR|CR|AD|
                          r'(CLASH|PROOF|TRIBE|BUILD|GAME|HABIT)_'
                          r'(CLIP|SHORT|VIDEO|STORY|POST|THREAD|COMMENT|DM|INVITE|EMAIL|PITCH|LAUNCH|NOTE)_'
                          r'C(\d{2,3})_H(\d{2,3})_V(\d{1,2})_(\d{8})$')
-# utm_source per platform code. Personal invites are "beta": the December bar
+# utm_source per platform code. Personal invites are "beta": the release bar
 # counts testers by that tag (full-time docs/22-vision-and-beta.md).
 SOURCE = {'INV': 'beta', 'WA': 'wa', 'EM': 'email', 'TT': 'tiktok', 'YT': 'youtube', 'IG': 'instagram', 'X': 'x',
           'RD': 'reddit', 'TH': 'threads', 'FB': 'facebook', 'WC': 'whatsapp_channel', 'LI': 'linkedin', 'HN': 'hn',
@@ -1073,7 +1076,7 @@ def self_test():
       f'&utm_campaign=ft_growth_202610&utm_content={cid}')
     t('tracking replaces old tags', tracked('https://fulltime.fm/?utm_source=old&a=1', 'WA_TRIBE_INVITE_C02_H01_V1_20261101') ==
       'https://fulltime.fm/?a=1&utm_source=wa&utm_medium=referral&utm_campaign=ft_growth_202611&utm_content=WA_TRIBE_INVITE_C02_H01_V1_20261101')
-    t('a personal invite is tagged beta, the December bar\'s cohort', 'utm_source=beta&' in tracked('https://fulltime.fm', 'INV_CLASH_INVITE_C01_H01_V1_20261019'))
+    t('a personal invite is tagged beta, the release bar\'s cohort', 'utm_source=beta&' in tracked('https://fulltime.fm', 'INV_CLASH_INVITE_C01_H01_V1_20261019'))
     t('a bare domain gets a path', tracked('https://fulltime.fm', 'INV_CLASH_INVITE_C01_H01_V1_20261019').startswith('https://fulltime.fm/?utm_source='))
     good = {'pack_date': '2026-10-19', 'kind': 'daily', 'venture': 'fulltime', 'fulltime_sha': '319d324920',
             'headline': 'Monday pack', 'items': [{'platform': 'tiktok', 'creative_id': cid,

@@ -2,7 +2,8 @@
 
 **Updated 26 December 2026. Items 2 to 5 are built in full-time and switched
 off** (full-time pull request 163, `docs/29-share-count.md`). The share button
-of item 1 is still to be built, so no link carries a token yet. The preview of
+of item 1 has been on Today since 30 December 2026. It sends a plain link while
+counting is off, so no link carries a token yet. The preview of
 item 6 is live. The consent banner of item 7 is live, and counsel has not
 checked it. Product owns the
 player, first-touch join and aggregate export. Growth owns the
