@@ -16,16 +16,8 @@
   "canon_added": [],
   "canon_from_index": true,
   "canon_removed": [],
-  "changed_since_last_sync": [
-    "AGENTS.md"
-  ],
-  "commits": [
-    {
-      "date": "2026-12-29T03:19:49Z",
-      "sha": "99cd6071cb",
-      "subject": "docs(canon): sync the canon block to v2026.12.28.2 (#196)"
-    }
-  ],
+  "changed_since_last_sync": [],
+  "commits": [],
   "decisions": [
     "2026-12-28 - You're on goes live as a fourth tab",
     "2026-12-28 - The Reporter's voice passes, the show does not",
@@ -61,10 +53,10 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "8f12d8b5f1c39c798c17c4ae0e9db1c7f1bc76d7",
+  "previous_sha": "99cd6071cbeed859d190f491096a7647b970cd69",
   "push": {
     "open": false,
-    "why": "no published show verified for 2026-12-28, yesterday in London (latest listed coverage 2026-10-19)"
+    "why": "no published show verified for 2026-12-29, yesterday in London (latest listed coverage 2026-10-19)"
   },
   "rail": [
     {
@@ -106,20 +98,6 @@
       ],
       "score": [
         5,
-        3
-      ]
-    },
-    {
-      "away": "Aston Villa",
-      "date": "2026-09-19",
-      "drop": "8b7b68ac-9618-49be-b810-da65eeddc21e",
-      "fill": 1,
-      "home": "Tottenham",
-      "pundits": [
-        "gaffer"
-      ],
-      "score": [
-        2,
         3
       ]
     }
@@ -187,5 +165,5 @@
     }
   },
   "sha": "99cd6071cbeed859d190f491096a7647b970cd69",
-  "synced_at": "2026-12-29T11:15:10+00:00"
+  "synced_at": "2026-12-30T00:47:55+00:00"
 }
