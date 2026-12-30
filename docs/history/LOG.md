@@ -9,6 +9,14 @@ hand. Nothing in this file describes current behaviour; `NOW.md` and `README.md`
 
 Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
 
+From "Where it is right now":
+
+- **The release steps now open with the one that decides whether Krish gets a plan.** The first run after release must be on Krish's machine with a weekly plan queued. MEASUREMENT.md also says that `sharing_listeners` counts devices, not people. (2026-12-26)
+
+## 2026-12-30
+
+Moved verbatim from `NOW.md` (closeout fold, to keep NOW.md inside the audit's limits).
+
 From "What changed recently":
 
 - 2026-12-22 The sync with full-time failed at 01:33 UTC because two rules sections there had new words. The bar and the "do not claim" list did not change; only the date did. The earlier sweep of the same day missed this and called every copied part current, which a Control Center release then made untrue.

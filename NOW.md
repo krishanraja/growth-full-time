@@ -2,7 +2,7 @@
 repo: krishanraja/growth-full-time
 product: Full Time growth engine
 as_of: 2026-12-30
-head: a5d33bf
+head: 5e72404
 lifecycle: building
 production_url: none
 state_doc: README.md
@@ -28,6 +28,7 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 **Held since October, with no new show to share.** Krish held the engine on 29 October 2026 (Ruling, Krish, 2026-10-29: Not ready means a held activation state). `activation.json` and Control Center both say held, so nothing wakes it, posts, spends or asks. Two things must happen before a release can move the number: Full Time publishes again, and a share can be counted.
 
+- Before each report goes, this engine asks Control Center what Krish already decided about its questions. A strategy question he said No to under the same title, or one already waiting for him, is not asked again. Everything else goes as before, and one line in the report says what was left out and what could not be checked. (2026-12-30)
 - This engine and the product now say the same thing. Krish confirmed on 30 December that organic posts may recruit pilot testers before release, so D1 and ORGANIC are in force once the next sync reads full-time. Nothing is released: the engine is still on hold, a lawyer still has to check the consent banner (D7), and each post needs his yes. Today in full-time has a Share button, and its links are not counted yet. (2026-12-30)
 - The shared protocol copy now describes weekly Observatory coverage, current research and the public counts boundary. (2026-12-30)
 - The social kit is approved as The Switch, revision 3, with Full Time's new logo ("yes, approve the Full Time social board with the new logo", Krish, 27 December 2026). Only the logo changed, and the kit now refuses any other logo picture. (2026-12-27)
@@ -35,7 +36,6 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 - The social kit is The Switch, revision 2, approved by Krish on 27 December 2026 from the whole board ("yes, approve the Full Time social board") and locked. It carries Full Time's new look: Ancizar Serif 700 upright, plain sentence-case labels, dark dimmed tabs and a new thumbnail. It releases nothing: both holds stand. (2026-12-27)
 - The open list, the measurement pages and the share brief now match full-time as of 26 December. The share count is built there and switched off, the reason full-time's match data is refused is known, and the preview of a shared link passes on all four published shows. The engine is still held. Model spend: $0. (2026-12-26)
 - **The protocol copy is the final 1.62.0 text** (Control Center a8b8e849, bundle 3f32d6b8). This engine's code did not need to change: it reads all of Krish's answers in one call, which now returns up to 1,000 since the last read. The hold is unchanged. (2026-12-26)
-- **The release steps now open with the one that decides whether Krish gets a plan.** The first run after release must be on Krish's machine with a weekly plan queued. MEASUREMENT.md also says that `sharing_listeners` counts devices, not people. (2026-12-26)
 - **The held loop works.** A hand-started run on 14 November reached Control Center as `held`, with one NOT_READY hold and no proposals. No workspace run has ever reached it.
 - **The engine side is built and tested:** specs, gates, format locks, the take_clip renderer, attribution's reader, the insight and revenue desks, and humour and divergent checks that stay dormant until Control Center serves them. Render steps for the other three formats are not built (`docs/OPEN.md`).
 
@@ -56,7 +56,7 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-30): Publish a new show in full-time, because no post or shared link has a fresh show to point to.
+- Next (2026-12-30): Read the first live report after this and confirm its line about earlier decisions.
 - Waiting on full-time, behind the next show: switch the share count on. It is built and off. It first needs a lawyer's answer on the consent wording, a time limit and a way to delete the stored rows, Krish's yes to the live database change, and a share button that carries the code (full-time `docs/29-share-count.md`). Clears when the first weekly export gives a number, even zero.
 - Waiting on Krish, open on 2026-12-21, not yet filed: release the hold in `activation.json` and Control Center. The engine's own hold names what makes it ready: four of six AI Pundits on a match, the release decision, D7 consent, attribution, the workspace and D1. Clears when a daily report arrives as live instead of held.
 - Waiting on Krish, open on 2026-12-21, not yet filed: approve `briefs/2026-10-27-decision-log-rulings.md`, so D1 and ORGANIC come into force. Clears when full-time's `docs/12-roadmap.md` carries the heading.
