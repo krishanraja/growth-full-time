@@ -217,6 +217,28 @@ class Client:
             raise ControlCenterError('bad_humour')
         return result
 
+    def earlier(self, body):
+        """What Krish already decided about these questions (POST earlier, features.earlier_answers): codes, dates and
+        this engine's own proposal ids, never his words (engine/earlier.py)."""
+        return self._routed('earlier', body)
+
+    def checked(self, report):
+        """(report, left out) after asking what Krish already decided about each ask in it (engine/earlier.py), sealed
+        again. Unserved, unread or with nothing to ask, it is the report as it was."""
+        from . import earlier
+        if not any(p.get('wall') != 'none' for p in report['proposals']):
+            return report, []
+        try:
+            features = self.capabilities().get('features')
+        except ControlCenterError:
+            return report, []
+        kept, held, line = earlier.ask(report['proposals'], features, self.earlier,
+                                       repeats=lambda p: p['title'].startswith('Weekly review: '))
+        if line is None:
+            return report, []
+        return reporting.seal({**report, 'proposals': kept,
+                               'activity': report['activity'][:39] + [{'line': line, 'evidence_url': None}]}), held
+
     def attempt(self, record):
         status, payload = self._call('POST', 'attempts', record)
         if status in (200, 201) and isinstance(payload, dict) and payload.get('ok') is True:
@@ -487,6 +509,9 @@ def execute(client, command, run_id, work, since):
         summary['instruction'] = notes['instruction']
     if reporting.schema_errors(report):
         return finish('failed', 'report', 'report_invalid')
+    report, left_out = client.checked(report)
+    if left_out:
+        summary['left_out'] = [h['proposal_id'] for h in left_out]
     try:
         delivery = client.deliver(report)
     except ControlCenterError as error:
