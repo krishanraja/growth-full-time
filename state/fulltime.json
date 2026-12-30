@@ -1,37 +1,83 @@
 {
   "canon": {
     "AGENTS.md": "6ff505f23012d6af",
-    "NOW.md": "87d93b882130bc04",
-    "docs/00-product.md": "1c9bff9624d184ab",
+    "NOW.md": "82e8ef1aa7978bb7",
+    "docs/00-product.md": "4e0de7c635e48bff",
     "docs/01-brand.md": "575992f74ec4bdd0",
-    "docs/07-marketing.md": "9fdffd71650aa466",
-    "docs/09-growth.md": "938c85dcff16e995",
-    "docs/11-legal.md": "253c5cec15903830",
-    "docs/12-roadmap.md": "ef385ef7d3f2137a",
-    "docs/19-release-state.md": "246ff8e57e3c3262",
-    "docs/21-go-to-market-agent.md": "9c2f236d902a0e87",
-    "docs/22-vision-and-beta.md": "09a47c7f2700d6b9",
-    "docs/product-state.json": "aeb0a8c2b8f90a75"
+    "docs/07-marketing.md": "34840ccb85b55eb1",
+    "docs/09-growth.md": "d961c6855beea2be",
+    "docs/11-legal.md": "9e47784cbd8fddc8",
+    "docs/12-roadmap.md": "d123e26c2ea2331b",
+    "docs/19-release-state.md": "f7138535c3623951",
+    "docs/21-go-to-market-agent.md": "ca3af47b89a5f820",
+    "docs/22-vision-and-beta.md": "4dd7b4e0a441cb44",
+    "docs/product-state.json": "5cad05e9bd3f25dd"
   },
   "canon_added": [],
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
-    "NOW.md"
+    "NOW.md",
+    "docs/00-product.md",
+    "docs/07-marketing.md",
+    "docs/09-growth.md",
+    "docs/11-legal.md",
+    "docs/12-roadmap.md",
+    "docs/19-release-state.md",
+    "docs/21-go-to-market-agent.md",
+    "docs/22-vision-and-beta.md",
+    "docs/product-state.json"
   ],
   "commits": [
     {
-      "date": "2026-12-30T01:24:11Z",
-      "sha": "d12f725447",
-      "subject": "docs(steward): 2026-12-30 fix NOW.md audit, re-stamp head"
+      "date": "2026-12-30T21:44:29Z",
+      "sha": "b67c24c0bb",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-30T21:44:16Z",
+      "sha": "ba66481516",
+      "subject": "Refuse more wordings of an unproven run of form (#200)"
+    },
+    {
+      "date": "2026-12-30T20:34:17Z",
+      "sha": "cd6921e47a",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-30T20:34:05Z",
+      "sha": "a59aa42d82",
+      "subject": "Record why the 19 September show stays down (#199)"
+    },
+    {
+      "date": "2026-12-30T19:54:23Z",
+      "sha": "e9b21698e2",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-30T19:54:11Z",
+      "sha": "61c2cfa13a",
+      "subject": "Leave days with a published show out of the nightly refill (#198)"
+    },
+    {
+      "date": "2026-12-30T19:36:53Z",
+      "sha": "0a6e75fec0",
+      "subject": "docs(closeout): fold closeout notes into NOW.md"
+    },
+    {
+      "date": "2026-12-30T19:36:39Z",
+      "sha": "845c8cee24",
+      "subject": "One story everywhere, and a Share button on Today (#197)"
     }
   ],
   "decisions": [
+    "2026-12-30 - Share on Today, no release date until the bar is met, two older rules settled",
     "2026-12-28 - You're on goes live as a fourth tab",
     "2026-12-28 - The Reporter's voice passes, the show does not",
     "2026-12-27 - A public night may go out with one to five shows",
     "2026-12-26 - The nightly run may spend about $6 on models each match day",
     "2026-12-25 - The club-colour split look",
+    "2026-10-27 - Organic brand posts may recruit pilot testers before release, per-take gate",
     "2026-10-26 - Solo analysis first; paid conversation after quality and adoption",
     "2026-10-16 - A pilot beta for fans, a December target, one feedback inbox",
     "2026-09-27 - Premier League only, one match, no scroll",
@@ -61,9 +107,10 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "99cd6071cbeed859d190f491096a7647b970cd69",
+  "previous_sha": "d12f725447f6fbf04afddac2c4a5d3434174d127",
   "push": {
     "open": false,
+    "per_take": false,
     "why": "no published show verified for 2026-12-29, yesterday in London (latest listed coverage 2026-10-19)"
   },
   "rail": [
@@ -115,20 +162,20 @@
     "docs/01-brand.md ## Review checklist": "ba12511d5958b8b4",
     "docs/01-brand.md ## Voice": "b918bf0fa1f8c81f",
     "docs/07-marketing.md ## Copy bank": "188f71fba7053425",
-    "docs/07-marketing.md ## Current promise boundaries": "fde08f8ed8224c03",
-    "docs/07-marketing.md ## Release gate": "a031d5892eb1c5c1",
+    "docs/07-marketing.md ## Current promise boundaries": "257c45fdbee610f7",
+    "docs/07-marketing.md ## Release gate": "33c82d0e38b7ec77",
     "docs/21-go-to-market-agent.md ## Autonomy boundary": "caceb8bda193b0e3",
     "docs/21-go-to-market-agent.md ## Final gate": "2a29c238153db173",
-    "docs/22-vision-and-beta.md ## The December release bar": "561582cf082a83ae",
-    "docs/22-vision-and-beta.md ## The pilot beta": "407f231b046263e6",
+    "docs/22-vision-and-beta.md ## The pilot beta": "fc2660676a46e05e",
+    "docs/22-vision-and-beta.md ## The release bar": "e8a64d9ad410f75b",
     "docs/product-state.json claims": "7cedc8282c3b45eb",
-    "docs/product-state.json commercialState": "a54c8da4f66121ea"
+    "docs/product-state.json commercialState": "2acc16952ee133fb"
   },
   "rules_ok": true,
   "rulings": {
     "D1": {
-      "in_force": false,
-      "recorded": false,
+      "in_force": true,
+      "recorded": true,
       "status": "approved"
     },
     "D2": {
@@ -162,8 +209,8 @@
       "status": "pending"
     },
     "ORGANIC": {
-      "in_force": false,
-      "recorded": false,
+      "in_force": true,
+      "recorded": true,
       "status": "approved"
     },
     "RELEASE": {
@@ -172,6 +219,6 @@
       "status": "pending"
     }
   },
-  "sha": "d12f725447f6fbf04afddac2c4a5d3434174d127",
-  "synced_at": "2026-12-30T07:59:24+00:00"
+  "sha": "b67c24c0bb6e978ce75f5af12285430795e15c33",
+  "synced_at": "2026-12-30T22:12:33+00:00"
 }
