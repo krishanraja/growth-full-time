@@ -5,6 +5,7 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2026-12-30 Krish asked for “all documentation correct” for Observatory readers. Refreshed the shared Control Center protocol copy. No change to campaigns or permissions.
 - 2026-12-27 The social kit is The Switch, revision 3. Krish, on the whole board redrawn with the new logo: "yes, approve the Full Time social board with the new logo".
   Only the logo changed: the side-eye football he chose the same day, on a dark disc. The kit now refuses any other logo
   picture (`brand/social-kit/LOCK.json`, `prepare-assets.mjs`).
