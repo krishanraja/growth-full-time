@@ -1,11 +1,11 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `b67c24c0bb` and from fulltime.fm on 2026-12-30T22:12:33+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `b91b1297db` and from fulltime.fm on 2026-12-31T02:49:02+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Whole-match push gate: HOLD
 
-No published show verified for 2026-12-29, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
+No published show verified for 2026-12-30, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
 
 ## Per-take gate (ORGANIC): HOLD
 
@@ -23,16 +23,8 @@ No current show is verified, so no take passes the per-take gate.
 
 Read these again before drafting anything:
 
+- changed: `AGENTS.md`
 - changed: `NOW.md`
-- changed: `docs/00-product.md`
-- changed: `docs/07-marketing.md`
-- changed: `docs/09-growth.md`
-- changed: `docs/11-legal.md`
-- changed: `docs/12-roadmap.md`
-- changed: `docs/19-release-state.md`
-- changed: `docs/21-go-to-market-agent.md`
-- changed: `docs/22-vision-and-beta.md`
-- changed: `docs/product-state.json`
 
 ## Krish's actions
 
@@ -94,14 +86,28 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `b67c24c0bb` 2026-12-30 docs(closeout): fold closeout notes into NOW.md
-- `ba66481516` 2026-12-30 Refuse more wordings of an unproven run of form (#200)
-- `cd6921e47a` 2026-12-30 docs(closeout): fold closeout notes into NOW.md
-- `a59aa42d82` 2026-12-30 Record why the 19 September show stays down (#199)
-- `e9b21698e2` 2026-12-30 docs(closeout): fold closeout notes into NOW.md
-- `61c2cfa13a` 2026-12-30 Leave days with a published show out of the nightly refill (#198)
-- `0a6e75fec0` 2026-12-30 docs(closeout): fold closeout notes into NOW.md
-- `845c8cee24` 2026-12-30 One story everywhere, and a Share button on Today (#197)
+- `b91b1297db` 2026-12-31 docs(canon): sync the canon block to v2026.12.30.2 (#211)
+- `c9f2d15ef7` 2026-12-31 docs(steward): 2026-12-31 re-stamp NOW.md head after 28 commits with no new doc drift
+- `6f9a718d60` 2026-12-30 docs(closeout): fold closeout notes into NOW.md
+- `0264f506ca` 2026-12-30 Record that the Newcastle show waits for Krish to listen (#210)
+- `13deaf2214` 2026-12-30 docs(closeout): fold closeout notes into NOW.md
+- `4acae17812` 2026-12-30 Say Brentford led early, not from the start (#209)
+- `e8f1b685a7` 2026-12-30 docs(closeout): fold closeout notes into NOW.md
+- `f2a83e9fb4` 2026-12-30 Leave out the one name the Newcastle recording could not get across (#208)
+- `3189d69b35` 2026-12-30 docs(closeout): fold closeout notes into NOW.md
+- `18d5e5538c` 2026-12-30 Record a reviewed script again without paying for its review twice (#207)
+- `5abba27310` 2026-12-30 docs(closeout): fold closeout notes into NOW.md
+- `f03f6dc467` 2026-12-30 Keep the names a refused recording was missing (#206)
+- `ba81ac631d` 2026-12-30 docs(closeout): fold closeout notes into NOW.md
+- `5c0ae88f1c` 2026-12-30 Save a reviewed script against the evidence it was written from (#205)
+- `521f961e66` 2026-12-30 docs(closeout): fold closeout notes into NOW.md
+- `ef1740462e` 2026-12-30 Correct the saved Newcastle script where the review found it wrong (#204)
+- `d22d1aee06` 2026-12-30 docs(closeout): fold closeout notes into NOW.md
+- `82fa9a0433` 2026-12-30 Let a saved script be re-recorded with the one voice it needs (#203)
+- `12068b0c16` 2026-12-30 docs(closeout): fold closeout notes into NOW.md
+- `0ef1c8280d` 2026-12-30 Say surnames without the feed's initials, and re-record a saved script (#202)
+- `0e717f1d3b` 2026-12-30 docs(closeout): fold closeout notes into NOW.md
+- `22b5434bb0` 2026-12-30 Let a manual show run stop at an approved amount (#201)
 
 ## Work in flight (open pull requests)
 
