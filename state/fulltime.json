@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "aef1f5c01bdcbea3",
-    "NOW.md": "4734106fd261985b",
+    "NOW.md": "c97969e5d060e819",
     "docs/00-product.md": "4e0de7c635e48bff",
     "docs/01-brand.md": "575992f74ec4bdd0",
     "docs/07-marketing.md": "34840ccb85b55eb1",
@@ -17,119 +17,13 @@
   "canon_from_index": true,
   "canon_removed": [],
   "changed_since_last_sync": [
-    "AGENTS.md",
     "NOW.md"
   ],
   "commits": [
     {
-      "date": "2026-12-31T01:21:35Z",
-      "sha": "b91b1297db",
-      "subject": "docs(canon): sync the canon block to v2026.12.30.2 (#211)"
-    },
-    {
-      "date": "2026-12-31T01:09:02Z",
-      "sha": "c9f2d15ef7",
-      "subject": "docs(steward): 2026-12-31 re-stamp NOW.md head after 28 commits with no new doc drift"
-    },
-    {
-      "date": "2026-12-30T23:55:26Z",
-      "sha": "6f9a718d60",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-30T23:55:13Z",
-      "sha": "0264f506ca",
-      "subject": "Record that the Newcastle show waits for Krish to listen (#210)"
-    },
-    {
-      "date": "2026-12-30T23:49:30Z",
-      "sha": "13deaf2214",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-30T23:49:14Z",
-      "sha": "4acae17812",
-      "subject": "Say Brentford led early, not from the start (#209)"
-    },
-    {
-      "date": "2026-12-30T23:47:30Z",
-      "sha": "e8f1b685a7",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-30T23:47:17Z",
-      "sha": "f2a83e9fb4",
-      "subject": "Leave out the one name the Newcastle recording could not get across (#208)"
-    },
-    {
-      "date": "2026-12-30T23:43:28Z",
-      "sha": "3189d69b35",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-30T23:43:13Z",
-      "sha": "18d5e5538c",
-      "subject": "Record a reviewed script again without paying for its review twice (#207)"
-    },
-    {
-      "date": "2026-12-30T23:40:57Z",
-      "sha": "5abba27310",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-30T23:40:26Z",
-      "sha": "f03f6dc467",
-      "subject": "Keep the names a refused recording was missing (#206)"
-    },
-    {
-      "date": "2026-12-30T23:35:53Z",
-      "sha": "ba81ac631d",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-30T23:35:40Z",
-      "sha": "5c0ae88f1c",
-      "subject": "Save a reviewed script against the evidence it was written from (#205)"
-    },
-    {
-      "date": "2026-12-30T22:51:53Z",
-      "sha": "521f961e66",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-30T22:51:20Z",
-      "sha": "ef1740462e",
-      "subject": "Correct the saved Newcastle script where the review found it wrong (#204)"
-    },
-    {
-      "date": "2026-12-30T22:44:46Z",
-      "sha": "d22d1aee06",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-30T22:44:33Z",
-      "sha": "82fa9a0433",
-      "subject": "Let a saved script be re-recorded with the one voice it needs (#203)"
-    },
-    {
-      "date": "2026-12-30T22:40:58Z",
-      "sha": "12068b0c16",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-30T22:40:47Z",
-      "sha": "0ef1c8280d",
-      "subject": "Say surnames without the feed's initials, and re-record a saved script (#202)"
-    },
-    {
-      "date": "2026-12-30T22:31:36Z",
-      "sha": "0e717f1d3b",
-      "subject": "docs(closeout): fold closeout notes into NOW.md"
-    },
-    {
-      "date": "2026-12-30T22:31:24Z",
-      "sha": "22b5434bb0",
-      "subject": "Let a manual show run stop at an approved amount (#201)"
+      "date": "2027-01-01T01:28:40Z",
+      "sha": "da7516ae77",
+      "subject": "docs(steward): 2027-01-01 fix NOW.md audit, merge Where bullets and roll originals into LOG"
     }
   ],
   "decisions": [
@@ -169,11 +63,11 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "b67c24c0bb6e978ce75f5af12285430795e15c33",
+  "previous_sha": "b91b1297dbe4ba65f1270babe2170d33db4a49fe",
   "push": {
     "open": false,
     "per_take": false,
-    "why": "no published show verified for 2026-12-30, yesterday in London (latest listed coverage 2026-10-19)"
+    "why": "no published show verified for 2026-12-31, yesterday in London (latest listed coverage 2026-10-19)"
   },
   "rail": [
     {
@@ -281,6 +175,6 @@
       "status": "pending"
     }
   },
-  "sha": "b91b1297dbe4ba65f1270babe2170d33db4a49fe",
-  "synced_at": "2026-12-31T02:49:02+00:00"
+  "sha": "da7516ae7798939633795762b7d019e34e0c79e8",
+  "synced_at": "2027-01-01T08:30:42+00:00"
 }
