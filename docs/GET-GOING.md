@@ -2,12 +2,12 @@
 
 When Krish opens this repository and says "Get going", this is the work. AGENTS.md says how to use it; this file says what to do. Written 2026-10-19 by Control Center, from this engine's first live reports.
 
-**Start here on 22 December 2026.** Keep both holds. Review the
+**Start here on 22 December 2026.** Krish released both holds: Control Center on 30 December, `activation.json` on 1 January 2027. Review the
 [share readiness checkpoint](SHARE-READINESS.md) and run its local test.
 Product owns the supply diagnosis and the weekly export. The later
 operational steps are for a separately authorised session after release.
 
-**Held (2026-10-29).** The engine is held by Control Center and by `activation.json` (Ruling, Krish, 2026-10-29: Not ready means a held activation state: no wake, no asks on his list, no growth council move, and the bearer stays valid). Control Center has not woken it since 29 October. While it is held, a "Get going" session prepares nothing for his list: every report carries one NOT_READY hold and no proposals, so a spend plan or a ruling ask would be dropped unseen. Step 2 (acting on his rulings), the spending in Step 6 and Step 7 wait for his release, and so does putting anything "on his list in Control Center" in item 2 below. Work that asks nothing of him (Steps 1, 3, 4 and 5) can still go ahead, proved against the stand-in. Only Krish releases the engine: on Growth > Engines in Control Center, and in `activation.json` through an interactive session that records his words and the date there and in `CHANGES.md`.
+**Held from 2026-10-29, released on 2027-01-01.** The engine was held by Control Center and by `activation.json` (Ruling, Krish, 2026-10-29: Not ready means a held activation state: no wake, no asks on his list, no growth council move, and the bearer stays valid). Whenever it is held, a "Get going" session prepares nothing for his list: every report carries one NOT_READY hold and no proposals, so a spend plan or a ruling ask would be dropped unseen. Step 2 (acting on his rulings), the spending in Step 6 and Step 7 waited for his release, and so did putting anything "on his list in Control Center" in item 2 below. Work that asks nothing of him (Steps 1, 3, 4 and 5) can still go ahead, proved against the stand-in. Only Krish releases the engine: on Growth > Engines in Control Center, and in `activation.json` through an interactive session that records his words and the date there and in `CHANGES.md`.
 
 ## Before release
 

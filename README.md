@@ -4,10 +4,10 @@
 The [North Star](docs/NORTH_STAR.md) sets the weekly target.
 [NOW.md](NOW.md) records the reading and the next step.
 
-**Held since 29 October 2026.** Repository activation and Control Center
-both remain held. The latest verified coverage is 19 October. Product still
+**Released on 1 January 2027**, after a hold that began on 29 October 2026.
+Every post, send and spend still needs Krish's yes. The latest verified coverage is 19 October. Product still
 owes a current show and a reconciled weekly `attributed_new_completers` total.
-Only Krish can release the holds. A repository merge cannot release them.
+Only Krish can hold or release the engine.
 
 [Read the 22 December checkpoint](docs/SHARE-READINESS.md) ·
 [Measurement contract](MEASUREMENT.md) ·
@@ -217,10 +217,10 @@ attempts, syncs and reads decisions, but its report carries no proposals and
 exactly one `NOT_READY` hold naming what would make it ready: the rail at 4 of
 6 AI Pundits, the release decision, D7, attribution, the workspace, and D1,
 which stays pending until its full-time decision-log entry exists
-(engine/activation.py, `reporting.held_build`). Both say held today: Krish held
-it on 29 October 2026 in Control Center and in `activation.json`. Control
-Center does not wake a held engine, so the last wake here was on 29
-October; a hand-started run proved the held report live on 14 November.
+(engine/activation.py, `reporting.held_build`). Neither says held today: Krish
+held it on 29 October 2026, released it in Control Center on 30 December and
+in `activation.json` on 1 January 2027. Control Center does not wake a held
+engine.
 
 **Krish's instruction and the engine's state** (protocol 1.20.0; Ruling,
 Krish, 2026-11-11: every growth engine's priorities, obsessions, next steps

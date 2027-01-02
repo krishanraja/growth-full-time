@@ -12,7 +12,7 @@ This repository's North Star is [`docs/NORTH_STAR.md`](docs/NORTH_STAR.md): an a
 - Only Krish changes it.
 <!-- north-star:end -->
 
-**The outcome:** new listeners a week through a fan's shared link or clip (target and deadline: `docs/NORTH_STAR.md`; reading: `NOW.md`). The engine is held. Until Krish releases it, the work that moves the number is in full-time: publish a show again, then count a share. `NOW.md`, "What is next", names the step and its proof. Do not polish a held engine while that step is open.
+**The outcome:** new listeners a week through a fan's shared link or clip (target and deadline: `docs/NORTH_STAR.md`; reading: `NOW.md`). Krish released the engine on 1 January 2027. The work that moves the number is still in full-time: publish a show again, then count a share. `NOW.md`, "What is next", names the step and its proof. Do not polish this engine while that step is open.
 
 ## "Get going"
 
@@ -102,8 +102,9 @@ or write its app data by any other route.
 ## Held (Ruling, Krish, 2026-10-29)
 
 Not ready means a held activation state: no wake, no asks on his list, no
-growth council move, and the bearer stays valid. Full Time is a few weeks from
-being in motion, so this engine is held. It is held when Control Center's
+growth council move, and the bearer stays valid. Krish held this engine on 29 October 2026 and
+released it: in Control Center on 30 December and in `activation.json` on
+1 January 2027. Every post, send and spend still needs his yes. It is held when Control Center's
 directive says so or when the tracked `activation.json` says so (missing or
 unknown counts as held). While held, every `growth.py cc` report carries no
 proposals, walled or not, and exactly one `NOT_READY` hold naming what would
