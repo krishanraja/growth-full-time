@@ -5,6 +5,9 @@ Newest first. Record his words with the date, then change the job file and
 words, and in `rulings.json` with the full-time decision-log heading that
 records it.
 
+- 2027-01-01 The engine is released. Krish, asked whether to release the Legibility and Full Time engines in their own settings
+  files too: "Release both engines". `activation.json` now says released; Control Center was released on 30 December. Every post,
+  send and spend still needs his yes. No ruling in `rulings.json` changed, and the show, consent and product release gates stand.
 - 2026-12-30 D1 and ORGANIC come into force: organic posts may recruit pilot testers before release. Krish, asked which of two
   rules stands: "Posts may invite (Recommended)". full-time's decision log now carries the heading. Five of its sections were read
   again and their fingerprints moved. It also says release has no date until the bar is met ("No date until the bar is met

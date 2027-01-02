@@ -22,7 +22,7 @@ Written 2026-10-18 by Control Center. This brief **supersedes `briefs/CONTROL-CE
 | Aim | Most new Full Time listeners arrive because a fan shared an AI Pundit's take, not because anyone was invited. By 2027-01-31 |
 | Objectives | `attributed_new_completers`: target, deadline and weekly ladder in [NORTH_STAR.md](NORTH_STAR.md) (set 23 October 2026; whether Control Center's registry row carries the target was not checked on 2026-12-21), per week (Europe/London); `marketing_cash_gbp`: target 0 |
 | Cadence | daily |
-| State | Switched on 2026-10-18 with dispatch on; held since 2026-10-29 (Control Center's `activation_state` is `held`, and so is `activation.json`). Held means no wake, nothing of yours on his list and no growth council move; the bearer stays valid. The bearer is this repository's secret `CONTROL_CENTER_ENGINE_TOKEN`, with `CONTROL_CENTER_URL` as a variable. Autonomy in the registry: `autonomous` |
+| State | Switched on 2026-10-18 with dispatch on; held from 2026-10-29, released in Control Center on 2026-12-30 and in `activation.json` on 2027-01-01. Held means no wake, nothing of yours on his list and no growth council move; the bearer stays valid. The bearer is this repository's secret `CONTROL_CENTER_ENGINE_TOKEN`, with `CONTROL_CENTER_URL` as a variable. Autonomy in the registry: `autonomous` |
 
 ## The protocol, in short
 
@@ -98,7 +98,7 @@ The walls do not move: never past `remaining_for_you`, never a top-up, a plan ch
 
 **Who spends it.** The GitHub runner holds no generator keys and spends nothing: it reads the block into its activity (`engine/credits.py`). The share is spent by one scheduled Claude session a day with the Control Center, Higgsfield, Runway and 21st Dev connectors attached (Krish, 2026-10-29: "Scheduled sessions"), by [CREDITS-SESSION.md](CREDITS-SESSION.md). It reads the share with `get_engine_credits`, calls `reserve_credit_spend` before every generation and `settle_credit_spend` after it, and Control Center takes those spends off the share. So the runner's report never repeats them in `credits_spent`, which stays for a spend a run itself makes.
 
-**Held.** This engine is held by Krish, in Control Center and in `activation.json` (CHANGES.md, 2026-10-29). A held engine proposes nothing and spends nothing, so this share applies only once he releases it. The daily credits task exists and is switched off while held; it is switched back on at release (docs/CREDITS-SESSION.md).
+**Released on 2027-01-01** (CHANGES.md). A held engine proposes nothing and spends nothing. The daily credits task exists and is still switched off; switching it back on is a separate step (docs/CREDITS-SESSION.md).
 
 ## Krish's instruction and the engine's state (protocol 1.20.0)
 
@@ -113,7 +113,7 @@ Ruling (Krish, 2026-11-11): every growth engine's priorities, obsessions, next s
 | `next_steps[]` | The first open step of docs/GET-GOING.md (one that waits while held is skipped while held), then NOW.md's "What is next", read without the fold's `Next (YYYY-MM-DD):` label. A step naming Krish waits on him. |
 | A second wake in a day | A dispatch's `run_id` adds `:gh<run>.<attempt>`. |
 
-All of it goes out only when the directive says `features.engine_state`, at `schema_version: "1.20.0"`. The walls do not move: an instruction never approves a send, post, spend or account change. This engine is held, so Control Center does not wake it for an instruction, and a held engine's directive carries `krish_instruction: null`: his instruction waits in Control Center (`queued_held`) and is carried and woken once when he releases it there. If it is released in Control Center while `activation.json` still says held, it acks `received` and then `blocked`. The state first reached Control Center in the held run of 2026-11-14.
+All of it goes out only when the directive says `features.engine_state`, at `schema_version: "1.20.0"`. The walls do not move: an instruction never approves a send, post, spend or account change. While the engine is held, Control Center does not wake it for an instruction, and a held engine's directive carries `krish_instruction: null`: his instruction waits in Control Center (`queued_held`) and is carried and woken once when he releases it there. If it is released in Control Center while `activation.json` still says held, it acks `received` and then `blocked`. The state first reached Control Center in the held run of 2026-11-14.
 
 ## Acceptance
 
