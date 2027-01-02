@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/growth-full-time
 product: Full Time growth engine
-as_of: 2026-12-30
-head: 5e72404
+as_of: 2027-01-02
+head: de03b9c
 lifecycle: building
 production_url: none
 state_doc: README.md
@@ -22,12 +22,13 @@ Full Time's growth engine: it drafts the moves that bring football fans to Full 
 
 Football fans who become Full Time's returning listeners. It proves Mindmake can grow a product with drafted, approved moves at close to no cost.
 
-## Where it is right now (as of 2026-12-30)
+## Where it is right now (as of 2027-01-02)
 
 <!-- north-star-state {"week_of": "2026-12-21", "week_target": 310, "current": null, "current_as_of": "2026-12-21", "current_source": "Not measured: Full Time share links are not yet joined to new listens", "urgency": 4, "urgency_reason": "current number unmeasured"} --> **North Star number: U4, unmeasured.** New listeners this week who arrived through a fan's shared link or clip: unknown, against 310 this week, on the way to 1,250 by 25 January 2027. The 14 December checkpoint (225) passed with no reading. Five weeks are left and nothing counts it yet. The count is built in full-time and switched off (full-time pull request 163), and no page has a share button that carries the code. Once it runs, full-time exports one weekly aggregate, `attributed_new_completers` (exact fields in MEASUREMENT.md, "The North Star number").
 
 **Released on 1 January 2027, with no new show to share.** Krish held the engine on 29 October 2026 and released it in Control Center on 30 December and in `activation.json` on 1 January 2027. It can now bring him proposals. Nothing posts, sends or spends without his yes, and the gates on the show, consent and the product release still stand. Two things must happen before the number can move: Full Time publishes again, and a share can be counted.
 
+- The engine is released. Krish released it in Control Center on 30 December and in this repository on 1 January 2027. It can now bring him proposals, and every post, send and spend still waits for his yes. There is still no new show to share. (2027-01-02)
 - Before each report goes, this engine asks Control Center what Krish already decided about its questions. A strategy question he said No to under the same title, or one already waiting for him, is not asked again. Everything else goes as before, and one line in the report says what was left out and what could not be checked. (2026-12-30)
 - This engine and the product now say the same thing. Krish confirmed on 30 December that organic posts may recruit pilot testers before release, so D1 and ORGANIC are in force once the next sync reads full-time. Nothing is released: the engine is still on hold, a lawyer still has to check the consent banner (D7), and each post needs his yes. Today in full-time has a Share button, and its links are not counted yet. (2026-12-30)
 - The shared protocol copy now describes weekly Observatory coverage, current research and the public counts boundary. (2026-12-30)
@@ -35,7 +36,6 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 - Full Time's look is now read from the folder `1 Brand kit (permanent)` in the venture's Drive folder, which holds the look live on fulltime.fm since 26 December 2026. `00_Brand-Assets` is named as retired. Both are read only: rule LIB6 names both, and its test fails if either could be filed into. The October Canva prompt builds the replaced look, so its brief says not to run it. Nothing in Drive or Canva changed, and both holds stand. (2026-12-27)
 - The social kit is The Switch, revision 2, approved by Krish on 27 December 2026 from the whole board ("yes, approve the Full Time social board") and locked. It carries Full Time's new look: Ancizar Serif 700 upright, plain sentence-case labels, dark dimmed tabs and a new thumbnail. It releases nothing: both holds stand. (2026-12-27)
 - The open list, the measurement pages and the share brief now match full-time as of 26 December. The share count is built there and switched off, the reason full-time's match data is refused is known, and the preview of a shared link passes on all four published shows. The engine is still held. Model spend: $0. (2026-12-26)
-- **The protocol copy is the final 1.62.0 text** (Control Center a8b8e849, bundle 3f32d6b8). This engine's code did not need to change: it reads all of Krish's answers in one call, which now returns up to 1,000 since the last read. The hold is unchanged. (2026-12-26)
 - **The held loop works.** A hand-started run on 14 November reached Control Center as `held`, with one NOT_READY hold and no proposals. No workspace run has ever reached it.
 - **The engine side is built and tested:** specs, gates, format locks, the take_clip renderer, attribution's reader, the insight and revenue desks, and humour and divergent checks that stay dormant until Control Center serves them. Render steps for the other three formats are not built (`docs/OPEN.md`).
 
@@ -56,11 +56,11 @@ Football fans who become Full Time's returning listeners. It proves Mindmake can
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-30): Read the first live report after this and confirm its line about earlier decisions.
+- Next (2027-01-02): Read the first run after the release and check what it puts on his list.
 - Waiting on full-time, behind the next show: switch the share count on. It is built and off. It first needs a lawyer's answer on the consent wording, a time limit and a way to delete the stored rows, Krish's yes to the live database change, and a share button that carries the code (full-time `docs/29-share-count.md`). Clears when the first weekly export gives a number, even zero.
 - Waiting on Krish, open on 2026-12-21, not yet filed: approve `briefs/2026-10-27-decision-log-rulings.md`, so D1 and ORGANIC come into force. Clears when full-time's `docs/12-roadmap.md` carries the heading.
 - Waiting on Krish, open on 2026-12-21, not yet filed: one verdict on Liverpool v8 (three minutes, headphones; `HANDOVER-2026-10-27-CREATIVES.md`). Clears with one word: post, change or bin. The match ad needs three no-edit "post it" verdicts, and has none.
-- North Star check (2026-12-30): holds.
+- North Star check (2027-01-02): holds.
 
 ## Read next
 
