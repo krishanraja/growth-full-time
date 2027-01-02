@@ -1,7 +1,7 @@
 {
   "canon": {
     "AGENTS.md": "aef1f5c01bdcbea3",
-    "NOW.md": "c97969e5d060e819",
+    "NOW.md": "533047a0380779dd",
     "docs/00-product.md": "4e0de7c635e48bff",
     "docs/01-brand.md": "575992f74ec4bdd0",
     "docs/07-marketing.md": "34840ccb85b55eb1",
@@ -21,9 +21,9 @@
   ],
   "commits": [
     {
-      "date": "2027-01-01T01:28:40Z",
-      "sha": "da7516ae77",
-      "subject": "docs(steward): 2027-01-01 fix NOW.md audit, merge Where bullets and roll originals into LOG"
+      "date": "2027-01-02T01:19:11Z",
+      "sha": "1b67ac0e7f",
+      "subject": "docs(steward): 2027-01-02 re-stamp NOW.md and date the open-show line"
     }
   ],
   "decisions": [
@@ -63,11 +63,11 @@
   ],
   "notes": [],
   "open_pulls": [],
-  "previous_sha": "b91b1297dbe4ba65f1270babe2170d33db4a49fe",
+  "previous_sha": "da7516ae7798939633795762b7d019e34e0c79e8",
   "push": {
     "open": false,
     "per_take": false,
-    "why": "no published show verified for 2026-12-31, yesterday in London (latest listed coverage 2026-10-19)"
+    "why": "no published show verified for 2027-01-01, yesterday in London (latest listed coverage 2026-10-19)"
   },
   "rail": [
     {
@@ -175,6 +175,6 @@
       "status": "pending"
     }
   },
-  "sha": "da7516ae7798939633795762b7d019e34e0c79e8",
-  "synced_at": "2027-01-01T08:30:42+00:00"
+  "sha": "1b67ac0e7f4154b240b61ef09a521c2c08a97fa6",
+  "synced_at": "2027-01-02T06:40:07+00:00"
 }

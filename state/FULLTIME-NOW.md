@@ -1,11 +1,11 @@
 # Full Time now
 
-Read from `krishanraja/full-time` at commit `da7516ae77` and from fulltime.fm on 2027-01-01T08:30:42+00:00 UTC by `python3 growth.py sync`.
+Read from `krishanraja/full-time` at commit `1b67ac0e7f` and from fulltime.fm on 2027-01-02T06:40:07+00:00 UTC by `python3 growth.py sync`.
 Rewritten when a sync finds full-time, its open pull requests, the rail or the feed changed. The full-time repository and the live site are the source of truth; this is a reading of them.
 
 ## Whole-match push gate: HOLD
 
-No published show verified for 2026-12-31, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
+No published show verified for 2027-01-01, yesterday in London (latest listed coverage 2026-10-19). A push sends fans to a match only when at least 4 of the six AI Pundits made a show for it (PLAYBOOK.md, "The rail gate").
 
 ## Per-take gate (ORGANIC): HOLD
 
@@ -85,7 +85,7 @@ His matchday and plan answers wait in Control Center; `growth.py actions` lists 
 
 ## Recent commits on main
 
-- `da7516ae77` 2027-01-01 docs(steward): 2027-01-01 fix NOW.md audit, merge Where bullets and roll originals into LOG
+- `1b67ac0e7f` 2027-01-02 docs(steward): 2027-01-02 re-stamp NOW.md and date the open-show line
 
 ## Work in flight (open pull requests)
 
